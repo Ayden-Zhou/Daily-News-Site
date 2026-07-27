@@ -47,7 +47,7 @@
         <p class="eyebrow">Abstract</p>
         <h2 id="abstract-title">内容摘要</h2>
       </div>
-      <div class="abstract-copy"><p>最近我和Claude Code用户的通话中, 一个主题不断出现: 1M token 上下文窗口是双刃剑。</p><p>它让Claude Code可以自主操作更长的时间,更可靠地处理任务,但是它也打开了环境污染的大门,如果你不考虑如何管理你的会话.</p><p>本文围绕“关于上下文、缩合和上下文旋转的快速初级程序”、“每个转弯 是一个分支点”、“何时开始新会话”、“倒转而不是更正”、“压缩对新鲜会话”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p><p>后半程进一步讨论“是什么导致一个坏契约?”、“子代理和新上下文窗口”、“目 录”，并把前面的具体问题连接到更广泛的方法、制度与现实影响。</p></div>
+      <div class="abstract-copy"><p>在我最近与 Claude Code 用户的通话中，不断出现一个主题：1M token 上下文窗口是一把双刃剑。</p><p>它可以让 Claude Code 自主运行更长时间并更可靠地处理任务，但如果您不刻意管理会话，它也会打开上下文污染的大门。</p><p>本文围绕“上下文、压实和上下文腐烂快速入门”、“每个转弯都是一个分支点”、“何时开始新会话”、“倒带而不是纠正”、“压缩与新鲜会话”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p><p>后半程进一步讨论“是什么导致了不好的契约？”、“子代理和新鲜上下文窗口”、“总结”，并把前面的具体问题连接到更广泛的方法、制度与现实影响。</p></div>
     </section>
     <section class="reading-layout" lang="zh-CN">
       <nav class="content-toc" aria-label="内容目录">
@@ -56,21 +56,21 @@
             <li>
               <a href="#section-01">
                 <span>01</span>
-                <strong>概览</strong>
+                <strong>概述</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-02">
                 <span>02</span>
-                <strong>关于上下文、缩合和上下文旋转的快速初级程序</strong>
+                <strong>上下文、压实和上下文腐烂快速入门</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-03">
                 <span>03</span>
-                <strong>每个转弯 是一个分支点</strong>
+                <strong>每个转弯都是一个分支点</strong>
               </a>
             </li>
             
@@ -84,35 +84,35 @@
             <li>
               <a href="#section-05">
                 <span>05</span>
-                <strong>倒转而不是更正</strong>
+                <strong>倒带而不是纠正</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-06">
                 <span>06</span>
-                <strong>压缩对新鲜会话</strong>
+                <strong>压缩与新鲜会话</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-07">
                 <span>07</span>
-                <strong>是什么导致一个坏契约?</strong>
+                <strong>是什么导致了不好的契约？</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-08">
                 <span>08</span>
-                <strong>子代理和新上下文窗口</strong>
+                <strong>子代理和新鲜上下文窗口</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-09">
                 <span>09</span>
-                <strong>目 录</strong>
+                <strong>总结</strong>
               </a>
             </li>
             </ol>
@@ -123,8 +123,8 @@
               <div class="chapter-number">01</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Overview</p>
-                <h2>概览</h2>
-                <p class="prose-paragraph">最近我和Claude Code用户的通话中, 一个主题不断出现: 1M token 上下文窗口是双刃剑。</p><p class="prose-paragraph">它让Claude Code可以自主操作更长的时间,更可靠地处理任务,但是它也打开了环境污染的大门,如果你不考虑如何管理你的会话.</p><p class="prose-paragraph">会议管理比以往更加重要,对此似乎有许多问题。 你保留一个会话 在终端,还是两个? 开始新鲜的每一个提示? 你什么时候应该使用紧凑的,倒带的,或者亚剂? 是什么导致一个糟糕的契约?</p><p class="prose-paragraph">这里有多得令人惊讶的细节，真正会塑造你使用 Claude Code 的体验；而其中几乎全部都归结为如何管理上下文窗口。</p>
+                <h2>概述</h2>
+                <p class="prose-paragraph">在我最近与 Claude Code 用户的通话中，不断出现一个主题：1M token 上下文窗口是一把双刃剑。</p><p class="prose-paragraph">它可以让 Claude Code 自主运行更长时间并更可靠地处理任务，但如果您不刻意管理会话，它也会打开上下文污染的大门。</p><p class="prose-paragraph">会话管理比以往任何时候都更加重要，并且似乎有很多关于它的问题。您在终端中保持一个还是两个会话打开？每次提示都重新开始？什么时候应该使用紧凑、倒带或子代理？是什么导致了不好的紧凑？</p><p class="prose-paragraph">这里有大量的细节可以真正塑造您的 Claude Code 体验，并且几乎所有细节都来自管理您的上下文窗口。</p>
               </div>
             </section>
             
@@ -132,8 +132,8 @@
               <div class="chapter-number">02</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">A Quick Primer on Context, Compaction &amp; Context Rot</p>
-                <h2>关于上下文、缩合和上下文旋转的快速初级程序</h2>
-                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-nqWCbEAE3Oan.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044537101761581057.jpg" alt="" loading="lazy" decoding="async" width="1440" height="440"></a></div></div></figure><p class="prose-paragraph">上下文窗口是模型在生成其下一个响应时可以立刻&quot;看到&quot;的一切. 包括你 系统提示词,到目前为止的谈话,每一个工具呼叫及其输出, 和每一个被读到的文件。 Claude Code的上下文窗口为100万令牌.</p><p class="prose-paragraph">不幸的是,使用上下文有轻微的代价,这通常被称为上下文腐烂. 上下文腐烂是指模型性能随着上下文的增加而退化的观察,因为注意力被分散到更多的符号上,更古老,无关的内容开始分散对当前任务的注意力. 对我们的1MM上下文模型来说,我们看到在~300-400k符号左右发生了一定的上下文腐烂,但它高度依赖于任务——而不是一个快速的规则.</p><p class="prose-paragraph">上下文窗口是一个硬截断,所以当您接近上下文窗口的尾声时, 您需要将您正在完成的任务归纳成一个更小的描述, 在新的上下文窗口中继续工作, 我们称之为这个紧凑。 你也可以自己触发收缩。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-ntaxboAAZuCm.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044537154572099584.jpg" alt="" loading="lazy" decoding="async" width="1440" height="520"></a></div></div></figure>
+                <h2>上下文、压实和上下文腐烂快速入门</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-nqWCbEAE3Oan.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044537101761581057.jpg" alt="" loading="lazy" decoding="async" width="1440" height="440"></a></div></div></figure><p class="prose-paragraph">上下文窗口是模型在生成下一个响应时可以立即“看到”的所有内容。它包括您的 系统提示词、到目前为止的对话、每个工具调用及其输出以及已读取的每个文件。 Claude Code 有一个包含一百万个令牌的上下文窗口。</p><p class="prose-paragraph">不幸的是，使用上下文有一点代价，这通常称为上下文腐烂。上下文腐烂是指随着上下文的增长，模型性能会下降，因为注意力分散在更多的标记上，并且旧的、不相关的内容开始分散当前任务的注意力。对于我们的 1MM 上下文模型，我们看到大约 300-400k 标记发生一定程度的上下文衰减，但它高度依赖于任务 - 这不是一个快速规则。</p><p class="prose-paragraph">上下文窗口是一个硬截止，因此当您接近上下文窗口的末尾时，您需要将您一直在处理的任务总结为较小的描述，并在新的上下文窗口中继续工作，我们称之为压缩。您也可以自己触发压缩。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-ntaxboAAZuCm.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044537154572099584.jpg" alt="" loading="lazy" decoding="async" width="1440" height="520"></a></div></div></figure>
               </div>
             </section>
             
@@ -141,8 +141,8 @@
               <div class="chapter-number">03</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Every Turn Is a Branching Point</p>
-                <h2>每个转弯 是一个分支点</h2>
-                <p class="prose-paragraph">说您刚刚要求Claude做一些事情, 并且它已经完成, 您现在得到了一些信息 在您的上下文(工具呼叫, 工具输出, 您的指示) 您有 令人惊讶的很多选项</p><ul class="content-list"><li>继续——在同一会话中发出另一个信息</li><li>/rewind(esc esc)——跳回之前的消息,再从那里试一次</li><li>开始新的会话 通常用你刚刚学到的 提炼出来的简讯</li><li>契约——总结迄今为止的会议情况,并在总结的基础上继续前进</li><li>副代理人——将下一批工作委托给具有自己清洁背景的代理人,只将结果拉回</li></ul><p class="prose-paragraph">虽然最自然的只是继续,但其他四个选项是存在的,以帮助管理您的上下文.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-n6mMbEAEImhv.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044537380976398337.jpg" alt="" loading="lazy" decoding="async" width="2686" height="1016"></a></div></div></figure>
+                <h2>每个转弯都是一个分支点</h2>
+                <p class="prose-paragraph">假设您刚刚要求 Claude 做某事并且已经完成，您现在已经在上下文中获得了一些信息（工具调用、工具输出、您的指令），并且您对于下一步要做什么有数量惊人的选项：</p><ul class="content-list"><li>继续 — 在同一会话中发送另一条消息</li><li>/rewind (esc esc) — 跳回到上一条消息并从那里重试</li><li>/clear — 开始一个新的会话，通常是从您刚刚学到的内容中提取的摘要</li><li>紧凑——总结到目前为止的会议并继续总结</li><li>子代理——将下一个工作块委托给具有自己干净上下文的代理，并且只将其结果拉回</li></ul><p class="prose-paragraph">虽然最自然的就是继续，但还有其他四个选项可以帮助管理您的上下文。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-n6mMbEAEImhv.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044537380976398337.jpg" alt="" loading="lazy" decoding="async" width="2686" height="1016"></a></div></div></figure>
               </div>
             </section>
             
@@ -151,7 +151,7 @@
               <div class="chapter-copy">
                 <p class="chapter-kicker">When to Start a New Session</p>
                 <h2>何时开始新会话</h2>
-                <p class="prose-paragraph">新的 1M 上下文窗口意味着您现在可以更可靠地完成更长的任务,比如让它从头开始构建一个完整的软件. 但是,仅仅因为你的模型还没有失去上下文,这并不意味着你不应该开始一个新的会话.</p><p class="prose-paragraph">我们的大拇指的通则就是当你开始一个新的任务时,你也应该开始一个新的会话.</p><p class="prose-paragraph">灰色区域是您可能想要完成相关任务时, 有些上下文仍然有必要, 但不是全部 。</p><p class="prose-paragraph">例如,为您刚刚执行的功能编写文档 。 虽然你可以开始一个新的会话,但Claude必须重新阅读你刚执行的文件,这样会更慢,更昂贵. 由于文件可能不是高度智能敏感的任务,额外上下文可能值得重新阅读有关文件的效率收益。</p>
+                <p class="prose-paragraph">新的 1M 上下文窗口意味着您现在可以更可靠地执行更长的任务，例如让它从头开始构建全栈应用程序。但仅仅因为您的模型没有脱离上下文，并不意味着您不应该开始新的会话。</p><p class="prose-paragraph">我们的一般经验法则是，当您开始一项新任务时，您还应该开始一个新会话。</p><p class="prose-paragraph">灰色区域是指当您可能想要执行一些相关任务时，其中某些上下文仍然是必要的，但不是全部。</p><p class="prose-paragraph">例如，为您刚刚实现的功能编写文档。虽然您可以开始一个新会话，但 Claude 必须重新读取您刚刚实现的文件，这会更慢且更昂贵。由于文档编制可能不是一项高度情报敏感的任务，因此额外的上下文可能值得通过不必再次重新阅读相关文件来提高效率。</p>
               </div>
             </section>
             
@@ -159,8 +159,8 @@
               <div class="chapter-number">05</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Rewinding Instead of Correcting</p>
-                <h2>倒转而不是更正</h2>
-                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-oDqjbEAI94h5.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044537536765431810.jpg" alt="" loading="lazy" decoding="async" width="1440" height="600"></a></div></div></figure><p class="prose-paragraph">若我不得不选择一种表示良好环境管理的习惯,</p><p class="prose-paragraph">在Claude Code中,双拨 Esc(或运行/倒风)可以让您跳回之前的任何消息,然后从那里重新发出. 之后的信息从上下文中删除。</p><p class="prose-paragraph">倒置往往是纠正的更好办法。 例如,Claude读了五个文件,尝试了一种方法,却行不通. 你的本能可能是键入&quot;不起作用,试用X代替&quot;,但更好的动作是在文件读完之后再回转,再用你学到的东西再回转. &quot;不要用方法A,foo模块不暴露——直接到B&quot;.</p><p class="prose-paragraph">你也可以使用“summarize from here”，让 Claude 总结它学到的东西并生成一条交接消息；这有点像未来的 Claude 在尝试过某种方案但没有奏效后，给上一个迭代版本的自己留下一条消息。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-oKwBbEAAdb6I.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044537658492522496.jpg" alt="" loading="lazy" decoding="async" width="1240" height="476"></a></div></div></figure>
+                <h2>倒带而不是纠正</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-oDqjbEAI94h5.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044537536765431810.jpg" alt="" loading="lazy" decoding="async" width="1440" height="600"></a></div></div></figure><p class="prose-paragraph">如果我必须选择一种表明良好情境管理的习惯，那就是倒带。</p><p class="prose-paragraph">在 Claude Code 中，双击 Esc（或运行/倒带）可让您跳回任何先前的消息并从那里重新提示。该点之后的消息将从上下文中删除。</p><p class="prose-paragraph">倒带通常是更好的纠正方法。例如，Claude 读取五个文件，尝试一种方法，但不起作用。您的直觉可能是输入“这不起作用，请尝试 X”。但更好的做法是倒回到文件读取后，并重新提示您所学到的内容。 “不要使用方法 A，foo 模块不会公开这一点 - 直接使用 B。”</p><p class="prose-paragraph">您还可以使用“从这里总结”来让 Claude 总结其学习内容并创建一条移交消息，有点像从未来的自我向 Claude 的上一个迭代发送的消息，该迭代尝试了一些东西但没有成功。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-oKwBbEAAdb6I.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044537658492522496.jpg" alt="" loading="lazy" decoding="async" width="1240" height="476"></a></div></div></figure>
               </div>
             </section>
             
@@ -168,8 +168,8 @@
               <div class="chapter-number">06</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Compacting vs. Fresh Sessions</p>
-                <h2>压缩对新鲜会话</h2>
-                <p class="prose-paragraph">一旦会话时间长了,您有两种方法可以减轻重量:/compact 或/clear(并开始新鲜). 他们感觉相似,但行为却非常不同。</p><p class="prose-paragraph">Compact要求模型总结迄今为止的对话,然后用该总结来取代历史. 这是损失,你信任Claude来决定什么是重要,但你不需要自己写任何东西,Claude可能更彻底地将重要的学习或档案纳入其中. 也可以通过传递指令(/compact focus on the auth refactor, 放下测试调试)来引导它.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-oPtxaAAAUKMr.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044537743787819008.jpg" alt="" loading="lazy" decoding="async" width="1440" height="560"></a></div></div></figure><p class="prose-paragraph">用/清除你写下重要的东西(&quot;我们正在重构认证的中间软件,约束是X,重要文件是A和B,我们已经排除了接近Y&quot;),开始干净. 这是更多的工作, 但由此产生的背景 是,你决定是相关的。</p>
+                <h2>压缩与新鲜会话</h2>
+                <p class="prose-paragraph">一旦训练时间变长，您就有两种减肥方法：/compact 或 /clear（并重新开始）。他们感觉相似，但行为却截然不同。</p><p class="prose-paragraph">Compact 要求模型总结到目前为止的对话，然后用该摘要替换历史记录。这是有损的，您相信 Claude 来决定重要的事情，但您不必自己编写任何内容，并且 Claude 在包含重要的学习或文件方面可能会更彻底。您还可以通过传递指令来引导它（/compact 专注于身份验证重构，放弃测试调试）。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-oPtxaAAAUKMr.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044537743787819008.jpg" alt="" loading="lazy" decoding="async" width="1440" height="560"></a></div></div></figure><p class="prose-paragraph">使用 /clear 写下重要的内容（“我们正在重构身份验证中间件，约束是 X，重要的文件是 A 和 B，我们已经排除了方法 Y”）并开始清理。这需要更多工作，但生成的上下文是您认为相关的内容。</p>
               </div>
             </section>
             
@@ -177,8 +177,8 @@
               <div class="chapter-number">07</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">What Causes a Bad Compact?</p>
-                <h2>是什么导致一个坏契约?</h2>
-                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-oy22bEAE_Jd8.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044538347520200705.jpg" alt="" loading="lazy" decoding="async" width="1600" height="600"></a></div></div></figure><p class="prose-paragraph">如果你运行了很多长期运行的会话, 你可能会注意到一些时候 压缩可能特别糟糕。 在这样的情况下,我们经常发现,当模型无法预测你的工作方向时,坏的紧凑可能会发生.</p><p class="prose-paragraph">例如,在长时间的调试会话后自动压缩火灾,总结调查,你的下一个信息是&quot;现在修复我们在bar.ts看到的其他警告&quot;.</p><p class="prose-paragraph">但由于会议的重点是调试,其他警告可能从摘要中删除.</p><p class="prose-paragraph">这尤其困难,因为由于上下文腐烂,模型在紧凑时至少是智能点. 有了一百万个上下文,你有更多的时间 / 主动地与描述你想要做什么。</p>
+                <h2>是什么导致了不好的契约？</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-oy22bEAE_Jd8.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044538347520200705.jpg" alt="" loading="lazy" decoding="async" width="1600" height="600"></a></div></div></figure><p class="prose-paragraph">如果您运行大量长时间运行的会话，您可能会注意到有时压缩可能特别糟糕。在这种情况下，我们经常发现当模型无法预测您的工作进展方向时，可能会发生糟糕的紧凑。</p><p class="prose-paragraph">例如，autocompact 在长时间的调试会话后触发并总结调查，您的下一条消息是“现在修复我们在 bar.ts 中看到的其他警告”。</p><p class="prose-paragraph">但由于会议的重点是调试，其他警告可能已从摘要中删除。</p><p class="prose-paragraph">这是特别困难的，因为由于上下文腐烂，模型在压缩时处于最不智能的点。有了一百万个上下文，您就有更多时间主动 /compact 描述您想要做什么。</p>
               </div>
             </section>
             
@@ -186,8 +186,8 @@
               <div class="chapter-number">08</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Subagents &amp; Fresh Context Windows</p>
-                <h2>子代理和新上下文窗口</h2>
-                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-o6v1bQAA7pS6.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044538483075923968.jpg" alt="" loading="lazy" decoding="async" width="1440" height="640"></a></div></div></figure><p class="prose-paragraph">副剂是一种上下文管理的形式,对于你事先知道一整块工作将产生很多你不再需要的中间输出时有用.</p><p class="prose-paragraph">当Claude通过代理工具产出副剂时,该副剂会获得自己的新上下文窗口. 它可以做它需要的很多工作,然后综合它的结果,所以只有最终报告才能回到父母身上.</p><p class="prose-paragraph">我们使用的心理测试:我是否需要这个工具输出,还是只是结论?</p><p class="prose-paragraph">虽然Claude Code会自动调用副剂,但你可能要告诉它明确这样做. 例如,你可能想告诉它:</p><ul class="content-list"><li>“根据下面的光谱文件设置一个子剂以核实这项工作的结果”。</li><li>“选择一个子剂通过另一个代码库读取,并总结它如何执行认证流,然后以同样的方式执行它。”</li><li>“根据我git 的更改,选择一个子代理来编写此特性的文件 ”</li></ul>
+                <h2>子代理和新鲜上下文窗口</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-o6v1bQAA7pS6.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044538483075923968.jpg" alt="" loading="lazy" decoding="async" width="1440" height="640"></a></div></div></figure><p class="prose-paragraph">子代理是上下文管理的一种形式，当您提前知道一大块工作将产生大量您不再需要的中间输出时，子代理非常有用。</p><p class="prose-paragraph">当 Claude 通过代理工具生成子代理时，该子代理将获得自己的新上下文窗口。它可以根据需要完成尽可能多的工作，然后综合其结果，以便只有最终报告返回给父级。</p><p class="prose-paragraph">我们使用的心理测试：我是否需要再次使用这个工具输出，或者只是结论？</p><p class="prose-paragraph">虽然 Claude Code 会自动调用子代理，但您可能希望告诉它显式执行此操作。例如，您可能想告诉它：</p><ul class="content-list"><li>“启动子代理以根据以下规范文件验证这项工作的结果”</li><li>“分拆一个子代理来阅读其他代码库并总结它如何实现身份验证流程，然后以相同的方式自己实现它”</li><li>“分拆一个子代理，根据我的 git 更改编写有关此功能的文档”</li></ul>
               </div>
             </section>
             
@@ -195,8 +195,8 @@
               <div class="chapter-number">09</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Summary</p>
-                <h2>目 录</h2>
-                <p class="prose-paragraph">简而言之,当Claude结束了转弯,你即将发出新的信息时,你有一个决定点。</p><p class="prose-paragraph">加班时我们期望Claude能帮你自己处理 但现在这是你能指导Claude产出的方法之一</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-qwt9bEAEa1eq.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044540509797158913.jpg" alt="" loading="lazy" decoding="async" width="2496" height="1386"></a></div></div></figure>
+                <h2>总结</h2>
+                <p class="prose-paragraph">总之，当 Claude 结束一个回合并且您要发送新消息时，您就有了一个决策点。</p><p class="prose-paragraph">随着时间的推移，我们希望 Claude 能够帮助您自行处理这个问题，但目前这是您可以指导 Claude 输出的方法之一。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HF-qwt9bEAEa1eq.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2044548257058328723/x-2044540509797158913.jpg" alt="" loading="lazy" decoding="async" width="2496" height="1386"></a></div></div></figure>
               </div>
             </section>
             

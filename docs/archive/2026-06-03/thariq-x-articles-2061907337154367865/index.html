@@ -47,7 +47,7 @@
         <p class="eyebrow">Abstract</p>
         <h2 id="abstract-title">内容摘要</h2>
       </div>
-      <div class="abstract-copy"><p>上周我们发布了Claude代码的动态工作流程. Claude现在可以自己写了 harness 在苍蝇上,为手头的任务定制。</p><p>默认的Claude Code harness 它是为编码而建的,它对于许多其他类型的任务也是有用的,因为事实上,许多任务类似于编码任务。 但有些种类的任务 我们不得不建立习惯 harnesses 在Claude Code的顶端实现峰值性能,如研究,安全分析,代理团队,或代码评论.</p><p>本文围绕“示例提示”、“动态工作流程如何运作”、“为什么是动态工作流程”、“动态对静态工作流程”、“使用动态工作流程时的有用模式”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p><p>后半程进一步讨论“使用大小写”、“移徙和因素”、“深入研究”、“深入核查”、“排序”，并把前面的具体问题连接到更广泛的方法、制度与现实影响。</p></div>
+      <div class="abstract-copy"><p>上周，我们在 Claude Code 中发布了动态工作流程。 Claude 现在可以即时编写自己的 harness，为手头的任务定制。</p><p>虽然默认的 Claude Code harness 是为编码而构建的，但它对于许多其他类型的任务也很有用，因为事实证明，许多任务类似于编码任务。但对于某些类别的任务，我们必须在 Claude Code 之上构建自定义 harnesses 才能实现最佳性能，例如研究、安全分析、代理团队或代码审查。</p><p>本文围绕“提示示例”、“动态工作流程如何运作”、“为什么采用动态工作流程”、“动态与静态工作流程”、“使用动态工作流程时的有用模式”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p><p>后半程进一步讨论“使用案例”、“迁移和重构”、“深入研究”、“深度验证”、“排序”，并把前面的具体问题连接到更广泛的方法、制度与现实影响。</p></div>
     </section>
     <section class="reading-layout" lang="zh-CN">
       <nav class="content-toc" aria-label="内容目录">
@@ -56,14 +56,14 @@
             <li>
               <a href="#section-01">
                 <span>01</span>
-                <strong>概览</strong>
+                <strong>概述</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-02">
                 <span>02</span>
-                <strong>示例提示</strong>
+                <strong>提示示例</strong>
               </a>
             </li>
             
@@ -77,14 +77,14 @@
             <li>
               <a href="#section-04">
                 <span>04</span>
-                <strong>为什么是动态工作流程</strong>
+                <strong>为什么采用动态工作流程</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-05">
                 <span>05</span>
-                <strong>动态对静态工作流程</strong>
+                <strong>动态与静态工作流程</strong>
               </a>
             </li>
             
@@ -98,14 +98,14 @@
             <li>
               <a href="#section-07">
                 <span>07</span>
-                <strong>使用大小写</strong>
+                <strong>使用案例</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-08">
                 <span>08</span>
-                <strong>移徙和因素</strong>
+                <strong>迁移和重构</strong>
               </a>
             </li>
             
@@ -119,7 +119,7 @@
             <li>
               <a href="#section-10">
                 <span>10</span>
-                <strong>深入核查</strong>
+                <strong>深度验证</strong>
               </a>
             </li>
             
@@ -133,56 +133,56 @@
             <li>
               <a href="#section-12">
                 <span>12</span>
-                <strong>记忆和遵守规则</strong>
+                <strong>记忆力和规则遵守</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-13">
                 <span>13</span>
-                <strong>根源调查</strong>
+                <strong>根本原因调查</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-14">
                 <span>14</span>
-                <strong>规模调整</strong>
+                <strong>大规模分类</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-15">
                 <span>15</span>
-                <strong>勘探和品味</strong>
+                <strong>探索与品味</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-16">
                 <span>16</span>
-                <strong>爱德华</strong>
+                <strong>埃瓦尔斯</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-17">
                 <span>17</span>
-                <strong>模式和情报路线</strong>
+                <strong>模型和智能路由</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-18">
                 <span>18</span>
-                <strong>不使用动态工作流程时</strong>
+                <strong>何时不使用动态工作流程</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-19">
                 <span>19</span>
-                <strong>构建动态工作流程提示</strong>
+                <strong>构建动态工作流程的技巧</strong>
               </a>
             </li>
             
@@ -200,8 +200,8 @@
               <div class="chapter-number">01</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Overview</p>
-                <h2>概览</h2>
-                <p class="prose-paragraph">上周我们发布了Claude代码的动态工作流程. Claude现在可以自己写了 harness 在苍蝇上,为手头的任务定制。</p><p class="prose-paragraph">默认的Claude Code harness 它是为编码而建的,它对于许多其他类型的任务也是有用的,因为事实上,许多任务类似于编码任务。 但有些种类的任务 我们不得不建立习惯 harnesses 在Claude Code的顶端实现峰值性能,如研究,安全分析,代理团队,或代码评论.</p><p class="prose-paragraph">工作流程允许您动态创建 harnesses 使得Claude能够解决所有这些问题 并且更在Claude Code内部 也可以与他人分享和重新使用这些工作流程.</p><p class="prose-paragraph">我将报导我最初的工作流程经验和学习,</p><p class="prose-paragraph">尽管如此,最佳做法仍在发展之中! 动态工作流程经常使用更多的符号,因此要仔细思考何时以及如何使用. 注:这篇文章也可在Claude博客上查阅。</p>
+                <h2>概述</h2>
+                <p class="prose-paragraph">上周，我们在 Claude Code 中发布了动态工作流程。 Claude 现在可以即时编写自己的 harness，为手头的任务定制。</p><p class="prose-paragraph">虽然默认的 Claude Code harness 是为编码而构建的，但它对于许多其他类型的任务也很有用，因为事实证明，许多任务类似于编码任务。但对于某些类别的任务，我们必须在 Claude Code 之上构建自定义 harnesses 才能实现最佳性能，例如研究、安全分析、代理团队或代码审查。</p><p class="prose-paragraph">工作流程允许您动态创建 harnesses，使 Claude 能够解决所有这些问题，并且在 Claude Code 内部更本地化。您还可以与其他人共享和重复使用这些工作流程。</p><p class="prose-paragraph">在本文中，我将介绍我最初的工作流程经验和学习内容，以便您可以充分利用。</p><p class="prose-paragraph">也就是说，最佳实践仍在发展中！动态工作流程通常使用更多令牌，因此请仔细考虑何时以及如何使用它们。注意：这篇文章也可以在 Claude 博客上找到</p>
               </div>
             </section>
             
@@ -209,8 +209,8 @@
               <div class="chapter-number">02</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Example prompts</p>
-                <h2>示例提示</h2>
-                <p class="prose-paragraph">在进入技术细节之前, 我想先举几个例子,</p><ul class="content-list"><li>&quot;这次测试可能失败了50次中1次. 设置一个工作流程来复制它, 形成理论和对抗性测试 在工作树上 /目标不停止 直到一个理论成功。&quot;</li><li>&quot;使用一个工作流程,通过我最后的50场课, 并用我不断做的纠正, 将反复出现的课目变成CLAUDE.md规则&quot;</li><li>“使用一个工作流，梳理过去六个月 Slack 中的 #incidents，找出那些反复出现、却从未有人提交工单的根因。”</li><li>&quot;拿我的经营计划,运行一个工作流程,不同代理将它从投资者,客户,竞争对手的角度撕裂&quot;.</li><li>&quot;这里有80份简历的文件夹,用一个工作流程来为后端角色进行排序,并双重检查前十名. 用AskUserQuestion工具采访我,</li><li>我需要这个CLI工具的名称. 用一个工作流程来集思广益 一堆选项,并运行一个锦标赛来选择前3名&quot;.</li><li>&quot;用一个工作流程将我们的用户模式重命名为&quot;账户无处不在&quot;.</li><li>“浏览我的博客文章草稿，并使用一个工作流，对照代码库核实其中每一项技术声明；我不想发布任何错误内容。”</li></ul>
+                <h2>提示示例</h2>
+                <p class="prose-paragraph">在深入探讨技术细节之前，我想先从一些示例提示开始，让您思考工作流程的可能性：</p><ul class="content-list"><li>“这个测试可能在 50 次运行中有 1 次失败。建立一个工作流程来重现它，形成理论并在工作树中对它们进行对抗性测试/目标在一种理论发挥作用之前不要停止。”</li><li>“使用工作流程，检查我最近的 50 个会话，并从它们中找出我不断进行的更正，并将重复出现的会话转化为 CLAUDE.md 规则”</li><li>“使用工作流程来挖掘过去六个月 Slack 中的#incidents，并找到没有人提交罚单的反复出现的根本原因。”</li><li>“采用我的商业计划并运行一个工作流程，不同的代理将其从投资者、客户和竞争对手的角度进行分析。”</li><li>“这是一个包含 80 份简历的文件夹，使用工作流程对后端角色进行排名，并仔细检查前十名。使用 AskUserQuestion 工具作为标题来面试我。”</li><li>“我需要为这个 CLI 工具起一个名字。使用工作流程集思广益一堆选项，然后举办锦标赛来选出前 3 个。”</li><li>“使用工作流程将我们的用户模型重命名为帐户无处不在。”</li><li>“仔细阅读我的博客文章草稿，并使用工作流程验证针对代码库的每项技术声明，我不想发布任何错误的内容。”</li></ul>
               </div>
             </section>
             
@@ -219,7 +219,7 @@
               <div class="chapter-copy">
                 <p class="chapter-kicker">How dynamic workflows work</p>
                 <h2>动态工作流程如何运作</h2>
-                <p class="prose-paragraph">动态工作流程执行一个javascript文件,其中包含一些特殊功能,帮助产卵和协调子剂:</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ0t9PDbQAAYqh-.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061854734441725952.jpg" alt="" loading="lazy" decoding="async" width="1760" height="1216"></a></div></div></figure><p class="prose-paragraph">动态工作流程还包括JSON,Math,Array等标准JavaScript功能,以帮助处理数据.</p><p class="prose-paragraph">尤其值得知道的是，动态工作流可以决定智能体使用哪些模型，以及 subagent 是否在各自的 worktree 中运行，让 Claude 能够选择任务所需的智能水平和隔离程度。</p><p class="prose-paragraph">如果一个工作流程被中断,例如因用户动作或退出终端而中断,恢复会话将使工作流程能够收回它遗留下来的地方.</p>
+                <p class="prose-paragraph">动态工作流程执行一个带有一些特殊函数的 JavaScript 文件，这些函数有助于生成和协调子代理：</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ0t9PDbQAAYqh-.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061854734441725952.jpg" alt="" loading="lazy" decoding="async" width="1760" height="1216"></a></div></div></figure><p class="prose-paragraph">动态工作流程还包括标准 JavaScript 函数，例如 JSON、Math 和 Array，以帮助处理数据。</p><p class="prose-paragraph">了解动态工作流可以决定代理使用哪些模型以及子代理是否在自己的工作树中运行，从而允许 Claude 选择所需的智能级别和隔离，这一点特别有用。</p><p class="prose-paragraph">如果工作流被中断，例如由于用户操作或退出终端，恢复会话将允许工作流从中断处继续。</p>
               </div>
             </section>
             
@@ -227,8 +227,8 @@
               <div class="chapter-number">04</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Why dynamic workflows</p>
-                <h2>为什么是动态工作流程</h2>
-                <p class="prose-paragraph">当你询问默认的Claude Code harness 要完成某项任务,需要在同一上下文窗口中进行规划和执行。 对于许多编码任务,这非常有效,但有时在长期、大规模平行和(或)高度结构化的对抗性任务中会破裂。</p><p class="prose-paragraph">这是因为Claude在一个单一的上下文窗口中执行复杂任务的时间越长,就越容易受到几个特定的故障模式的影响:</p><ul class="content-list"><li>agentic 懒惰是指Claude在完成一项特别复杂、多部分的任务之前停下来,并宣布在部分进展之后完成的工作,例如在安全审查中处理50个项目中的20项。</li><li>自我偏颇是指Claude倾向于自己的结果或结论,特别是在被要求核实或判断这些结果或结论时。</li><li>目标漂移是指在许多方面逐渐失去对原始目标的忠诚,特别是在紧凑之后。 每一个归纳步骤都是失落的,像边缘案例要求或&quot;不做X&quot;约束等细节可能会丢失.</li></ul><p class="prose-paragraph">创建一个工作流程,通过将单独的Claude与自己的上下文窗口和有重点的,孤立的目标协调起来,帮助对抗这些.</p>
+                <h2>为什么采用动态工作流程</h2>
+                <p class="prose-paragraph">当您要求默认的 Claude Code harness 执行任务时，它需要在同一个上下文窗口中计划和执行。对于许多编码任务来说，这是非常有效的，但有时它可能会在长时间运行、大规模并行和/或高度结构化的对抗性任务中崩溃。</p><p class="prose-paragraph">这是因为 Claude 在单个上下文窗口中处理复杂任务的时间越长，它就越容易受到一些特定故障模式的影响：</p><ul class="content-list"><li>agentic 懒惰是指 Claude 在完成一项特别复杂的多部分任务之前停止，并在部分进度后声明工作已完成，例如解决安全审查中 50 个项目中的 20 个。</li><li>自我偏好偏见是指Claude偏爱自己的结果或发现的倾向，特别是当被要求根据某个标准来验证或判断它们时。</li><li>目标漂移是指在多次转弯后逐渐失去对原始目标的保真度，尤其是在压缩之后。每个汇总步骤都是有损的，并且诸如边缘情况要求或“不执行 X”约束之类的细节可能会丢失。</li></ul><p class="prose-paragraph">创建工作流程有助于通过编排单独的Claude与他们自己的上下文窗口和集中的、孤立的目标来解决这些问题。</p>
               </div>
             </section>
             
@@ -236,8 +236,8 @@
               <div class="chapter-number">05</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Dynamic vs static workflows</p>
-                <h2>动态对静态工作流程</h2>
-                <p class="prose-paragraph">你之前可能用Claude智能体SDK或claude -p 创建了静态工作流程来协调Claude Code的多个实例.</p><p class="prose-paragraph">但是,由于静态工作流程需要为所有边缘案例工作,所以它们通常比较通用. 有了Claude·奥普斯4.8和动态工作流程,Claude现在已经足够智慧写出一个定制 harness 适合你的情况</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ1Dc3waUAA8Eeo.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061878367687954432.png" alt="" loading="lazy" decoding="async" width="2600" height="1190"></a></div></div></figure>
+                <h2>动态与静态工作流程</h2>
+                <p class="prose-paragraph">您之前可能已使用 Claude Agent SDK 或 Claude -p 创建了静态工作流程，以将 Claude Code 的多个实例协调在一起。</p><p class="prose-paragraph">但由于静态工作流程需要适用于所有边缘情况，因此它们通常更通用。借助 Claude Opus 4.8 和动态工作流程，Claude 现在足够智能，可以为您的用例编写定制的自定义 harness。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ1Dc3waUAA8Eeo.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061878367687954432.png" alt="" loading="lazy" decoding="async" width="2600" height="1190"></a></div></div></figure>
               </div>
             </section>
             
@@ -246,7 +246,7 @@
               <div class="chapter-copy">
                 <p class="chapter-kicker">Helpful patterns when using dynamic workflows</p>
                 <h2>使用动态工作流程时的有用模式</h2>
-                <p class="prose-paragraph">您可以开始使用动态工作流程,只需要求Claude制作一个,或者使用触发词“超码”来确保Claude Code创建一个工作流程。</p><p class="prose-paragraph">但是,建立一个关于动态工作流程如何运作的心理模型,会帮助你理解何时使用这些流程,以及你如何通过提示向Claude倾斜.</p><p class="prose-paragraph">Claude在构建工作流程时可能使用并共同构成一些常见模式:</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ0u_2cbMAA3ufP.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061855878886928384.jpg" alt="" loading="lazy" decoding="async" width="2600" height="1446"></a></div></div></figure><p class="prose-paragraph">分类与行为</p><p class="prose-paragraph">使用分类器代理来决定任务的类型,然后根据任务向不同的代理或行为传递路径. 或者,在结尾处使用分类器来确定输出.</p><p class="prose-paragraph">扇形和合成</p><p class="prose-paragraph">将一个任务分成许多较小的步骤,在每个步骤上运行一个剂,然后综合这些结果. 对于有大量较小的台阶,或者当每个台阶都从自己的干净上下文窗口受益,从而不会干扰或交叉污染,这尤其有用. 合成步骤是一个屏障——它等待所有的扇形出动剂,然后将其结构化的输出合并为一个结果.</p><p class="prose-paragraph">横向核查</p><p class="prose-paragraph">对于每种产卵物剂,使用单独的产卵物剂,对照一个标点或标准对产物进行对抗性核查。</p><p class="prose-paragraph">生成和过滤器</p><p class="prose-paragraph">生成一些关于一个话题的想法,然后通过一个标题或通过验证过滤,去dupe复制,只返回最高质量,经过测试的想法.</p><p class="prose-paragraph">比赛</p><p class="prose-paragraph">与其把工作分成两部分,不如让代理人来竞争。 每一方都试图采用不同方法执行相同任务的先导N剂。 提示或模型然后用双向判断的方式判断结果 使用判断代理直到你有一个胜利者。</p><p class="prose-paragraph">循环直到完成</p><p class="prose-paragraph">对于工作量不明的任务,循环产卵剂直到满足停止状态(没有新的发现,或者日志中不再出现错误),而不是固定的通过次数.</p>
+                <p class="prose-paragraph">您只需要求 Claude 创建一个动态工作流程，或者使用触发词“ultracode”来确保 Claude Code 创建一个工作流程，即可开始使用动态工作流程。</p><p class="prose-paragraph">但是，构建动态工作流程如何工作的心理模型将帮助您了解何时使用它们以及如何通过提示推动 Claude。</p><p class="prose-paragraph">在构建工作流程时，Claude 可能会使用和组合一些常见模式：</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ0u_2cbMAA3ufP.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061855878886928384.jpg" alt="" loading="lazy" decoding="async" width="2600" height="1446"></a></div></div></figure><p class="prose-paragraph">分类和行动</p><p class="prose-paragraph">使用分类器代理来决定任务类型，然后根据任务路由到不同的代理或行为。或者，在最后使用分类器来确定输出。</p><p class="prose-paragraph">扇出和合成</p><p class="prose-paragraph">将任务分成许多较小的步骤，在每个步骤上运行一个代理，然后综合这些结果。当存在大量较小的步骤时，或者当每个步骤受益于其自己的干净上下文窗口时，这特别有用，因此它们不会干扰或交叉污染。综合步骤是一个障碍——它等待所有扇出代理，然后将它们的结构化输出合并为一个结果。</p><p class="prose-paragraph">对抗性验证</p><p class="prose-paragraph">对于每个生成的代理，运行单独的生成代理，以根据标题或标准进行对抗性验证其输出。</p><p class="prose-paragraph">生成和过滤</p><p class="prose-paragraph">生成关于某个主题的大量想法，然后通过标题或验证对其进行过滤，删除重复项并仅返回最高质量、经过测试的想法。</p><p class="prose-paragraph">锦标赛</p><p class="prose-paragraph">不要分工，而是让代理人竞争。产生 N 个代理，每个代理使用不同的方法尝试相同的任务。然后，提示或模型使用判断代理以成对方式判断结果，直到产生获胜者。</p><p class="prose-paragraph">循环直到完成</p><p class="prose-paragraph">对于工作量未知的任务，循环生成代理直到满足停止条件（没有新的发现，或者日志中不再有错误），而不是固定的传递次数。</p>
               </div>
             </section>
             
@@ -254,8 +254,8 @@
               <div class="chapter-number">07</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Use cases</p>
-                <h2>使用大小写</h2>
-                <p class="prose-paragraph">创造性地思考何时以及如何要求Claude Code制作动态工作流程. 我发现工作流程有时对非技术性工作更有用。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ018ZjbcAA4nFm.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061863516173463552.png" alt="" loading="lazy" decoding="async" width="2600" height="868"></a></div></div></figure>
+                <h2>使用案例</h2>
+                <p class="prose-paragraph">创造性地思考何时以及如何要求 Claude Code 制定动态工作流程。我发现工作流程有时对于非技术工作更有用。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ018ZjbcAA4nFm.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061863516173463552.png" alt="" loading="lazy" decoding="async" width="2600" height="868"></a></div></div></figure>
               </div>
             </section>
             
@@ -263,8 +263,8 @@
               <div class="chapter-number">08</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Migrations and refactors</p>
-                <h2>移徙和因素</h2>
-                <p class="prose-paragraph">Bun是用工作流程从Zig重写到Rust的. 更多关于Jarred的X线是如何做到的。</p><p class="prose-paragraph">关键是将任务细分为一系列需要操作的步骤,例如调用,失败测试,模块等. 切除一个副代理 在一个工作树上的每一个固定 做固定, 然后有另一个代理 对抗性审查,并合并它们。 考虑告诉代理商不要使用资源密集型命令,这样你就可以在不耗尽你的机器上的资源的情况下,最大限度的平行化.</p>
+                <h2>迁移和重构</h2>
+                <p class="prose-paragraph">Bun 使用工作流程从 Zig 重写为 Rust。您可以在 Jarred 的 X 线程中阅读有关如何完成此操作的更多信息。</p><p class="prose-paragraph">关键是将任务分解为一系列需要操作的步骤，例如调用站点、失败的测试、模块等。为工作树中的每个修复分派一个子代理来进行修复，然后让另一个代理进行对抗性审查，并将它们合并。考虑告诉代理不要使用资源密集型命令，以便您可以最大限度地并行化，而不会耗尽计算机上的资源。</p>
               </div>
             </section>
             
@@ -273,7 +273,7 @@
               <div class="chapter-copy">
                 <p class="chapter-kicker">Deep research</p>
                 <h2>深入研究</h2>
-                <p class="prose-paragraph">我们在Claude Code内部发布了一种使用动态工作流程的深层研究技巧(/深层研究). 具体地说,它通过网络搜索、获取资料来源、对口核实其说法以及综合所引用的报告。</p><p class="prose-paragraph">但你可以做这样的研究 不仅仅是搜索网页。 例如,要求Claude从Slack的上下文来汇编一个状态报告,或者通过深入探索一个代码库来研究一个特征是如何运作的.</p>
+                <p class="prose-paragraph">我们在 Claude Code 中发布了一项使用动态工作流程的深度研究技能 (/deep-research)。具体来说，它分散网络搜索、获取来源、对抗性地验证他们的主张，并综合引用的报告。</p><p class="prose-paragraph">但您可能不仅仅为了网络搜索而进行此类研究。例如，要求 Claude 根据 Slack 中的上下文编译状态报告，或通过深入探索代码库来研究功能的工作原理。</p>
               </div>
             </section>
             
@@ -281,8 +281,8 @@
               <div class="chapter-number">10</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Deep verification</p>
-                <h2>深入核查</h2>
-                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ0vMJ8acAAM9Uo.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061856090279800832.jpg" alt="" loading="lazy" decoding="async" width="1999" height="800"></a></div></div></figure><p class="prose-paragraph">另一方面,如果有一个报告,你需要检查和找到每一个关于它引用的事实性说法,你可能想要生成一个工作流程,该工作流程由一个代理人来识别所有的事实性说法,然后从一个子代理人身上掉下来,检查每一个细节。 您也可以使用一个核查代理检查源子剂,以确保源子质量高.</p>
+                <h2>深度验证</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ0vMJ8acAAM9Uo.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061856090279800832.jpg" alt="" loading="lazy" decoding="async" width="1999" height="800"></a></div></div></figure><p class="prose-paragraph">另一方面，如果您有一份报告，想要检查并获取其引用的每个事实声明，您可能需要生成一个工作流程，让一个代理识别所有事实声明，然后派出一个子代理来详细检查每个事实声明。您还可以让验证代理检查源子代理以确保其源是高质量的。</p>
               </div>
             </section>
             
@@ -291,7 +291,7 @@
               <div class="chapter-copy">
                 <p class="chapter-kicker">Sorting</p>
                 <h2>排序</h2>
-                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ0wACFbMAAAvWl.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061856981523312640.jpg" alt="" loading="lazy" decoding="async" width="1999" height="708"></a></div></div></figure><p class="prose-paragraph">您可能会有一份列表, 列出您想要通过某种质量测量来排序的项目, 您认为 Claude 代码很擅长评估, 例如: 支持门票按错误的严重程度排序 。 但如果你试图将1000+行按一个速率排序, 质量会下降, 不符合上下文。 相反地运行着一个锦标赛,一个双智比较代理的管道(比较判断比绝对分数更可靠),或者桶排名平行,然后合并. 每次比较都是它自己的代理,所以决定环会保持括号,只有运行顺序会停留在上下文中.</p>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ0wACFbMAAAvWl.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061856981523312640.jpg" alt="" loading="lazy" decoding="async" width="1999" height="708"></a></div></div></figure><p class="prose-paragraph">您可能有一个项目列表，您希望根据您认为 Claude Code 擅长评估的定性测量进行排序，例如：按错误严重性排序的支持票证。但是，如果您尝试在一个提示中对 1000 多行进行排序，质量就会下降，并且不适合上下文。相反，运行锦标赛、成对比较代理的管道（比较判断比绝对评分更可靠）或并行进行桶排名然后合并。每个比较都是它自己的代理，因此确定性循环保留括号，并且只有运行顺序保留在上下文中。</p>
               </div>
             </section>
             
@@ -299,8 +299,8 @@
               <div class="chapter-number">12</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Memory and rule adherence</p>
-                <h2>记忆和遵守规则</h2>
-                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ0wF76acAAyRMo.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061857082945728512.jpg" alt="" loading="lazy" decoding="async" width="1999" height="786"></a></div></div></figure><p class="prose-paragraph">如果你有一套特定的规则,你发现Claude怀念或挣扎着,即使被投入到CLAUDE.mds中,也要创建一个工作流程,其中包含一系列必须经过核查人员检查的规则——每条规则一个核查人员. 建立一个怀疑论者是审查规则以确保规则符合的副代理人,将有助于避免过多的虚假阳性.</p><p class="prose-paragraph">反方向也起作用了: 把你的最近的会议和代码检讨评论 用于你不断做的校正, 把它们与平行的代理组合起来, 对抗性地验证每个候选人( 这个规则是否防止了真正的错误? ) , 然后将幸存者们提炼成 CLAUDE.md 。</p>
+                <h2>记忆力和规则遵守</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ0wF76acAAyRMo.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061857082945728512.jpg" alt="" loading="lazy" decoding="async" width="1999" height="786"></a></div></div></figure><p class="prose-paragraph">如果您发现 Claude 遗漏或难以处理一组特定的规则，即使将其放入 Claude.md s 中，请创建一个工作流程，其中包含必须由验证者代理检查的规则列表（每个规则一个验证者）。创建一个怀疑论者角色子代理来审查规则以确保它们符合规定将有助于避免太多误报。</p><p class="prose-paragraph">相反的方向也有效：挖掘你最近的会话和代码审查评论以进行纠正，将它们与并行代理聚集在一起，对抗性地验证每个候选者（这条规则是否可以防止真正的错误？），然后将幸存者提炼回CLAUDE.md。</p>
               </div>
             </section>
             
@@ -308,8 +308,8 @@
               <div class="chapter-number">13</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Root-cause investigation</p>
-                <h2>根源调查</h2>
-                <p class="prose-paragraph">调试在您想出几种独立的假设并测试这些假设时效果最好, 但如果您只使用一个上下文窗口, Claude 会遇到自我偏好。 一个工作流程可以通过旋转物剂从结构上防止这种情况,从而从脱节的证据中产生假说. 例如,日志、文件和数据的单独代理。 每个假说然后可以面对一组验证者和反驳者.</p><p class="prose-paragraph">这不仅仅是代码 工作流量可用于销售(为何销售在3月份下降? ),数据工程(为何输油管失败? ),或任何验尸工作。</p>
+                <h2>根本原因调查</h2>
+                <p class="prose-paragraph">当您提出几个独立的假设并测试它们时，调试效果最好，但如果您仅使用一个上下文窗口，Claude 可能会遇到自偏好偏差。工作流程可以通过旋转代理从不相交的证据生成假设来从结构上防止这种情况发生。例如，日志、文件和数据的单独代理。然后，每个假设都可以面对一组验证者和反驳者。</p><p class="prose-paragraph">这不仅仅适用于代码。工作流程可用于销售（为什么三月份的销售额下降？）、数据工程（为什么该管道失败？）或任何事后分析练习。</p>
               </div>
             </section>
             
@@ -317,8 +317,8 @@
               <div class="chapter-number">14</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Triaging at scale</p>
-                <h2>规模调整</h2>
-                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ0wNb8bUAA33h5.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061857211803193344.jpg" alt="" loading="lazy" decoding="async" width="1999" height="730"></a></div></div></figure><p class="prose-paragraph">每个团队都有支持队列,bug报告,或者其他一些无法被人类完全处理的积压.</p><p class="prose-paragraph">分门别类的工作流程对每个项目进行分类,按照已经跟踪到的东西进行拆分,并采取行动. 这可能意味着尝试固定或升级为人类用户.</p><p class="prose-paragraph">分类工作流程的一个有用的模式是隔离. 这涉及禁止那些阅读不可信公共内容的代理人采取高特权行动,而是由负责根据信息采取行动的代理人采取行动。</p><p class="prose-paragraph">与/loop对等的分解工作流程让Claude不断这样做.</p>
+                <h2>大规模分类</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ0wNb8bUAA33h5.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061857211803193344.jpg" alt="" loading="lazy" decoding="async" width="1999" height="730"></a></div></div></figure><p class="prose-paragraph">每个团队都有一个支持队列、错误报告或其他一些人类无法完全处理的积压工作。</p><p class="prose-paragraph">分类工作流程对每个项目进行分类，根据已跟踪的内容进行重复数据删除，然后采取行动。这可能意味着尝试修复或升级给人类用户。</p><p class="prose-paragraph">分类工作流程的一个有用模式是隔离。这包括禁止读取不受信任的公共内容的代理采取高权限操作，而这些操作是由负责对信息采取行动的代理来完成的。</p><p class="prose-paragraph">将分类工作流程与 /loop 配对，让 Claude 连续执行此操作。</p>
               </div>
             </section>
             
@@ -326,8 +326,8 @@
               <div class="chapter-number">15</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Exploration and taste</p>
-                <h2>勘探和品味</h2>
-                <p class="prose-paragraph">工作流程在探索不同的解决方案方法时可能有用,特别是当它基于味道时,如设计或命名,并且会从一个标题中受益.</p><p class="prose-paragraph">尝试让Claude探索一系列解决方案, 给一个审查代理人一个标题 对于一个好的解决方案看起来像。 复议代理人认为符合标准时,任务完成. 解决方案也可以通过基于主题的锦标赛来订购或选择.</p>
+                <h2>探索与品味</h2>
+                <p class="prose-paragraph">在探索解决方案的不同方法时，工作流程非常有用，特别是当它是基于品味的（例如设计或命名）时，并且会从标题中受益。</p><p class="prose-paragraph">尝试要求 Claude 探索一系列解决方案，并为审核代理提供一个关于什么是好的解决方案的标题。当审核代理认为已满足标准时，任务就完成了。解决方案也可以通过基于标题的锦标赛来订购或选择。</p>
               </div>
             </section>
             
@@ -335,8 +335,8 @@
               <div class="chapter-number">16</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Evals</p>
-                <h2>爱德华</h2>
-                <p class="prose-paragraph">您可以为特定任务运行轻量级电极,在工作树上旋转单独的剂,然后转动比较剂,比较特定输出和分级。 例如,根据特定标准评估并完善你创造的技能。</p>
+                <h2>埃瓦尔斯</h2>
+                <p class="prose-paragraph">您可以通过在工作树中分离出单独的代理，然后分离出比较代理来根据评分标准对特定输出进行比较和分级，从而对特定任务运行轻量级评估。例如，根据特定标准评估并完善您创建的技能。</p>
               </div>
             </section>
             
@@ -344,8 +344,8 @@
               <div class="chapter-number">17</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Model and intelligence routing</p>
-                <h2>模式和情报路线</h2>
-                <p class="prose-paragraph">创建一个根据您的任务调整的分类代理, 决定要使用哪种模式 。 当您的任务涉及许多工具呼叫时,这可能会有所帮助,在执行之前进行研究可以确定工作的最佳模式。</p><p class="prose-paragraph">例如,任务“解释认证模块如何工作”的最佳模式取决于认证模块中有多少文件以及代码库的形状。 一个分类器代理可以进行这种研究,然后根据任务预期的复杂程度前往Sonnet或Opus.</p>
+                <h2>模型和智能路由</h2>
+                <p class="prose-paragraph">创建一个适合您的任务的分类器代理，以决定使用哪个模型。当您的任务涉及许多工具调用时，这会很有帮助，并且在执行之前进行研究可以确定工作的最佳模型。</p><p class="prose-paragraph">例如，“解释 auth 模块如何工作”任务的最佳模型取决于 auth 模块中有多少文件以及代码库的形状。分类器代理可以进行此研究，然后根据任务的预期复杂性路由到 Sonnet 或 Opus。</p>
               </div>
             </section>
             
@@ -353,8 +353,8 @@
               <div class="chapter-number">18</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">When not to use dynamic workflows</p>
-                <h2>不使用动态工作流程时</h2>
-                <p class="prose-paragraph">工作流动是新的。 虽然在很多情况下它会产生超大的结果,但并非每项任务都需要这些结果,结果可能使用更多的符号。</p><p class="prose-paragraph">最好创造性地使用工作流程, 对于常规编码任务,尝试问问自己是否真的需要更多的计算? 例如,大多数传统的编码任务不需要由5名审查员组成的小组.</p>
+                <h2>何时不使用动态工作流程</h2>
+                <p class="prose-paragraph">工作流程是新的。虽然在许多用例中它会产生巨大的结果，但并不是每个任务都需要它们，并且最终可能会使用更多的令牌。</p><p class="prose-paragraph">最好创造性地使用工作流程，以前所未有的方式推动 Claude Code。对于常规编码任务，请尝试问问自己是否真的需要更多计算？例如，大多数传统编码任务不需要由 5 名审阅者组成的小组。</p>
               </div>
             </section>
             
@@ -362,8 +362,8 @@
               <div class="chapter-number">19</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Tips for building dynamic workflows</p>
-                <h2>构建动态工作流程提示</h2>
-                <p class="prose-paragraph">提示</p><p class="prose-paragraph">利用上述具体技术,对动态工作流程进行详细提示,产生最佳结果。</p><p class="prose-paragraph">工作流动并不仅仅是大任务。 你可以促使模型使用“快速工作流程 ” 。 例如,你可以对一个假设建立快速的对抗性审查.</p><p class="prose-paragraph">与目标/目标和/失败相结合</p><p class="prose-paragraph">在使用可以重复的工作流程,例如分解,研究,或核查时,将其与定期运行的/loop配对,和/目标是设定硬性完成要求.</p><p class="prose-paragraph">token 使用预算</p><p class="prose-paragraph">您可以设置清晰 token 将预算用于动态工作流程,以限制任务使用多少符号。 你可以用预算来激励它,比如“使用10千个令牌,”它会设定上限。</p><p class="prose-paragraph">保存和共享动态工作流程</p><p class="prose-paragraph">您可以按工作流程菜单中的“s” 来保存工作流程。 您可以检查这些到 ~/.claude/ workflow 或通过技能进行分配 。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ0wWqbasAAcvgu.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061857370310094848.jpg" alt="" loading="lazy" decoding="async" width="1278" height="350"></a></div></div></figure><p class="prose-paragraph">要通过技能分享,将您的 JavaScript 工作流程文件放在技能和文件夹中,并在 SKILL 中引用它们. 马迪 MD. 为了允许更大的灵活性,你可能想要促使Claude将技能中的工作流程作为模板来考虑,而不是需要逐字运行的脚本.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ0wbLFbIAAu2FH.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061857447795695616.jpg" alt="" loading="lazy" decoding="async" width="1999" height="1016"></a></div></div></figure>
+                <h2>构建动态工作流程的技巧</h2>
+                <p class="prose-paragraph">提示</p><p class="prose-paragraph">使用我们上面描述的特定技术进行详细提示，为动态工作流程创建最佳结果。</p><p class="prose-paragraph">工作流程不仅仅适用于大型任务。您可以提示模型使用“快速工作流程”。例如，您可以对假设进行快速的对抗性审查。</p><p class="prose-paragraph">与 /goal 和 /loop 结合</p><p class="prose-paragraph">当使用可重复的工作流程（例如分类、研究或验证）时，请将它们与 /loop 配对以定期运行，并与 /goal 配对以设置硬性完成要求。</p><p class="prose-paragraph">token 使用预算</p><p class="prose-paragraph">您可以为动态工作流程设置明确的 token 使用预算，以限制任务使用的令牌数量。您可以用预算来提示它，例如：“使用 10k 代币”，这将设置上限。</p><p class="prose-paragraph">保存和共享动态工作流程</p><p class="prose-paragraph">您可以通过按工作流程菜单中的“s”来保存工作流程。您可以将它们签入 ~/.Claude/workflows 或通过技能分发它们。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ0wWqbasAAcvgu.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061857370310094848.jpg" alt="" loading="lazy" decoding="async" width="1278" height="350"></a></div></div></figure><p class="prose-paragraph">要通过技能共享它们，请将 JavaScript 工作流文件放入技能和文件夹中，并在 SKILL.MD 中引用它们。为了获得更大的灵活性，您可能需要提示 Claude 将技能中的工作流程视为模板，而不是需要逐字运行的脚本。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HJ0wbLFbIAAu2FH.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2061907337154367865/x-2061857447795695616.jpg" alt="" loading="lazy" decoding="async" width="1999" height="1016"></a></div></div></figure>
               </div>
             </section>
             
@@ -372,7 +372,7 @@
               <div class="chapter-copy">
                 <p class="chapter-kicker">A whole new world</p>
                 <h2>一个全新的世界</h2>
-                <p class="prose-paragraph">工作流是扩展Claude Code的有益新方法. 我鼓励你们把这当作一个起点, 在如何最好地使用它们方面还有许多事情要发现。 告诉我们你发现了什么</p><p class="prose-paragraph">Thariq Shihipar和Sid Bidasaria(@sidbid)是Anthropic的技术人员,从事Claude Code的工作。</p>
+                <p class="prose-paragraph">工作流程是扩展 Claude Code 的有用新方法。我鼓励您将此视为一个起点，在如何最好地使用它们方面还有很多东西需要发现。让我们知道您发现了什么。</p><p class="prose-paragraph">Thariq Shihipar 和 Sid Bidasaria (@sidbid) 是 Anthropic 的技术人员，从事 Claude Code 的工作。</p>
               </div>
             </section>
             
