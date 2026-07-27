@@ -1,0 +1,3562 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reiner Pope – The math behind how LLMs are trained and served 的中文全文与内容摘要。">
+  <title>Reiner Pope – The math behind how LLMs are trained and served · Longform Daily</title>
+  <link rel="stylesheet" href="../../../assets/site.css?v=20260727-editorial-ui">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../assets/site.js?v=20260727-editorial-ui"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../../" aria-label="Longform Daily home">
+      <span class="wordmark-mark" aria-hidden="true">L</span>
+      <span>Longform Daily</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../../">Today</a>
+      <a href="../../">Archive</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="detail-hero">
+      <a class="back-link" href="../">← 返回 2026-04-30</a>
+      <div class="detail-hero-grid">
+        <div>
+          <p class="eyebrow">中文对话 · Dwarkesh Podcast</p>
+          <h1>Reiner Pope – The math behind how LLMs are trained and served</h1>
+        </div>
+        <dl class="detail-stats">
+          <div><dt>章节</dt><dd>07</dd></div>
+          <div><dt>对话</dt><dd>423</dd></div>
+          <div><dt>时长</dt><dd>2:13:50</dd></div>
+        </dl>
+      </div>
+      <div class="detail-source-row">
+        <span class="source-pill source-dwarkesh"><span class="source-dot" aria-hidden="true"></span>Dwarkesh Podcast</span>
+        
+        <a href="https://www.dwarkesh.com/p/reiner-pope" target="_blank" rel="noreferrer">打开官方页面 ↗</a>
+      </div>
+    </section>
+    <section class="content-abstract" id="abstract" lang="zh-CN" aria-labelledby="abstract-title">
+      <div>
+        <p class="eyebrow">Abstract</p>
+        <h2 id="abstract-title">内容摘要</h2>
+      </div>
+      <div class="abstract-copy"><p>今天我正在采访Reiner Pope, 他是MatX的首席执行官, 之前,他在Google做TPU架构和许多其他工作. 这和我通常的采访形式完全不同 这将是一个黑板讲座。 我们马上起床。 事实上,我们建立了这个全新的工作室, 具体地讲就是这种形式, 所以很高兴能够与你们一起成立这个工作室。</p><p>我们将会讨论模型建筑, 我认为这是一个重要话题, 因为一旦你明白培训和推论如何在一个集群中发挥作用, 很多事情, 包括AI为何如此, 你需要了解细节才能到达那里,你需要一个黑板来理解细节. 雷纳,谢谢你做这些</p><p>本期对话围绕“批量大小如何影响 token 成本和速度”、“如何在GPU架上设置MOE模型”、“怎么样 流水线并行 将模型层横跨架子”、“为什么伊利亚说:我们已知道, 流水线并行 这不是明智的。””、“由于RL的缘故,型号在Chinchilla - 最佳状态之外可能训练过度100x”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p><p>后半程进一步讨论“从API定价中推断长期上下文内存成本”、“神经网和密码学之间的趋同演变”，并把前面的具体问题连接到更广泛的方法、制度与现实影响。</p></div>
+    </section>
+    <section class="reading-layout" lang="zh-CN">
+      <nav class="content-toc" aria-label="内容目录">
+        <p class="eyebrow">Contents</p>
+        <ol>
+            <li>
+              <a href="#section-01">
+                <span>01</span>
+                <strong>批量大小如何影响 token 成本和速度</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-02">
+                <span>02</span>
+                <strong>如何在GPU架上设置MOE模型</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-03">
+                <span>03</span>
+                <strong>怎么样 流水线并行 将模型层横跨架子</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-04">
+                <span>04</span>
+                <strong>为什么伊利亚说:我们已知道, 流水线并行 这不是明智的。”</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-05">
+                <span>05</span>
+                <strong>由于RL的缘故,型号在Chinchilla - 最佳状态之外可能训练过度100x</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-06">
+                <span>06</span>
+                <strong>从API定价中推断长期上下文内存成本</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-07">
+                <span>07</span>
+                <strong>神经网和密码学之间的趋同演变</strong>
+              </a>
+            </li>
+            </ol>
+      </nav>
+      <article class="content-body" aria-label="中文全文">
+        
+            <section class="content-section conversation-section" id="section-01">
+              <div class="chapter-number">01</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">00:00:00 · How batch size affects token cost and speed</p>
+                <h2>批量大小如何影响 token 成本和速度</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    <span>00:00:00</span>
+                  </div>
+                  <p>今天我正在采访Reiner Pope, 他是MatX的首席执行官, 之前,他在Google做TPU架构和许多其他工作. 这和我通常的采访形式完全不同 这将是一个黑板讲座。 我们马上起床。 事实上,我们建立了这个全新的工作室, 具体地讲就是这种形式, 所以很高兴能够与你们一起成立这个工作室。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我们将会讨论模型建筑, 我认为这是一个重要话题, 因为一旦你明白培训和推论如何在一个集群中发挥作用, 很多事情, 包括AI为何如此, 你需要了解细节才能到达那里,你需要一个黑板来理解细节. 雷纳,谢谢你做这些</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>很高兴能来</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这与播客无关。 Reiner, 为了让我们离开, 我会问这个问题。 我们有几家公司,如Claude、Codex和Cursor, 提供类似快模式的东西, 我好奇这里发生了什么。 为什么为了更快的耐久性你可以付更多钱?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>二,你能继续吗? 你能多付100倍的价钱 并获得更快的速度吗? 三,你能走另一条路吗? 你能有类似Claude Code“慢模式”的东西吗? 在那里,如果你愿意等几分钟,你可以得到更便宜的价格。 这或许有助于激励大家通过讲座进行分析。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>不错 要跳到结论上一点,大效果是批量大小. 我们现在要做的是 确切地量化它是什么样子 以及它对于时间和成本的影响。 还有另一种效果,你可以称之为投机解码或多编码token 预言 我们或许可以稍后再讨论这个问题,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我想介绍两个分析原则。 首先,我们将研究一个屋顶线分析 如何在一组芯片上运行一个变压器模型。 由72GPU组成。 屋顶线分析意味着我们看内存带宽和计算性能. 另一边是,我们只研究模型的两个简单因素: 重力操作的时间和上下文操作的时间, KV cache.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>让我们跳进去吧。 我们将会尝试估计一个特定形状的推断需要多少时间。 我们在这里并不完美。 我们无法准确预测时间, 时间必须大于或等于一定数量。 我们将会考虑两个不同的方面:收集记忆所需的时间和计算所需的时间。 结果会发现这给了我们非常强大的预测力, 即使有一个简单的模型。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>一个接一个,计算需要多少时间? 计算中我需要做两件事 我需要用所有的积极参数来倍增,然后我需要做一些关于注意力的工作。 以所有有效参数乘以,我有一个特定的批量尺寸,我运行的模型中有一些有效参数。 我将用计算吞吐量来划分, 这是一个硬件问题。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这说明所有重量矩阵乘法的所有计算时间. 也有一点警告。 我们忽略了计算注意力的时间, 所以我们会忽略这一点。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我将不时打断, 对于观众来说,你不是一次服务一个用户。 这个批次是指您同时服务许多不同的用户,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我至少可以给这批人点动力 我们将明白为什么批量的优化如此有利。 结果是,如果你不将许多用户进行批量,你得到的成本和经济学可能比将许多用户进行批量时要差一千倍。 我们就能清楚地看到这一点。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>然后,活动参数的数量。 例如,我看看DeepSeek模型,DeepSeek V3模型有大约370亿的有效参数,还有7000亿的总参数. 我们只关注那些活跃于单一AI的人。 token.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们的模拟性能。 我将保持写作平等, 但在所有这些情况下, 你可以认为这次至少是这样, 也许有些词我们忽略了。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>在记忆方面,我们需要怎样处理记忆? 我们需要获取所有的权重,所以有一定时间获取参数的总数,而不仅仅是活性参数. 重心会增加时间, KV cache 获取时间。 这实际上取决于批量大小。 对于每批的元素,我们必须获得一个完整的上下文长度,值符,而且每批有大小 token字节 token。这是一个模型参数。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>或许只是支持一下, KV cache 实在是太快了</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>当我做一个前传... 让我来画一下自动推论是如何运作的。 这是在解码期间。 如果我有一堆文字符号... 我画一个抗声器, 在这个方向,我有序列长度。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>运行解码的工作是,我必须运行每个 token 穿过一整串的矩阵 乘以不同的层 一般来说,我必须用所有这些符号来完成这项工作。 但解码的一步就是再制作一个 token 在这里。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我打算做的是用整个模型中所有重量矩阵的倍增, 但后来我得到了这个关注机制, token 是看过去所有的象征, 它具体看什么? 它正在研究一些内部代表,即模型产生了象征物,我们称之为 KV cache。这个单一过程 token 关注所有象征的历史 它主要以内存获取器而不是矩阵乘法为主.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>因此,我们得到了我们获取的内存量 显示在这里, 然后这当然只是除以内存带宽, 所以内存字节每秒。 事实上,这些方程式已经足够我们现在画出一些合适的线条。 我们想要研究的就是对批量的敏感度, 然后,我们将分别绘制到背景长度。 我们说,你可以得到的大效果 是一些权衡 延迟与成本的批量规模。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>让我们把他们引出来。 我想我们想画两个图 我们先画批量大小与时间。 当我们看这个形状时, 让我们来逐个看看这些术语,看看它们的规模:计算和记忆的时间,以及它们是如何出现的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>让我们首先看看这个计算时间。 这只是纯线性的批量大小,没有抵消,所以是这样的曲线。 这是计算。 在记忆方面,我们这里有一部分只是一些基数抵消的常数,这就是权重获取。 最后,我们有这个术语,就是KV采集器, 它的批量大小相当直线,所以看起来是这样。 这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个的加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个加这个 让我们至少先得出总和。 结合的两段记忆时间最终会在这个弯曲的斜坡上像这样寻找. 然后,总体最大值是――我在这里画得更厚一点――这两个曲线的最大值。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这是什么意思? 这是潜伏的阴谋 如果我的批量尺寸增加, 一开始我得到一些不 非常依赖批量大小, 因此这里有一些 低约束在耐久。 这已经部分回答了问题。 对于给定的硬件配置——我们可以谈论不同的硬件配置——在耐久性上有较低的束缚. 我只是需要把全部参数从记忆读到芯片,这需要一定的时间。 如果我使用所有记忆带宽,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>看起来，你画出的计算时间斜率、KV 的增长方式——以及 KV 对内存时间意味着什么——</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>如果这是上面或下面呢?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>是啊,这是必然的吗? 如果这始终是真实的,那么随着批量大小的增大计算总是主导KV,这说明如果你的批量大小足够大,也许记忆永远不是一个问题.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这对背景长度非常敏感,所以我认为我们应该回来探索一下。 当您更改上下文长度时, KV 获取时间会不断上升, 这会导致从计算限制到内存限制的过渡 。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>坡度是否是计算时间的坡度?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>只要我们有平衡点,它就表明你完全正确。 对于坡度相匹配的特定上下文长度,这就是说我同样具有内存和计算能力,这是真正可取的地方.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这是一个非常简单的代数问题,但假设最理想的是100K的上下文长度,你到200K的上下文长度. 你的MFU跌到50%了吗? 它是否会对MFU产生巨大的影响,因为其略微超出最佳上下文长度范围——Goldilocks区?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>没错。 这是真实的,这里的模型。 这里有一个关键点,我正在模拟内存的线性上下文长度。 这取决于模型建筑。 对所有受到密集关注的模型建筑来说都是如此。 斯派斯的注意力实际上比那要大得多</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>明白吗? 每个人在实践中都很少注意?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我非常兴奋, 很难知道实验室在使用什么。 DeepSeek发布了一个稀少的注意机制. 我只要插上一句, 一些DeepSeek 的论文,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>目前为止, 这很难从中读取成本。 如果我考虑成本意味着什么... 我将使用GPU数秒, 如1毫秒或20毫秒。 我要付房租 所以每个GPU是2美元/小时,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>但在这个推论中我处理过多少个符号? 这是批量尺寸。 我们实际上想要绘制的是成本与批量规模, 成本与批量规模是比B大。 这是每人的费用 token我们必须想象这三条曲线中的每一条被B除以, 所以乘以这个对等。 我们的结局是... 计算曲线是线性的。 我们用B来划分, 这使得它在这里是一个常数。 这是计算。 KV是线性的,现在它也变成了一个常数。 因此它变成了这个超波拉。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们再次计算出最大金额。 这两个术语的总和将双波拉移位. KV接头和重力接头的总和, 给我们一个更高的超波拉, 然后我们用计算法计算最大值。 我们最终成了我们所关心的整体形态。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们再次看到一些限制行为。 最初成本从一个批量开始非常高。 这几乎是无限的, 因为我们有这么多的重量 收集, 但是,随着我们增加批量的大小, 重量的获取变得分期摊销 超过许多不同的批量元素, 成本增长非常小, 最终计算时间 最终驱动成本。 所以成本上有一个有限的下限, 这就是这里的线。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>所以Claude Code慢或 Codex 慢或任何东西 只会生活在这条线上。 也没什么用, 因为您无法在更大批次上摊还KV值。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>每个批次都是独一无二的。 每批的计算也是独一无二的. 那么,你每批分期摊还所有东西后 能做的最小工作是什么?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这个你不再有内存带宽的点, 实际上你需要多少批? 对于前沿模型来说,批量实际有多大?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>你可以解决的 对模型建筑来说, 让我们继续吧。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>记忆时间与计算时间相等。 这就是问题所在。 因为我们关注的是批量的大小, 真正的问题是重量在乘数上分期摊还, 我将忽略KV获取术语, 我们将把这部分与这两次等同起来。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>写出来,我们得到N,总参数数,超过内存带宽,等于批量大小乘以计算性能除以活性参数数. 看看这里,上面的一切都是模型参数. 底层的一切都是硬件参数. 把它们重新排列好, 这样我们就可以把硬件参数放在一边。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这相当于超过内存带宽的FLOP等于批量大小的活性参数数,除以总参数数. 这个硬件参数最终成为无维数常数. 如果你看FLOP的话... 其维度为何? 这是乘数每秒。 这是每秒的字节 。 因此,这并非是一无所有。 但你所说的是,每秒有多少FP4乘以每个FP4是半字节。 我实际上可以让这一切 最终成为无维。 在大多数的GPU上,这最终是 约300。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>随着我们从模型生成到模型生成,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这是一个硬件参数。 硬件的变化程度如何? 从A100到H100到B100,FLOP大幅提升,内存带宽也大幅提升,保持了合理稳定.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们也可以表达这个。 这是一个螺旋状参数。 我甚至可能用不同的措辞 让我们解决批量大小问题。 把这个移回另一边, 我们最后的批量尺寸 需要大于大约300倍的垃圾。 例如,在DeepSeek一世激活了256位专家中的32位,这样对于DeepSeek来说是8位.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这实际上给了你一个球场 它非常准确的练习。 一般来说,人们会比这个大一点。 因为现实世界的效率不如屋顶分析所言好。 但拿这个,也许加倍或三倍。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>好吧,所以每批两到三千个符号。 但是,如果你包括 KV cache这意味着最好的批量尺寸...</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>应该变大了 我们解决了计算时间等于记忆时间之间的等值问题。 如果我加进一个能消耗更多内存带宽的东西, 那我的重量负荷就更少了。 我需要增加内存带宽,从而增加批量尺寸。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这似乎非常小。 这不会是一个序列,对不对?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>记住,我指的是我再创造一个符号的数量。 token 为. 其实是2000个独特的序列。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>明白吗? 我们只是在谈论这些序列的单一前进。 你将批次视为序列数.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>没错。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>如果你有前沿模型, 而且你实际上在做推论, 需要把整批装满吗? 或者,如果你有合理的用户数量,那么用100毫秒来填充接下来的2000个插槽,那么不太可能吗?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>思考这个问题的方法是:列车何时出发,作为车型? 我选了一个批量尺寸, 顺便说一句,这个交叉点是这里同一个交叉点. 我选了这个批量的尺寸, 我知道这需要20毫秒, 这是一个常见的地方,最终落地。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这是GPU运行的时间表. 不论何时, 你可以把这当成火车的时间表 新列车每20毫秒开行一次. 任何乘客 准备好上火车。 如果列车满员,他们就会等到下一班列车. 如果列车不满,则列车无论如何都会开走.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>就排队休息意味着什么而言,最糟糕的情况是列车刚出发就接到请求. 它必须等待下一班列车,这样最多20毫秒,然后它必须等待这班列车完成. 因此,最糟糕的延迟是40毫秒。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>20毫秒是怎样算出来的?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这是拇指规则, 我们一直关注内存带宽和计算时间。 当我们看记忆时,另一个考虑是我们希望利用我们所有的记忆能力. 通常,我们将利用所有记忆能力来储存重量或KV。 在做前传的时候,我们希望将所有的内存容量读入芯片. 这就是能力除以带宽。 这在很多不同代的HBM上往往有20毫秒.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>单位有道理. 你会有一个字节除以每秒的字节。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>例如,在鲁宾一代上,它大约是288千兆字节除以每秒20兆字节. 这大约15毫秒。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>让我明白这是什么意思 我了解单位分析 如此长的时间里, 我们可以撤离并替换HBM。 因此我们不希望HBM规模不够大, 或者我们不想陷入一个 与我们相比,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>有两种情况。 为什么我们不选择一个大于15毫秒的耐性? 如果我想想这意味着什么, 这意味着我确实有时间 阅读两次HBM。 顺便说一句,大多数HBM访问是读的,而不是写作. 这几乎都是因为重量矩阵只读, KV cache 访问是读的。 30毫秒左右,我就能读出所有HBM的两遍, 我不想读两次体重矩阵。 我不想读两次KV。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>说得有道理 几个速问. 如果最佳的批量尺寸是2000个, 它完全依赖于垃圾,而不是模型大小。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>Sparsity以模型大小出现,但除此之外,它只取决于Sparsity,而不是规模.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这是一个非常有趣的结果。 一个问题是,向集中化的推进有多大? 从批量的推断来看,你会有这些规模经济? 但似乎没什么大不了的。 两千个用户同时很多吗? 这似乎并不多。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们可以对此做一些分析。 你可以从用户数量的角度去思考,但更有成效的思考方式是用每秒的符号来思考. 这个批量尺寸在系统每秒的符号方面意味着什么?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>每秒托肯斯将等于批量大小. 我们运行了一批代币,我们每次都这样做, 这相当于15毫升或20毫升的号码。 这最终是批量大小的大约60倍,所以64×B. 这最后大约是2000×64,所以每秒128,000个令牌. 这是在更多的可消化单位。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>但全球系统流量为何? 当你看一些公告时,有时API提供者会吹嘘他们有多少流量. 去年我从双子座的一些公告中 记得的数字 是全世界每秒上亿个信使 这是其中的1/3。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>双子座大. 双子座千分之一多. 要在规模上真正具有竞争力,你必须至少能服满双子座的十分之一. 这很有趣。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>你越是筋疲力尽,你就越不需要计算。 似乎随着批量的扩大,计算结果就是瓶颈,根据这一分析。 那么问题是,你能承受多远的痉挛? 随着螺旋比的增加,由于你相对于总参数的活性参数较少,模型的性能会降低多少? 这是否比增加垃圾因子来节省计算速度更快?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>你是指模型的质量,而不是模型的速度. 不幸的是,我们无法从分析角度回答这个问题。 这是一个经验性的质量问题。 我所能做的就是整理出一篇论文 并用经验来回答这个问题。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我们现在该把报纸拉起来吗?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>本文为“统一案文”。 Scaling Laws 用于路由语言模型。” 但其中一件事是如果我继续增加垃圾, 这个答案对专家混合的实际选择非常敏感. 专家的混合已经持续了很长一段时间, 甚至可能早在2017年, 但技术已经发生了很大变化。 DeepSeek的混合专家工作方式发生了巨大变化。 已有较旧的论文,如“GShard”和“变形器”。 实际的经验结果将取决于所有这些。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>关于这里显示的老技术之一, 你可以看到,我是否在一定的大小上 保持恒定的活性参数数量, 然后我会增加垃圾, 他们称之为专家计数,质量在不断提高。 如果你想象一个水平线 从1.3B密度的横跨, 你最终会看到, 在这种情况下,64专家3.7亿的激活参数模型 和密度13亿的模型一样好。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>因此,从某种意义上说,你需要增加100倍的总参数才能得到相当于10x的许多活性参数,这实际上并不惊人。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>其实更是这样 其参数数量大幅增长,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>那么在这种情况下,其实是4x?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>64x换4x.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>所以,尽管你确实得到了这个好处, 如果你能节省你的计算时间, 如果你增加垃圾, 天真地说,这似乎是值得权衡的。 但是如果你将这个减少2x,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>是好还是坏? 即使从记忆的角度来说... 记住,你正在加倍 这部分的内存获取, 分批摊还。 所以继续运行一个更大的批量尺寸。 从我们在这里所做的分析来看,这是一个纯粹的胜利。 继续做直到你用完可用的用户,基本上。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>如果我有很多用户, 从这个角度看,这是合理的取舍。 这里出现的另一个权衡就是它也消耗了内存容量. 但也会消耗记忆能力。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>原来如此 让我确定我明白 我们想要少花点时间计算, 为了成功 我们需要更大的批量尺寸 这意味着我们需要更多的内存能力 来拥有更多的痉挛。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这或许是一个好点,来谈谈专家层的混合体 如何被放在GPU的架子上。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-02">
+              <div class="chapter-number">02</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">00:32:09 · How MoE models are laid out across GPU racks</p>
+                <h2>如何在GPU架上设置MOE模型</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    <span>00:32:09</span>
+                  </div>
+                  <p>凉爽。 说得通 我们说到哪了?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>专家的组合 也许我们怎么在GPU上说</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>让我们先放大专家层的混合, 通常我们会有某种路由器, 我们得到的标志在这里, 他们经过一个路由器层, 然后我们有一群不同的专家。 我将再画几幅画,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>路由器会做出一个决定 哪些专家将前往, 它将会是其中的一小部分, 也许是32分之一。 也许它会做出一个决定 走向这个,也许这个,也许这个。 每个专家本身都是普通的MLP. 它有上升的预测,然后是下降的预测,两者之间不具有线性。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>最后,我们进行反向行动。 我们在这里播报的东西, 我们会把它们带回来,然后总结一下。 把他们带进来 最后,我们还有剩下的联系 那个 token 也经过这里,它得到加成 MOE层的结果。 这是正常的MOE层.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我想谈的是如何将它映射到GPU的架子上, 以及它意味着什么通信, 因为我认为这将开始显示一些极限 我们可以去。 这里的标准做法是使用专家平行主义,这是最好的解决办法。 这意味着不同的专家会使用不同的GPU. 如果我们采取类似DeepSeek模型的东西, 他们有256名专家。 我们想在布莱克威尔的架子上运行。 共有72个GPU.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们有一个分辨问题。 此非二权. 我们只是简化一下, 别理其他8个 这没什么大不了的。 我们每个GPU有四名专家。 非常简单。 为了图画起见, 假设每个GPU有两名专家。 我们只是把GPU的界限。 每对专家都靠自己的GPU.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>然后我们可以看看通讯成本。 我们这里有集中储存的纪念品 他们被接通了所有这些专家, 这里有一些通讯费用。 产出的通信费用相同。 希望这不会限制沟通。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>现在这里的交通模式是什么? 这里的流量模式是,任何GPU都会根据模型的决定,与任何其他GPU交谈. 这是一种全程交通模式.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>当你在预感中说出任何GPU时,路由器就不止一个GPU?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我画这个是路由器 在现实中,你实际上会有很多路由器的拷贝, 而且实际上,你会有和GPU一样多的路由器.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>如来交通.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对 这些是64GPU,这些是64GPU. 这其实是同一个GPU, 因此此时,任何GPU都可以发送到其他任何GPU.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这种全方位的通信模式出现,以及布莱克威尔架的配置方式,完全适合教育部实际想要的通信模式. 但是,如果你认为一个架子太慢了,我想做两个架子,那么我有一个挑战,也许我这里有某种架子边界,像这样,我不再有两个架子上所有GPU之间的全程通信。 架对架通信最终成为实质性瓶颈.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这里的基本要素是,一个架子可以限制一个专家层的大小。 这一直是推动更大和更大的互联域的一部分。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>在我们继续之前,也许值得你解释一下 车架到底是什么 机架和机架内部的带宽差异,以及机架内外通信的全对全对全对全性.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>以Nvidia和Google为例, 以及包括我们在内的其它地方, 一般来说,架子是一种物理结构. 它的身高几米,一米或两米宽,取决于配置,它储存了一些GPU或XPU,一般大约是64.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>限制它一定规模的是发电、重量和冷却能力。 在许多情况下,由于这些物理限制,最终达到这种规模。 当我部署一个数据中心,一个数据中心 可能有数千个这样的架子。 我有一个高高的架子, 然后我把另一个架子放在旁边。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>你让它听起来那么容易。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对 我只是送他们进来。 在Nvidia的案例中,通信地形学. 他们实际上把GPU放在机架的外侧,然后将这些开关放在机架的内侧. 结果是这里有一套开关。 这些是NV开关。 然后他们运行一堆电缆。 每个GPU都有连接中间开关的电缆. 开关与所有GPU都有连接. 所有GPU都可以在仅仅两个hop中与所有其他GPU交谈:去开关,去其他GPU.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>现在,当我想离开架子时,我最后会走另一条路。 GPU的互联互通速度也慢得多,一般慢8倍左右. 我在GPU案中画的绿色是NVLink. 更一般地说, 您通常也会有一个缩放网络, 允许您连接到一些数据中心开关 。 所有的GPU都会有一些连接到一些数据中心开关的某个地方. 这是缩放,它往往在带宽方面慢8x左右.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>挑战在于,如果你想在两个架子上铺设一个专家层, 一半的GPU会想在这里和GPU交谈。 平均来说,当我看看这些GPU上的标志要到哪里去时,一半的标志要进入架内. 这是伟大的。 他们可以使用快速扩大的网络. 但一半的纪念品都想离开架子去其他架子, 他们需要使用一个慢得多的网络,从而成为所有模式上的瓶颈.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>一个不同的选择是, 为什么我这里没有大开关, 把所有东西连接到一个大得多的开关上, 这个方向有很多想法, 但总的来说,你之所以有这种等级的开关, 而不是一个大开关, 是用来管理电缆拥塞。 你只需要运行大量的电缆。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>对不起,你刚才问到的问题基本上是什么,为什么不是更大的推广?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>没错 为什么不只拥有一百万个筹码 或一千个筹码?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>是什么改变让Nvidia从8岁时的Hopper走, 然后Blackwell是72, 现在Rubin会是... 是500个东西吗?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>是啊,500美元之类的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>是什么让这种情况发生的?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>从霍珀到布莱克韦尔主要是决定从托盘切换成形式因子,而转向架子作为形式因子. 这是产品决定。 并不存在实质性的技术障碍。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>从64转到500左右,那里有Jensen的数学, 但至少有真正的4x增加, 这来自于一个更复杂和困难的架子设计。 这实际上是一个新的物理设计 运行更多的电缆。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>电缆的复杂性只是 找出哪条电缆跳到哪个 或者哪个信号从什么到什么的成本?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>让我们放大这个, 我将再次绘制这个图表,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>换句话说, 起初我只用两张GPU, 也许每个托盘都想有两条电缆。 我实际运行的垂直电缆 看起来像这跑出开关。 现在,如果我想把架子上的GPU数量翻一番, 我需要运行的密度是电缆密度的两倍。 我还需要运行这些。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>非常天真的问题。 但是,如果你看看一个物理数据中心, 似乎在架子里有很多空间。 我不知道, 电缆真的很大...</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>架子外面有空间 在车架里... 随着它们变得更加优化,这些架子非常紧凑. 还有连接器密度从托盘进入架子和架子的后飞机,而后飞机本身的密度非常高。 还有其他物理限制,包括电缆的弯曲半径. 你不会想抓住他们之类的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>那么,在实际中, 铺设电缆的物理空间是限制它的。 我当时不知道 真有趣,我还不知道 这似乎令人惊讶。 我们不能再把更多的电缆塞进去。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>Rack设计不是我的专长, 但当我和人们谈论他们面对的制约因素时, 你最擅长的是什么? 空间 架子的重量 它实际上真的很重,所以你需要足够的金属来避免沉没。 但是,然后你添加更多的金属, 它的重。 然后动力和冷却。 所有这些都在竞争。 现代的架子正在把所有这些推向非常极端的物理极限.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>GPT-4什么时候再次发布?. 是2022还是2023年?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>2023.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>摆 传闻说它超过一兆个参数。 似乎只有在现在,在过去六个月内, 模型才被发布, 其参数比三年前的模型要多得多,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>是因为我们等待的架子 有足够的内存 以持有一个五千亿的参数模型 及其 KV cache 足够用户使用很多序列吗? 或者如果你正在做RL, 类似的考虑 实际持有 KV cache 解决您想要解决的问题。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>如果你看看Hopper,你有8个Hoppers, 我想截至2022年,这大概是640千兆字节。 终于和布莱克威尔一起被部署在... ?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>近来. 也许去年。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>上个年月. 你终于有10到20兆字节的缩放量 足够5T型外加 KV cache.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>部署在规模更大的领域是一个巨大的解锁。 我在这里抽调了Nvidia Blackwell的部署。 Google的部署在很长一段时间内实际上拥有非常大的规模域.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这也解释了双子座似乎领先的原因. 似乎双子座成功过 预训练 长于其他实验室。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我无法确定成功部署更高的痉挛率能带来多少收益, 也可能是一大堆实际的模特儿, 特别是你是如何把专家混合在一起的。 我们已看到“DeepSeek”专家的混合, 这是一个巨大的创新。 我确信在模型架构和培训数据方面还有许多其他创新。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>很难把它们都分解开来, 但从你所能做的极限来看, 活性参数,就像我们所看到的, 受计算成本的限制, 和总参数受放大尺寸的限制。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-03">
+              <div class="chapter-number">03</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">00:47:12 · How pipeline parallelism spreads model layers across racks</p>
+                <h2>怎么样 流水线并行 将模型层横跨架子</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    <span>00:47:12</span>
+                  </div>
+                  <p>当您在单一的扩展域内运行时, 是否是专门考虑前向或后向, 或者专门考虑预填或解码? 或者它更喜欢总是在扩大 任何你的工作量, 无论你在做什么 预训练 运行, RL 生成, 还是用户的推断 ?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>真的很有趣,你觉得呢? 为了回答这个问题,我们需要谈谈沟通模式。 我们谈到了专家的交流模式。 这就是一切。 所有人都非常赞成全面连通, 而这正是我们刚刚展示的,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>除了专家平行主义之外,还有其他类型的平行主义,我们刚刚在这里表明了这一点。 在文献中是拉诺平行主义. 随着专家人数较少的趋势,这一点已变得不切实际,因此我们可以忽略这一点。 但另外两件事,我们可以得到的是数据并行论和 流水线并行它们更适合使用多个架子。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>让我们集中关注 流水线并行 特别的。 这是教育部的一层 我将在上面再增加一百层。 此时我可以决定,比如,移动到不同的架子,改变架子. 那会成为一个沟通瓶颈吗? 我们实际上可以解决 当它成为一个沟通瓶颈。 在做代数之前,让我们直观地描绘出路径。 我们将会有另一个MOE层, 还有另一个MOE层,等等。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我在这里换了架子, 之后又换了几层架子。 我们将要使用的方法来确定我们是否有通讯瓶颈, 也就是我们在改变架子时, 让我们写这个吧。 这里的提示是, 我们在这里寄出很多东西, 而我们在这里只寄出一件东西, 我们也许也做了很多次。 这才是改变。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我能猜猜吗? 只是出于好奇,看看我是否真的明白, 似乎你把批量大小送进货架。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>在这里? 对</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但机架内部的通信是批量大小乘数的GPU.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>已激活的GPU数量 。 我完全不给这个GPU发信。 这幅图上有1-3x更大的爆炸。 关键是,我根本不需要去GPU,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们将会讨论扩大规模在多大程度上是一个瓶颈, 我们将直接跳跃到扩大规模所花时间的比例。 这就是我们所说的数量。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>第一个考虑是,扩大速度比一般扩大速度快8x。 在基线上,如果带宽是相同的, 我们将会有这个1/8, 这是来自带宽。 但接下来,我们在发送多少数据方面有了一些扩展。 如果有一个 token 来这里,然后这个 token 在DeepSeek案中,可能有32名专家或16名专家。 联系到一些专家 这就是活跃专家的数量。 这同样也适用于多个不同的层次,所以也许我要运行两个层次。 每个阶段的层数也有多次。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>难道你不需要把整件事乘以二吗?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>为上下. 是的,有两个因素。 谢谢</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们希望扩大时间比扩大时间要长,因为扩大时间是更重要和宝贵的资源。 我们希望这个数目大于或等于一个。 这似乎并不难。 我们只需要克服8个因素。 因此,我们需要这三样东西的产品 大于8。 典型的情况是,我们有相当多活跃的专家。 可能只有8岁 然后,我们可以增加每个阶段的层数,直到我们满足这一点。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>事情的结局是,我可以有整条管道的架子, 一个架子做一层, 然后我转到另一个架子做另一层, 然后我转到另一个架子做另一层。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>令我感兴趣的是,实际上最好的平行主义策略是,它实际上与实际建筑相似。 这不是银河系的大脑问题。 比如,“哦,我们有专家,我们要把他们放在不同的GPU上,或者我们有不同的层次,我们只是把它们放在不同的架子上。 ” 我觉得这很有趣。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>剪切与模型结构相符.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>没错 它可能是更弱 与抗辐射平行论和什么的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>银河系大脑的思维方式是 一个模型被放大的 不同的维度是什么? 其规模依层而扩大,按模型维度而扩大,按DFF维度而扩大,按专家数量而扩大. 每一个数字,你可以选择 切在一起。 如果那些数字足够大, 最终就能够从中获利。 我们选择了其中两个。 另外两种模式,从模型的典型规模来看,是没有利润的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>伊利亚说:“今天我们不知道该做什么, 流水线并行和贺拉斯 他给我的朋友和我... 但是他给我们讲了这些不同的平行论. 他说问题在于 流水线并行 除了气泡之外,它还造成了这些建筑限制。 例如,Kimi有这些残留物,这些残留物的注意力放在后面的几层,因此很难以这种方式实施.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我想我们甚至没有充分阐明我们从中能得到什么好处。 流水线并行这些复杂性是真实的。 流水线并行 这是一个巨大的麻烦,但它确实给你一些好处。 你可以决定这些好处是否值得付出代价。 它有一些好处,推论,也许更大的好处在培训。 推论一下,我们存什么? 我们是用记忆时间还是计算时间节省? 没有 我们只是将记忆时间从一个芯片移到另一个芯片上,或者将一个架子移到另一个架子上。 运行时间没有实际好处。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>然而,我们正在节省的是记忆能力。 若我们觉得架子上的记忆是瓶颈, 流水线并行 允许我们大量减少这个瓶颈。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>与此相反的内涵... 在接受采访之前, 我和Axel聊天, 他正在解释 流水线并行,你必须做微波,而不是整批。 如果你做了微波弹,那么从定义上讲,你无法在所有用户或所有序列中摊还重负。 你不必用那么多记忆。 负面含义是我们不能摊还所有用户的权重。 或许应该解释为什么你必须做微型针头。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们画一下输油管泡吧? 这微博是什么东西? 流水线并行?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我将首先着重推论。 更简单一点。 我将抽出时间, 或许我会有四个架子。 我有一个推论, 这是推断数0。 它以一定的批量大小和步数运行 穿过所有管道阶段 像这样。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>现在,如果我们要说,“好吧,我们在这里进行第一推论,”这显然是一个巨大的浪费。 譬如每架三四时无作. 我们并不在这里运行一个推论, 我们尽快运行, 然后我们继续前进。 如果我们没有填好这个, 当我从这个推论中推断出来, 你为什么要这么做? 在训练方面, 但从推论的角度来说,做这个改变是自然的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>哦,有趣的是,我们是... 这有点明显,但是微批量和批量的区别根本不重要,因为你可以随便叫它。 这在培训中很重要,因为有最佳的批量规模。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>在你做一个完全的后退步骤之前,你想要在那个批次中积累所有序列. 如果你愿意的话 流水线并行 在训练中,为了避免这种泡沫,你需要...</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们该用这个来绘制训练图吗? 让我们做到这一点。 这个是推论图, 我会向前叫, 这样我们就不会出现错误的东西。 现在, 我们有一个前进的路口, 但在某些阶段,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们将在前方的通行证中做一些批次, 这里的推论部分是相同的, 但接下来我们做一个艰难的停站 在这个点上, 并让每个人向后转, 类似的数字是这样的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>也许值得澄清的是 硬停站的原因 是因为你想马上做一整批的后退步骤 然后,有最佳的尺寸 对于这个批量应该有多大。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>更小的总是更好的,实际上,是一种说法。 从 ML 趋同率角度来说, 较小的总是更好的, 因为您正在从梯度下降中获得最新的信息。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但从整个训练时间的角度来看?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>从整个培训时间的角度来看,从系统角度看,规模较小的情况更糟。 最佳的办法是这两者之间的权衡。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>所以,你选择一个批量大小, 对于这个批量大小, 你做一些量向前,然后一些量向后。 你问为什么那里站都站不住脚 与 流水线并行因为这里的空闲时间就是泡沫, 有一些更复杂的计划,叫做零气泡或一向前向一后向,它们以复杂的方式将前向和后向交织在一起.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>你可以在我的比特币 在泡沫。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对 更有用的是,你可以做重量梯度步骤,但也可以做比特币.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>推论: 流水线并行 任何你关心的东西,如批量大小或耐久性,都是中性的。 这不会改善, 如果你看这个推论的必然性, 如果它是管道运行,如果它都是在一个架子上... 如果全部放在一个架子上,我们就会把所有箱子都滑下来,然后继续排成一排,而时间不变。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>流水线并行 既不会更好也不会更糟糕的 这确实意味着你只是使用更少的内存容量每架。 因为现在不需要整个模型, 你只需要四分之一的模型, 你可以扩展。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>说得有道理 因此,它是一个没有头脑的人使用 流水线并行 但训练期间,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>即使推论,事实上,它并没有使用一吨。 这降低了你的记忆能力要求, 但实际上还有巨大的盈余。 我想你在说 布莱克威尔的架子有几十兆字节 这比万亿参数模型大得多。 一个万亿参数模型只需要一个兆字节,所以它已经适合了. 也没什么好处, 流水线并行 因为你正在减少一个已经相当小的数字。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>但它确实说理论上, 也许你有太多的记忆在那里。 你可以造出不同的硬件 来减少记忆 如果你在设计你的硬件,你可以说,“我不需要那么多记忆,因为我不需要重量来装在一个架子里。 我就能把重量装在八个架子上,</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-04">
+              <div class="chapter-number">04</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">01:03:37 · Why Ilya said, “As we now know, pipelining is not wise.”</p>
+                <h2>为什么伊利亚说:我们已知道, 流水线并行 这不是明智的。”</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    <span>01:03:37</span>
+                  </div>
+                  <p>宏观问题:每个人都在谈论记忆墙。 记忆越来越昂贵了 记忆力不足。 智能手机容量将下降30%, 这是令人震惊的,迪伦说超规模的 今年50%的CapEx用于记忆。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这是令人难以置信的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>什么是超大规模CapEx? 他们把其中一半用于记忆。 这是一个巨大的制约。 所以我们今年不会买新的笔记本电脑和手机。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但与此同时,我们有太多的记忆? 人们愿意将太多的记忆投入到这些系统中. Jensen为什么把这些记忆塞进这些架子里,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>在我们删除它们之前的方程式中, 我们在做内存时间,内存带宽和计算带宽。 让我们开始研究记忆能力。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们从记忆能力开始, 对内存的需求是总参数的数量. 这就是我们需要适应 我们使用的一些系统中的重量。 那我们也要适应KV KV 作为批量大小乘以上下文长度乘以每张字节 token.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我所争论的这个背景, 和我制造的案件 流水线并行有一些技术可以让我们解决这个问题。 让我们考虑在一些GPU上运行。 我们将有一个程度,那就是E,专家平行主义。 当我们在很多GPU上 被一个专家层磨碎的时候, 我们在多大程度上这样做? 几个GPU? 我们要说,这是,例如64。 那么,P将会是程度 流水线并行这是架子的数量,也许我们可以选4个之类的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这是整个系统的全部内存要求,但现在我要计算每个GPU的内存要求. 我将使用小写缩写。 显然,我们只是把这些数字 和它除以E和P。 非常容易。 是这个Ntot,加上上下文长度的批次,每秒字节 token,全部除以E乘P.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>为什么这样划分是正确的? 我们知道,参数是完全 在所有GPU 在架子上。 层层在不同的架子之间完全分开. 所以,这工作在这里。 将同样完美地在GPU的架子上,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>对不起,四号是架子吗?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>是啊,比如说。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这就是我们真正需要回去分析这个批量大小B的地方。 你评论说, 微量批量与全球批量存在。 让我们回到这个话题上来 流水线并行 这里的图表。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们还有一批要处理, 这不是真的。 如果你考虑一下解码如何工作, 我已经有了一堆代币 我已经产生了。 我做一个前进 通过一个我产生新的 token然后写给我 KV cache。然后我做另一个前传 产生下一个 token。我实际上要循环运行这批零。 事实上,我向前走。 一旦我完成了,我可以开始 接下来的循环在这里。 我们只是填写一下。 二、三、二、三,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>让我们把这批货物分成两部分。 这批将是全球批量大小。 B将是每个微小批量批量大小的微小批量倍数. 我们需要多少个微波炮? 本图中的微管数为4:0,1,2,3. 微小的批量尺寸仍然是这个2000年的号码. 对不起,不,这是300倍的垃圾。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>每20毫秒起降的列车就这么大</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对 这将是20毫升的列车。 全球批量大小是微型批量次数是当地批量大小的两倍. 本地批量大小由此硬件参数设定.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>微波炮的数量尽可能小,这样我们就可以包起来,不留下任何闲暇时间. 如果我们少一点,我们会有 闲暇的时间,当我们包装。 可见它与输油管级数相等。 这是目击证据, 这是4,也是4。 你可以看到它走在这里, 然后它环绕到管道的阶段。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>对不起,非常基本的问题。 这是真的吗? 今天的边疆模式 流水线并行 在推论中?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>当然,在大规模培训期间,这项工作已经完成。 可为推论. 我其实要说明为什么它不那么吸引人。 它对权重有用,但对KV没有那么有用.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>最大的挑战是... 让我们来填写。 这里的微型批量尺寸最终与管道级数相等. 当我们回到这里 把这些都换到这里, 我们得到了一些管道阶段的时间 时间这个小b出现在这里。 将这个加成两个术语。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们得到全师 由E时P在这里。 我们这里仍然有E时P分机,但P取消。 我们发现的是,如果你增加管道阶段的数量,重量数的内存足迹会不断下降,但激活数的内存足迹保持不变. 如此一来,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>你的大部分记忆... 一旦你做够了 流水线并行这个词变得非常小。 那个 KV cache 成为主导术语。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我知道这是错误的。 我只是在想为什么我的逻辑火车错了。 如果你是的话 流水线并行 通过许多不同的阶段, KV 值不会在层间共享. 为何没有帮助 流水线并行 跨越多层? 因为这样的话,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>您只需要存储一层而不是两层 KV 。 从这个角度看, 但是,与之竞争的是,你需要让所有架子在一次有益地忙碌起来,所以同时飞行的序列数量已经上升。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>啊,这有道理。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这些完全取消,你最终没有得到一个储蓄每个GPU。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>对 这根本上可以追溯到你无法分期摊还KV缓存的地步。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>首先,我们确定你不能分批分期摊还 KV 缓存。 现在,我们说,你也不能在输油管的各个阶段把它磨碎。 从这两个角度来看,这都很糟糕。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>真有趣,我还不知道 那么在推论期间做了些什么?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>&quot;深思唯&quot;的论文报告了他们所做的,即他们只是做了许多专家的平行主义. 实际上,你应该把专家的平行性提升到你的扩展域大小,然后做很少 流水线并行也许没有,也许两个,只是足够 使重量存储 不太大的问题。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这是唯一两个真正有意义的平行现象。 过去曾出现过高压平行主义,它正在一个专家内部切割,但专家现在如此之小,这并非一个有利可图的优化.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这是否意味着边疆实验室,当它们进行推论时,只是在一个扩大的范围内?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对 你可以看它如何取决于模型大小。 你可以有一个非常大的模型, 一个超过记忆的架子。 你应该做一些 流水线并行比如说,也许它极为稀少,这也是这样做的理由。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这可以追溯到讲座开始时的约定, 也就是这实际上也会告诉你AI的进步。 模型尺寸的缩放一直缓慢到最近...</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>让我确定我理解这个说法 声称你不可能经过更多的训练 我们无法轻易推论一个更大的模型。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>其实 流水线并行 连上下文都无济于事。 这完全有助于模型大小。 因为有能力做 流水线并行,至少一个架子不应该成为限制你适应模型参数的能力.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>你问的另一个考虑是,为什么它没有扩大,为什么更大的扩大域有帮助? 我们谈到了其中的一个方面, 至少在模型尺寸方面,我们有办法解决记忆能力问题,而不是 KV cache 大小,但至少与模型大小有关。 出现的另一个问题是暂时性。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我正要问,从架子到架子, 每跳的耐久成本是多少?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这在很大程度上取决于硬件。 我无法说, 我想大概是几毫秒左右,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>4是实际数字 多少 流水线并行 你可能会有阶段?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>所以这不算什么。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>少数 流水线并行 阶段,这不是一个巨大的延迟影响。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但我猜是每秒10毫秒 token.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>没错。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>2乘以4 -ish, 或者我不知道你说了多少... 每10毫秒 token 其实是很多。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>如果它从20到30, 或者类似的东西...</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>为了绘制它走过的路程, 这里您要从您的 GPU 或者 TPU 到一个网络卡, 然后到一个顶端的开关, 然后跳到另一个架子上, 做同样的事情。 你必须总结这些不同事物的后遗症.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>抱歉,这和数据中心开关一样吗?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>事实上,它可能升到数据中心开关并返回。 这取决于部署配置。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>明白吗? 并且因为它是解码和顺序的, 它们堆积在各阶段。 你不能同时这样做。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>没错。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这又让我们回到这个问题上,那么,扩大规模的大小是否与为什么AI模型尺寸在过去几年里一直是一样,无论是通过培训还是通过推论?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们谈了跳跳的耐久性 也只有tmem latense。 记忆时间延迟实际上通过更大的扩展域得到了巨大的改善. 我还记得这里的炸药。 重量的 tmem 等于内存带宽除以总参数的数目。 我们说的是哪个记忆带宽? 只是一个GPU? 这是GPU的数量,我可以同时使用这些重量。 我无法平行使用不同的管道阶段, 因为它们不同时运行, 但我可以同时使用我提升域中的所有GPU来装载重量。 这实际上非常有效。 基本上,我最后在这里有一个术语,这个内存带宽术语本身等于放大大小......</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>每个GPU的时间内存带宽.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对 时代GPU带宽. 这个术语并没有增加很多。 也许每代人增加1.5或2x,但是这个增加了8倍于霍珀.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>因此,扩大规模之所以重要,不是整个扩大规模的内存能力,而是真正的内存带宽。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对 流水线并行 完全解决了容量问题,但放大大小有助于解决带宽问题.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>带宽问题可以帮助你做更长的上下文长度, 随着这些模型增加,它越来越相关 agentic.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>它让你在低空运行模型 作为第一件事。 如果我做一个非常稀疏的模型,</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-05">
+              <div class="chapter-number">05</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">01:18:59 · Because of RL, models may be over-trained 100x beyond Chinchilla-optimal</p>
+                <h2>由于RL的缘故,型号在Chinchilla - 最佳状态之外可能训练过度100x</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    <span>01:18:59</span>
+                  </div>
+                  <p>超级小题大做 说明一个模型相对于你将要训练的数据量应该有多大。 但是现在,很明显,你并不只是在试图优化 最高质量的模型, 你可以得到的训练计算。 您想要用户通过培训和推论计算获得的最佳结果。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>所以问题是：为了让训练和推理摊销后的总计算量，在达到某种性能时最小化，你应该把模型过度训练到什么程度。但现在有了 RL，还多了一层考虑：你会先做一定量的预训练，而这部分预训练既用于 RL 生成，也用于最终用户的推理。我这里说的“过度训练”是指：单从训练计算效率看，本来用一个更大的模型、缩短训练时间会更高效，因为大模型学得更快；但你也许会选择一个更小的模型，花比原本更多的计算量来训练它，因为之后把它提供给用户时成本更低。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>让我使问题更加具体。 基本上,模型是否超过钦奇拉的优化程度? 这是否因RL世代而改变?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这是一个地方,我们必须做一些猜测 因为更新 Scaling Laws 模型流量没有报告,所以我们必须猜测。 一种方式来看它...</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>首先让我提出一个一般性的Heuristic主张。 如果我有一些成本, 我得到了一个总成本, 这是成本A和成本B的和,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对于许多曲线来说,最小的往往是成本相等的地方. 但有许多例子可以证明这一点。 例如,如果一个是1/x,另一个是x,它们往往在彼此相等时最小化。 这对前科和e-x以及其他各种事情也是一样。 基本上,我得到了一些曲线正在下降, 一些其他曲线正在上升, 它们往往在同样的时候最小化。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>从精神上讲,我猜你所描述的设定也是如此。 事实上,要证明这是真的,就要看 Scaling Laws 并配上这些怪异的代言人, 但遵循权力法律的东西 往往有这种财产。 因此我只提出这个主张,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>训练成本与推论成本均匀。 我们一般都能做到。 费用 预训练,这就是活动参数乘以 预训练。这里有6个因素,即FLOP的数量。 有著名的6ND公式。 然后在RL, 我们有大约相同的东西。 但我们现在的数据量是RL数据。 有额外的效率乘数, 或者低效率...</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>你并没有接受过所有训练。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>更糟糕的是,这需要大量解码。 解码运行时间往往少于培训。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>摆 所以如果你在RL的每一代人中 都做一个落后的传承,那将是6ND。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>所以这个数字可能比较小,对吧?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这至少是两个,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>在2到6之间的某个地方 以2到6的距离表示, 然后我们可以增加推论成本。 推论成本为2,活性参数数乘以数据推论.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>对不起,我想我说的方式 是超棒的。 对观众来说,每个参数前加后加为6. 独自前进是2。 这就是为什么RL,在那里你肯定会产生所有轨迹, 但你可能或不会训练所有轨迹,是2到6。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对 谢谢 然后推论只是2。 我们将解决这三个词基本上平等的问题。 这就是人们将要去的地方。 实验室掌握了更多的信息,说明在做更多RL方面有什么效果,例如,在做更多RL和做更多RL方面。 预训练我没有这种信息, 但我认为一个好的球场是他们每人的33%的分成。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我不清楚自己是否理解这一点。 另一个天真模型可能是RL+ 预训练 50%,推论是50%。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这也是一个有效的答案。 我无法为两者争辩。 他们没有多少不同。 三十三对二十五只是小因缘.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>让我们挑一个。 平等似乎足够简单, 这很直接。 我们马上可以看到,激活参数的数量完全消失,所以让我们来考虑一下。 我们只是要说, 预训练我决定用你的方式, 我在这里也没有效率。 数据在 预训练 加上一些α倍的RL数据 最终将等于β倍的数据推论。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>让我们大致把α大小。 这个α可能在2到6之间 6年以上,从本名与本名相比. 然后我们得到了一个低效的术语, 我想说这个术语可能在30%之间。 所以这个α会像1/10一样。 这个β其实是一样的。 这是第三个。 这是三分之一的30%。 所以,它也等于1/10。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>如果两者都是十分之一,那就意味着RL永远不会有落后的传承?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对 好吧,我们可以做到这一点2/10。 让它大一点。 再写一遍 这是2/10 这是1/10</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>你拥有的推论信物数量 仅仅是每秒数亿个信物的函数 我的模型被部署两个月后 我才能把信物送到下一个版本 这应该决定RL和RL中的符号数量。 预训练.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我想我们没有做对等的事情 预训练 以及RL, 数据在 预训练 应等于RL中的2/10数据,使其相当于费用。 对不起,1/10。 我倒过来了 如果效率低下,我们就要付出更多的代价,所以这需要1/10。 追踪这个... 这件事情的结局其实是, 写在这里... 这就像1.5,而这是一个。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>价值数十亿美元的计算只是流向另一个方向。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对吧? 我认为如果你用电子表格来做, 并且实际模拟出来, 你可能会注意到当资金流向下流。 所有这一切最后都接近了这里的模型 这30%可能太慷慨了 因此,让我们在这里说些类似1.5的话, 把这个留在这里。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我想现在你几乎可以读出来 推算符的数量应该与 预训练 我们无法解释的因素范围内,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>抱歉犯了基本的代数错误 看来应该比 预训练 纪念品?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这在总体上是正确的。 因为RL在机器时间方面效率较低, 预训练 时间,那么你应该少 符号,以便有相同的墙时间。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这一切都很有趣。 我从未考虑过如何平衡数据。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我认为,从成本平价开始是正确的, 但取决于你如何模拟成本, 这接近于数据平价。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>因此,为了对GPT进行最佳培训,每个使用GPT-5的用户,其流出的全部符数应等于进入的总量。 预训练和进入 预训练 是人类知识的总和 每个模型应该产生人类知识的总和,即它得到的输入输出.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对 人们会走哪条路? 如果你认为人们的预测能力并不完美,你还冒着风险,做一个不是前沿模型的模型,然后就放弃它,那么它就会改变成本的权衡,因为某些概率适用于推论。 并且你应该把推论符号分量</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>对 我们能算出比Chinchilla 更好的模型吗?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我认为我们只需要在这里做出一些现实世界的假设,以便做到这一点。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>推论符号, 我们完全可以数,对不对? 让我们说几亿。 也许现在一秒钟就有5亿个符号, 五亿金刚印次第. 一个模型在过时前部署两个月?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我无法在脑子里做到这一点。 你能把它输入电脑吗?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>2.6 x 1015 (英语).</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>好的,2.6×1015,请回答 这个数字可能太大了,因为这将成为家庭的多个模型。 让我们让它变小或10倍, 因此,我们估计每秒可能有5000万令牌,每个具体模型。 模特儿现场直播两个月. 大约20万亿的金币 然后,我们想把它与前沿模型中的主动参数进行比较。 我不知道最新传闻。 你知道吗?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>有人告诉我150万亿</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>主动参数?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>对不起,我的意思是代币。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>修习百五十万亿金刚印. 真有趣,我还不知道</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这很相似</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这其实相似。 所以数据 预训练.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>也没什么问题,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我认为,活跃参数的数量往往可能达到1000亿,类似的东西。 也许有点大。 所以乘以20 得到钦奇拉 token 计数。 因此,钦奇拉, DChinchilla, 大约两兆。 我们比这大一百倍。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>DChinchilla实际上是什么意思?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>那个 token 计数 预训练 钦奇拉 Scaling Law 我想是会推荐的</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>原来如此 训练过度了多少? 明白吗?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这二百万亿或一百万亿参数 与钦奇拉最理想的两万亿的比值, 就是它训练过度的金额。 这是百人训练过度的因素</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>一百岁 所以,如果你在这里考虑这一点, 在某种程度上,这是在正确的球场, 只是通过思考你希望 一切都如何平等 在计算... 如果OpenAI也意识到了这一点, 并且他们每秒提供一定数量的信使, 预训练 即使是50 % 或 多少,你也可以先确定这类数字。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这就是为什么你应该只是近似 任何地方, 因为有大错误栏 这一点。 不过,</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-06">
+              <div class="chapter-number">06</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">01:33:02 · Deducing long context memory costs from API pricing</p>
+                <h2>从API定价中推断长期上下文内存成本</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    <span>01:33:02</span>
+                  </div>
+                  <p>这是超级酷。 好吧,所以本着推断事物的精神, 我们可以公开检查这些模型的API价格, 也许我们可以从中吸取一些教训。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>首先,在更长的上下文中,双子座3.1如果超过200千个信使比低于200千个信使贵50%。 在高水平上,我理解为什么是, 但为什么具体50%?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>为什么具体说50%? 高水平,即使是在一开始,就是随着背景长度的增加,成本会增加。 我们可以再提这个 这是记忆时间对计算时间。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们从以前开始设置同样的方程式, 用来收集记忆的时间是重量和重量 KV cache,然后计算的时间,它只是加权的矩阵乘法。 我也会绘制成本曲线, 因此,这是成本曲线作为上下文长度的函数。 我们来计算。 作为上下文长度的函数,计算的成本实际上是不变的. 这里并不依赖上下文长度。 在现实中,有一些依赖性,但它是非常温和的,所以我们会忽略它。 所以,现在是计算的时候。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们也会根据背景长度来绘制内存的依赖性。 这开始于大量重量,然后随着上下文长度的逐渐增长. 也许从这里开始,然后随着上下文长度的逐渐增长. 所以,你拿最大的, 你看这里有一个插座。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这就是双子座可能付出的代价。 然后你想,你怎么能把定价结构 放在上面呢? 你希望确保无论背景长度如何,你仍然有利可图。 所以我们有两级定价结构。 也许我们有这样的东西,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我想它说了一些东西, 鉴于这个凸起值是200千米, 它可能意味着这有点符合这个交叉点。 也许不完全符合它。 我们甚至可以完成这个计算 看看它从哪里降落</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们可以解决每秒字节数 token 如果我们对活动参数的数量作一些假设。 因此解析每秒字节数 token计算时间是200千个。 因此,我们平等这两个。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们也会假设批量尺寸足够大, 因此我们会忘记这件事, KV cache。这最后是说,将这个词复制到 token 超过内存带宽将等于FLOP上激活的参数数. 接下来,我们将解决每字节 token这里没有批量尺寸 它出现在这里,然后它取消了 当我们到达这里。 我放弃了背景的长度。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这样我们就可以插上数字。 这是我们之前看到的对数。 这是1/300,它在许多不同的硬件平台上相当稳定. 我们推测,也许激活参数的数量是1000亿。 我们所说的背景长度为200k。 但这里有些不对劲 上下文的长度应该放在分母上,而不是数字上。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>1667. 近两千字节.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>实际上,这是可信的。 你说两千字节左右 让我们做个理智的检查, 有两种机制 人们用少量的字节来注意 token一种是密集的注意,多层重复使用。 角色AI在博客上留言, 在同样出现在Gemma模型中的“字符AI”模式中,全球背景——我们在这里所谈论的其实就是这种背景——被分享到所有层面。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>为了让这个到千字节,你可以得到它, 例如,作为128个头,这是典型的。 然后,字节数一般是注意层数乘以二倍dhead乘以KV头数. 这是每层独特上下文的数量.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>您是否在许多层次上分享上下文, 还是只使用一次? 在&quot;字符AI&quot;类模型中,这个数字是1. 我们说这是128。 这是一个选择,通常从一个... 对不起,这是KV头,我的意思。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>头和KV头的区别在于... ?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>KV头是存储在内存中,存储前作符号内容的头. Q头是回收头. 他们只是暂时使用, token。在这个自动递减的背景下,我得到了KV头 与所有背景相关联,然后Q头 与这个新的 token 在这里。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但这个头,128。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对不起 这个d头是矢量的维度. KV头数一般在1到8之间. 例如,通过8个KV头和一个128个D头来做到这一点是完全合理的。 这就给你这个号码 或者你可能拥有更少的KV头,但更多的层。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这是通过密集的注意力到达那里的方法之一。 也有一种途径, 通过很少的注意力到达那里, 在那里你增加了所有这些数字, 但你有一个1/sparity术语。 我觉得这个数字是可信的, 如果也许有点小。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>他们通过API定价泄露这么多信息,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我的意思是,你被激励去定价 接近你的成本,因为 否则有人可以挖你。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>也许我们可以了解一些关于输入与产出价格的差别, 以及这些模型中解码与预填的区别。 我想最后我检查了一下,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我不记得了。 过去我所看到的,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>好吧,这更合理。 因此, 这是下一个处理的计算 token 在解码。 假设你正在做预填, token,您正在同时处理所有符号。 我想说,这将是时间 长度预填?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>或通经之长短. 如果我们能把解码当作一个传球,然后就把预填当作一个有多个传球.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>摆 所以也许前缀? 好吧,记忆。 您不存储 KV cache 以预设的记号发誓,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>如果我想澄清的话, 我们做一些解码 这样。 我们可能会回来做更多的预填。 如果你认为这是一个聊天环节,用户会说点什么,AI会生成一个响应,然后用户会说别的,我们预先填充这个. 也许这是一般情况,而不是这样。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>事实上,这就像你读一个文件什么的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>阅读一个文件或AI正在响应一个用户输入,工具呼叫,或非AI生成的任何东西.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>好吧,假设我们在这里。 你之前会计算出这一切的 所以只是前所未有的KV 但是这个记忆成本是多少? 嗯,这个的内存带宽成本。 如果你正在做闪闪的注意,它会 --</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这基本上是暂时的。 连主记忆都没有。 别管了</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>没错 所以就是以前出现的一切 不只是那样吗?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>记忆时间实际上没有任何调整。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>摆 不错 因此,这是一个很小的改变。 这个术语使得它5x更昂贵. 为什么? 这能告诉我们什么? 这能帮助我们抑制什么变数? 唯一可以改变的就是计算结果会因此增加5x的成本.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这是一次通过的时间, 但实际上 代币的数量是那么大。 我们要每笔钱 token事实上,或时间每 token.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我不确定自己是否理解。 这是处理下一个 token 在前缀?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>嗯,实际上处理整个批。 以这个代价,我们已经 处理了这么多的代币, 长度的预填。 或者我猜到通行证的长度 不是这个前缀,而是这个代价。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>摆 让我们通过这个途径。 所以这是5x更贵。 输入值5x更贵.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>事实上,产出比较昂贵。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>输出5x更贵.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们希望实现的结果是预填是计算有限,解码是内存带宽有限.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我们为什么不这样做呢? 我们为什么不用X轴上的Len-pass和Y轴上的T来标示呢?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们要每笔钱 token因此, 这是正确的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我对此感到困惑。 伦 -通过是... 这似乎应该更高,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>预填有更大的长度通过. 对</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但为什么更便宜?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>为什么成本会更高? 这是按长度划分的。 这会让记忆成本更低廉。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>摆 那就让我想想 我们基本上有四条不同的台词。 让我们先进行预填... 让我们先解码。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>通行证的长度,当它是一个,那就是解码。 当它更大,那是预填。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>哦,没关系。 原来如此 这有道理。 复说 it言. 所以,计算,如果你基本上有 这个除以Len -pass, 所以这个数量。 这其实并不因T而异, 这很巧妙 这是...</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这是解码。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>解码 对 现在,Tmem,我们有 整个事情除以Len -pass。 这其实并不重要。 让我们说, 这又解码了</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>所以,随着前缀的长度上升,或者通过,你的内存带宽时间下降,这意味着在之前你被内存带宽束缚的程度,你可以避免被内存带宽束缚.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>他们的预填费比解码费少的事实确实表明,他们在内存带宽上受到相当程度的瓶颈,至少对他们来说——因为这相当于成本,是租用计算费——这是1,这是5。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>没错。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>因此,事实上,它是巨大的内存带宽瓶颈。 真实的图表看起来是这样的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>它仍然交叉,但是是的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>没错 让我这样做。 这是内存和计算时间之间的解码漏洞. 好吧,有趣的是,我们是...</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>另一个有趣的是,为什么缓存点击率这么便宜。 如果我没记错的话 缓存点击率就像10x... 根据所有这些模型的定价, 如果你真的碰到了缓存,那就10x。 假设这是在HBM中保留某种东西的代价,而不是仅仅撤离它。 但如果你把它留在HBM,那么再次加载更便宜?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对 有两种方法你可以生产 KV cache (单位:千美元) token。你可以从头开始生产,通过从底部计算 token 身份证 很小 或者你之前可以生产出来 储存在记忆中</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>成本比率确实是指这两种生产机制之间的比率。 缓存缺失意味着您已经从所有记忆中删除了它, 你甚至可以再往前走一步 想想你存储的记忆层 你可以把它存放在HBM。 还有比HBM更慢更便宜的记忆,比如DDR在您的主机上,或者闪存上. 你可以做的之一是计算每个内存层次的位置是否合理, 这与你准备储存多久有关。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们想看看存储在几个不同的记忆层的成本,以及再物质化的成本. Remat意味着重建所有房屋的成本 KV cache 在你删掉后,我们把它重新变成物质化 基本上,这要花上下文的时间。 事实上,我们看看每个成本 token因此,我们不需要随处可见如此漫长的背景。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>重塑一个 token 页:1 KV cache我只是需要把整个模型都传出去 这是计算时间。 我必须以任何速度重新运行计算器 我的GPU做它, 然后我乘以我的GPU美元每秒。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>对不起,原谅一个天真的问题。 为什么没有四重词?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>有一个四重词。 它出现在计算。 作为近似, 我选择去除它。 我将很快地告诉你, 如果你看每个成本 token,或每架FLOP数量 token,有的FLOP是用来做重量矩阵乘以函数的:</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这是平坦的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>...文字长度。 接下来是数倍数 从做 KV cache,它随你所关注的事物量的线性上升。 这上面的坡度太低了, 当你这样画的时候, 它非常接近一个平坦的线。 你开始注意到四极词或线性词的影响 以数百万个符号表示 因此,它只是不 超级相关。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>为何没有超过百万的公司? token 上下文长度, 如果这是真的 ?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>长背景有两个代价。 一个是内存带宽成本, 我们已经花了很多时间分析。 这就是这个东西。 另一个是计算成本。 计算成本几乎总是受到基本原则的强迫,成为比内存带宽成本小得多的坡度. 将你限制在真正的大上下文的主要事物是内存带宽和内存容量,这正是这个效果.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>达里奥(Dario)在播客上说过这个想法,其他人也说过 : “ 我们不需要为AGI继续学习,文中学习就够了。 ” 如果你相信,那么你必须认为 我们必须得到一亿...token 语境长度以拥有相当于与您共事一个月的雇员。 现在,也许这已经不是少了注意力之类的事情了。 但如果你这么认为,那么一些ML的内幕 将不得不改变 允许一亿, 像内存带宽,token 上下文长度。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>斯派斯的注意可以肯定地让你脱身,因为你得到了这个方根. 让你大有进步 但是如果你看看模型的上下文长度的历史, 从更早的模型, 如GPT-3, 也许到GPT-4, 我不记得何时发生了转折, 在去年的一两年里, 我认为,这表明这是合理平衡的费用点,而且大大超出这一范围是禁止成本的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>不是因为计算成本 因为内存带宽...</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>因为内存带宽,是的。 事实上,我并没有看到解决该问题的好办法。 HBM就是它的位置. 情况并没有好转。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>为什么人们的注意力不够解决呢?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>斯派斯的注意是一个很大的改进. 也许这已经很贵了 这不是无限进步, 因为如果你太少,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>经验结果是,背景长度没有增加那么多。 我认为这是因为这里的记忆墙没有解决办法。 过于稀少意味着你正在关注一个很小的附属物,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>说得通</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这些不同方式的合成成本是多少? KV cache从零开始计算 是基于我的GPU时间。 我必须做一定的倍数,我花费的GPU时间来制作.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>在HBM中储存。 这真的是我的字节每 token。我只需要有一些字节的每个 token,然后我需要存储这个 在HBM。 将用掉我的一些HBM能力。 我无法使用GPU。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我该怎么定价? 或许我说成本与我使用的HBM比例成正比。 也有一些GPU美元。 让我们再做一个记忆层, 闪光和DDR也一样</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我把这些放错栏了 我本想做两列的 我想做的区别在于, 回收成本, 这是每秒的成本,而这是瞬间的成本。 重新物质化需要回收成本, 这是我放错位置的 这其实只是维持成本, 所以我会改写它。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>如果我们只是储存在HBM, 如果我们在DDR中储存, 我们得到同样的东西在这里: 字节每 token 超过复员方案容量的每秒复员方案费用。 但是现在这需要比HBM更高的回收成本 因为我们需要把它复制到HBM中 所以,这是字节每 token 超过DDR带宽。 然后,这也消耗了一些复员方案。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>每次升级都有DDR和闪光?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这真的是一个部署问题, 你可以选择。 Nvidia确实以这种形式部署。 两者都有</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>为何不用内存带宽来分取HBM字节?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这取决于你定义的检索是什么。 在这里,我定义检索是,把它移到HBM中,以便你能够开始对它进行实际的推论。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>因为如果它已经存在于HBM中, 你可以在从HBM到SRAM的过程中进行计算 ? 真有趣,我还不知道</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>是啊,比如说。 这三件事,我想我订错了 总体来说,如果你在平衡两个成本,而且记忆层次上有不同的层次,你应该期待随着成本的上升,这一成本应该下降。 你可以看到零的所在 我该先叫他们这个,这个秒,这个三分之一</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>如果你要坚持很短的时间,那么所有这一切就乘以持有时间。 这个也是 这个也是</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>有趣的是,他们有不同的价格来写。 您在API中指定这5分钟对1小时吗? 这表明五分钟是HBM,一小时是DDR。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我认为这是一个很好的假设。 如果你看看数字,也可能发现数字的低一层,是DDR对闪光。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>真有趣,我还不知道 我将查价差。 基础输入令牌为每百万个令牌5元.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>基地,意思是再现 这是5美元。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这是5美元用来“收回”。 然后写作,大概 HBM, 五分钟是6.25。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们也许可以按时间长度确定哪个记忆层次。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>五分钟对一个小时。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>没错 我认为这可能会成为你所处记忆层的排水期。 也就是说,鉴于我知道我会持有5分钟的东西,我想选一个每5分钟能读到的记忆。 我可以每5分钟读一次整个记忆,ballpark。 这是记忆的耗尽时间。 所以,如果我把存储容量 超过存储带宽, 我希望这相当于5分钟。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们为HBM做了这个计算 对于HBM, 我们知道这个号码是20毫秒。 HBM太小了 解甲返乡方案可能大约是数量级或2级,所以这大概是几秒钟,比如1到10秒。 我无法记住这些数字, 但一般来讲, 然后旋转盘, 巨大的不同, 大约在一个小时。 因此,这实际上可以识别闪存和旋转磁盘的层次。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>对不起,为什么这是计算? 这就是被带宽分割的存储能力?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我们列出了其中四个。 你选择哪一个记忆层 是关于尽量减少成本。 你用的是多少设备? 您正在使用某部分设备来支撑它, 然后您正在使用某部分设备来获取它。 我用的是10%的设备。 我想平衡这两个部分。 这表示我撞到了正确的东西。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>说到这里, 我将坚持这段时间, 然后这里会有一些时间,这是时间的节省。 基本上为了平衡这两个成本, 我希望回收时间 等于持有时间乘以容量的一小部分。 因为这是检索时间, 这是多少其他东西我可以同时持有。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>基本上,你想要把东西存放在那里太久, 以至于它在那里的时间就是把东西放进去放出去的时间。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>是啊,基本上是这样。 我认为这也许表明这两层是闪光和旋转的磁盘。 我非常震惊地看到旋转盘被使用,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>真有趣,我还不知道 也疯狂地说,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>但在某些地方是有用的。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-07">
+              <div class="chapter-number">07</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">02:04:02 · Convergent evolution between neural nets and cryptography</p>
+                <h2>神经网和密码学之间的趋同演变</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    <span>02:04:02</span>
+                  </div>
+                  <p>我们坐下来是因为我想问你一些不需要黑板的问题。 你有一个非常有趣的博客文章, 其中你谈到,在高层次上, 不同密码协议的架构 看上去很像神经网络。 他们需要将信息混杂在一起, 对于密码协议来说, 必须确保对散列函数的每一个新输入, 对于神经网络,当然,他们需要考虑 这个信息块如何改变你应该做的 这个其他信息块。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我认为这是一个非常有趣的问题。 从某种意义上讲,他们正试图做反面的事情。 密码协议试图获取有结构的信息,使其看起来与随机性无法区分. 神经网络试图把看起来随机的事物——蛋白质序列,DNA,粘合文字——从中提取更高层次的结构. 他们有类似的高层机制, 我想知道你对此有什么看法</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>我试图寻找其他的例子 混合和杂乱无章的出现。 几乎有一个实际例子, 从字面上讲,首先用这种方式挑动它,然后用这种方式挑动它的想法并不太坏。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>除此之外,回到数字世界, 有一些差异, 你所呼出的是一个相当强烈的差异。 它的出现方式,如果你只是随机初始化一个神经网络, 也许它也是一个合理的密码, 因为随机初始化将以一种复杂的方式搅拌。 它可以做你想做的。 谁知道呢?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>可以解释的是梯度下降。 可以区分神经网络,获得有意义的衍生物. 我们做了很多工作来避免衍生物过于复杂,所以剩余连接保持了它被抑制和简单. 我们所做的事情也一样。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对密码密码的最大攻击之一是区分密码. 密码在不同的数字字段运行. 它们运行在两个元素领域, 所以只是二进制, 而神经网运行,在理论上, 在实际数字领域。 你必须区分二进制数字, 但你绝对可以区分一个密码。 这叫做差异密码分析。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>基本上,它所说的是,如果你对投入稍有不同,那么就很难使产出的差别很小。 一个精心设计的密码器的全部工作就是使输出的差别非常大. 其区别在于,此时的优化目标涉及复杂化. 他们没有同样的剩余连接,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我猜两个合并的地方是后门 在LLM中有一个后门, 你认为这是投入吗? 这不是对前进通道的投入, 你试图隐藏一个输入 落后的通道。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这是对抗性的? 这实际上是一个地方,你得到 精确的雪崩财产 密码也有。 对图像分类模型的负面攻击, 是关于找到一个很小的扰动 图像完全改变分类,完全改变输出。 而神经网则不受欢迎。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>好吧,所以我问你, 神经网络 被实际用于密码学? 我们意识到在黑板上做这个可能更好。 他们真的被用来加密吗?</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>用神经网做密码学... 一般来说,创建新的密码是一个非常危险的命题. 几乎都断了 他们中的99%都破碎了, 但另一个方向至少是一个非常明确的例子,是相当有成效的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>并被输入神经网, 这个想法是,你可能有一些功能f, 并不是不可逆的, 但你喜欢这个功能,因为它做有趣的事情, 比如它做 MLP。 或者它以有趣的方式混合它。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>你希望从中创造出不可逆的东西。 我们将要做的构建将是一个双输入函数,而不是一输入函数。 我们将会应用f(x). 我们必须记住X是什么, 所以我们要坚持在这里, 这样我们就可以反向工作, 我们将会记住你,</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>如果你认为我有这个输出,我想恢复x和y, 我很容易恢复x。 我刚刚读完了。 如果这玩意叫做z, 我可以用z减f(x)来恢复y, 因为我已经恢复x。 这意味着这种建筑是不可逆的.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这在密码上用到一吨,现在仍在使用。 这是构建密码的主要机制之一。 通常你希望密码是不可逆的, 特别是密码层, 因为这有更好的密码特性。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这实际上已被移植到神经网中。 2017年有一篇名为RevNets,可逆网络的论文. 它所做的是使整个网络是不可逆的。 你可以把它应用到任何网络,像变压器网络. 我做一个前传, 但我可以运行整个后传 也。 整个神经网络是不可逆的 完全与这种构造。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这张纸把它应用到一些层,例如变压器层. 我们拥有这个功能f, 通常我们只有一个输入, 然后一个剩余连接出来, 它在这里得到添加。 现在,这个变化将是我们得到了两个输入, x 和 y. x 通过函数, 得到添加到y, 然后成为新的 x, 输出 x。 然后这个x成为输出y.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>真正的这是什么, 如果你想到两层后, 是你前面提到的事情。 它正在从两层背面进行剩余连接。 此 Y 来源于上层, 是那里剩余的连接 。 由于这种构造,整件事是不可逆的.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>为什么我在乎? 不可逆之物为甚么. 最有趣的是训练 狦и稱玡秈毙癡... 假设我有四层, 我得把所有激活器都写给HBM 我这里有一个HBM的足迹, 它在层数上是线性的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这实际上是训练期间最大的记忆足迹. 这是正常的训练,然后我向后走,然后逆向阅读。 前传后传,后传后传. 我得读出来</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>这篇RevNets论文的想法是,因为它是不可逆的,我根本不需要储存。 我完全可以再造它。 我走过前路, 当我走过后路时, 这最终是记忆保存, 这是一个很好的主意。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>真有趣,我还不知道 在某种意义上,你花费更多的计算来保存记忆。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>没错。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>真有趣,我还不知道 这与你正在做的相反 KV cache与 KV cache,你花费更多的内存来保存计算。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对 花费更多的内存来保存计算,在硬件所在的地方一般是有利可图的.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>真有趣,我还不知道 超级好玩 雷纳,非常感谢你 我觉得这真的证明了工作室和黑板背后的愿景。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>对</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>酷,非常感谢你这样做。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Reiner Pope</strong>
+                    
+                  </div>
+                  <p>谢谢</p>
+                </div>
+                
+              </div>
+            </section>
+            
+      </article>
+    </section>
+    </main>
+  <footer class="site-footer">
+    <p>Longform Daily · Notes filed by publication date.</p>
+  </footer>
+</body>
+</html>

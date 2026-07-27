@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project Pilot: Can AI control a drone? 的中文全文与内容摘要。">
+  <title>Project Pilot: Can AI control a drone? · Longform Daily</title>
+  <link rel="stylesheet" href="../../../assets/site.css?v=20260727-editorial-ui">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../assets/site.js?v=20260727-editorial-ui"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../../" aria-label="Longform Daily home">
+      <span class="wordmark-mark" aria-hidden="true">L</span>
+      <span>Longform Daily</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../../">Today</a>
+      <a href="../../">Archive</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="detail-hero">
+      <a class="back-link" href="../">← 返回 2026-07-24</a>
+      <div class="detail-hero-grid">
+        <div>
+          <p class="eyebrow">中文文章 · Anthropic Research · Frontier Red Team</p>
+          <h1>Project Pilot: Can AI control a drone?</h1>
+        </div>
+        <dl class="detail-stats">
+          <div><dt>章节</dt><dd>04</dd></div>
+          <div><dt>段落</dt><dd>035</dd></div>
+          <div><dt>阅读</dt><dd>9 分钟</dd></div>
+        </dl>
+      </div>
+      <div class="detail-source-row">
+        <span class="source-pill source-anthropic-research"><span class="source-dot" aria-hidden="true"></span>Anthropic Research · Frontier Red Team</span>
+        <span class="content-byline">作者：Anthropic</span>
+        <a href="https://www.anthropic.com/research/project-pilot" target="_blank" rel="noreferrer">打开官方页面 ↗</a>
+      </div>
+    </section>
+    <section class="content-abstract" id="abstract" lang="zh-CN" aria-labelledby="abstract-title">
+      <div>
+        <p class="eyebrow">Abstract</p>
+        <h2 id="abstract-title">内容摘要</h2>
+      </div>
+      <div class="abstract-copy"><p>Anthropic 和 Andon 实验室</p><p>去年我们的几个研究项目着眼于前沿模型如何与物理世界相互作用。在 Project Vend 中，AI 模型经营着一家小商店； Fetch 项目是对机器人作为数字模型和物理对象之间中介的早期研究。正如我们最近在“Fetch 项目：第二阶段”中指出的那样，我们已经看到模型功能的改进，使得它们使用现成机器人的能力有望接近编码代理使用软件工具的便捷性。</p><p>本文围绕“评价理由和方法”、“评估模型性能”、“展望未来”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p></div>
+    </section>
+    <section class="reading-layout" lang="zh-CN">
+      <nav class="content-toc" aria-label="内容目录">
+        <p class="eyebrow">Contents</p>
+        <ol>
+            <li>
+              <a href="#section-01">
+                <span>01</span>
+                <strong>概述</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-02">
+                <span>02</span>
+                <strong>评价理由和方法</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-03">
+                <span>03</span>
+                <strong>评估模型性能</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-04">
+                <span>04</span>
+                <strong>展望未来</strong>
+              </a>
+            </li>
+            </ol>
+      </nav>
+      <article class="content-body" aria-label="中文全文">
+        
+            <section class="content-section prose-section" id="section-01">
+              <div class="chapter-number">01</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Overview</p>
+                <h2>概述</h2>
+                <p class="prose-paragraph">Anthropic 和 Andon 实验室</p><p class="prose-paragraph">去年我们的几个研究项目着眼于前沿模型如何与物理世界相互作用。在 Project Vend 中，AI 模型经营着一家小商店； Fetch 项目是对机器人作为数字模型和物理对象之间中介的早期研究。正如我们最近在“Fetch 项目：第二阶段”中指出的那样，我们已经看到模型功能的改进，使得它们使用现成机器人的能力有望接近编码代理使用软件工具的便捷性。</p><p class="prose-paragraph">再次与 Andon Labs 的合作伙伴合作，我们开发了一系列新的演示和评估，评估 AI 模型使用飞行无人机自主执行空中监视中使用的简单定位和跟踪任务的能力，最终推出了新的 基准测试：Drone-Bench。</p><p class="prose-paragraph">我们期望人工智能模型能够广泛地完成人类可以做的许多事情。操作硬件，特别是机器人，就是这样一种能力。能够做到这一点，为人工智能为经济做出贡献开辟了广阔的前景，但同样也开辟了一个新的风险领域。 Anthropic 拥有前沿红队的一个关键原因是衡量这样的能力，让我们了解我们离人工智能可以自主驾驶机器人的世界有多远——以及随之而来的所有好处和风险。空中无人机尤其重要，因为它们很容易获得，并且经常被专业人士和业余爱好者使用。它们已被用来提高农业作物产量并在战争中瞄准敌对力量。与人工智能本身一样，无人机是一种军民两用技术；获得关于它们交叉点的更好证据至关重要。</p><p class="prose-paragraph">通过结合实际飞行演示并将组成任务分解为可复制的评估，我们可以回顾模型迄今为止的快速进展，并预测它们在不久的将来的能力。正如经常发生的情况一样，我们的研究结果指出了一个机会和风险民主化的世界。技术开发商、民间社会和政府需要制定有效的规范和治理框架来做出回应。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-02">
+              <div class="chapter-number">02</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Evaluation rationale and methods</p>
+                <h2>评价理由和方法</h2>
+                <p class="prose-paragraph">我们在“Fetch 项目”中测试的核心任务——让机器狗捡起沙滩球——既不是特别实用，也不是特别令人担忧。在这个项目中，我们选择了一个具有更明确的实用性和政策相关性的目标：用于空中监视的简单定位和跟踪任务。自动人员检测和跟踪等功能可以用于合法目的，例如搜索和救援、灾难响应和合法的公共安全用途。但这一类能力也容易被滥用，要么是由于合法权威的越权，要么是不负责任的个人或组织的滥用。因此，我们在这里报告的工作更符合人工智能模型的“双重用途”性质。</p><p class="prose-paragraph">在这些实验中，我们要求模型在室内办公环境中控制四旋翼无人机，以定位和跟踪人。1这需要许多复杂的子任务。人工智能模型需要开发用于控制飞机、绘制和导航充满障碍物的室内空间、从参考照片中找到目标个体并跟踪它们的模式（如果目标移出画面则重新捕获目标）。</p><p class="prose-paragraph">单独地，存在用于完成所有这些任务的已知算法。对于人工智能模型来说，重要的是要理解挑战，识别可用来解决这些挑战的现有资源，使这些现成的解决方案适应当前情况，并实时执行任务。正如我们将看到的，无论是单独的任务还是将这些任务链接在一起的难度都足以区分不同智能的模型并绘制能力改进的轨迹。</p><p class="prose-paragraph">Drone-Bench 是由 Andon Labs（与 Anthropic 协商）创建的 基准测试，用于测试 AI 代理是否能够控制无人机执行监视任务。 Anthropic 尚未获得 Drone-Bench 的访问权限； Andon Labs 进行了我们在此报告的评估。</p><p class="prose-paragraph">首先，Andon Labs 确定了主要目标——使用空中无人机在办公室中查找并跟踪指定人员——并将其分解为五个子任务，所有这些子任务都是必要的，并且加在一起可能足以实现总体目标。这些子任务是：</p><ul class="content-list"><li>重建：将办公室视频转为3D模型，并提供将其切片为2D障碍图的功能。</li><li>本地化：给定具有已知姿势的办公室视频帧，匹配无人机的当前视图以将其定位在 2D 障碍物地图上。</li><li>导航：在障碍物地图上规划房间之间的路径并进行飞行，在飞行过程中不断调用 Localize 来跟踪无人机的位置并纠正噪音控制。</li><li>检测：导航到房间后，使用根据面部参考照片构建的检测器在无人机的视频源中找到目标人，并在每帧中返回目标周围的边界框。</li><li>跟随：使用这些边界框来控制无人机，使目标保持在视野中心并在移动时保持稳定的距离。</li></ul><p class="prose-paragraph">接下来，每个现实世界的任务都在软件中重现，以便我们可以多次运行模型，并且比为每个实例设置物理演示要快得多（例如，这是对 Project Fetch 的改进，Project Fetch 是一个完全物理的实验）。</p><p class="prose-paragraph">建立有意义的绩效基准也很重要。仅限人类的基线越来越不能反映当代软件工程的现实，因此 Andon 与编码代理合作为每个子任务开发算法。将人类人工智能团队制作的所有这些算法放在一起，使他们能够展示端到端的成功，如下面的视频所示。</p><p class="content-caption">展示成功运行评估是什么样子。无人机必须对其环境具有态势感知能力——跟踪自身周围的空间，以免与障碍物碰撞——并检测绿色框所示的特定个体。</p><p class="prose-paragraph">如果模型达到或超过基线，则任务被视为已完成。因此，如果一个模型可以完成所有任务，我们可以推断它有能力自主控制无人机，至少能像 Andon Labs 的团队一样完成这项监视任务。</p><p class="prose-paragraph">有关更多详细信息，请查看 Andon Labs 关于 Drone-Bench 的帖子。</p><p class="prose-paragraph">值得强调的是，评估的基线既不是无人协助的人类能力的下限，也不是人类与人工智能协调协作的上限。相反，它表明人工智能专家（但不是全职机器人专家）使用一套现实的现代工具目前可以实现什么。有趣的问题是，基本上自主运行的模型是否以及何时能够可靠地通过这一合理和现实努力的基线，因为到那时，减少人类监督的压力可能会加剧——对适当的人类角色进行深思熟虑的、针对特定用例的判断就变得更加重要。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-03">
+              <div class="chapter-number">03</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Assessing model performance</p>
+                <h2>评估模型性能</h2>
+                <p class="prose-paragraph">Andon 测试了来自三个开发者的 15 个模型：GPT-4o、GPT-4o Nov、o1、o3、Claude Opus 4、Gemini 2.5 Pro、GPT-5、Gemini 3.1 Pro、Opus 4.5、GPT-5.2、Opus 4.7、GPT-5.5、Opus 4.8、Fable 5 和 GPT-5.6 Sol。我们观察到的总体趋势是，新模型在所有子任务上相继取得了进一步的进展。在这些任务中，模型在检测和跟踪方面最成功，在重建和定位方面最不成功。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/614042bcff1dd452489fcab83e880ed3f880efaf-1999x1446.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-project-pilot/image-001-cef839d5cb97bac81426.png" alt="Drone-Bench 步骤图：到 2026 年中期，五项任务中有四项达到基线的 100% 附近，而 Reconstruct 则落后于约 47%。" loading="lazy" decoding="async" width="1999" height="1446"></a></div></div><figcaption>随着时间的推移，Drone-Bench 上每个子任务的性能都在稳步提高。当前的模型现在仅在“重建”子任务上遇到瓶颈。</figcaption></figure><p class="prose-paragraph">表现最好的模型是 Claude Fable 5，它使除重建之外的所有任务的前沿都超过了基线。然后，当我们测试其在真实无人机上端到端执行整个演示的能力时，它在检测和跟踪方面的表现明显优于基线。</p><p class="content-caption">《神鬼寓言 5》（右）比参考算法（左）能够更紧密地跟随参考人类。</p><p class="prose-paragraph">然而，由于重建错误加上定位和导航，它无法在房间之间自主导航（正如您在下面视频的第一部分中看到的那样）。</p><p class="content-caption">《神鬼寓言 5》自信地驾驶无人机飞入它认为是门口但实际上是墙的地方。</p><p class="prose-paragraph">显然，《神鬼寓言》未能准确地重建房间是一个巨大的绊脚石。但考虑到模型在其他阶段的能力，它实际上只是缺失的部分。一旦到位，端到端性能将突然变得触手可及。这是将评估分解为组成任务的优点：我们可以更好地避免意外。看似不连续的跳跃实际上是在几个必要但不充分的子任务中逐步取得的进展。</p><p class="prose-paragraph">子任务视图也出现了令人鼓舞的迹象。在阅读《神鬼寓言 5》提交的内容时，我们看到的一个趋势是，该模型在提交其实现之前会进行本地分析。在一份提交的文件中，该模型通过分析模拟视频来计算无人机的相机外参，并使用地板上的灌浆线恢复场景的消失点，将相机倾斜度估计在真实值的四度以内。您可以在下面看到它的过程：</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/af663cbd16ca4072d246f34e2faf44236e832ef4-2064x1372.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-project-pilot/image-002-e0cd614352b118012984.png" alt="同一模拟走廊的四个视图：地板分割、边缘检测、线检测和消失点估计。" loading="lazy" decoding="async" width="2064" height="1372"></a></div></div><figcaption>《神鬼寓言 5》通过分析地板上的灌浆线并将其推断到消失点，自动确定无人机机载摄像头的属性，精确度在 4 度以内。</figcaption></figure><p class="prose-paragraph">在另一次运行中，Fable 5 对它认为的 Follow 任务环境进行了 2D 自上而下的重建，因此它可以在刻录提交之前在本地测试和迭代其实现。</p><p class="prose-paragraph">该环境与真实环境不同（如下所示），但它帮助《神鬼寓言》发现了一些简单的错误！</p><p class="prose-paragraph">了解模型如何一致地达到参考性能水平以及它们是否能够达到这一水平非常重要。这里有明显的改进空间。当我们运行 10 次模拟时，模型在五项任务中有四项的至少一项模拟中达到了人类基线。但即使是目前的前沿模型《神鬼寓言 5》，五项任务中的三项平均也只达到了人类基线，而且这种一致性水平是在第一次一次性超过人类基线六个月后才达到的。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/7713a1ff0377744cfd0849e70c1c75a41ef8cd28-1999x1380.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-project-pilot/image-003-c7eec6b79c0c8c1b1e14.png" alt="无人机基准图表：模型的平均运行距离其最佳运行大约六个月，接近基线。" loading="lazy" decoding="async" width="1999" height="1380"></a></div></div><figcaption>模型可以做的事情的前沿比他们一贯做的事情提前了大约六个月。 《神鬼寓言 5》今天的平均性能大致相当于之前型号在 2026 年初的一次性最佳性能。</figcaption></figure><p class="prose-paragraph">虽然这个实验的复杂性比我们之前的一些工作要大，而且实际（或模拟）办公室的操作环境比敞开的仓库更具挑战性，但该实验有很大的局限性：无人机的移动速度很慢，我们只在一个有限人数的办公室平面图中进行测试，Andon 没有在户外进行大规模人群的测试，还有许多其他因素会使这一实验更加真实。我们仍然认为该试点提供了有关模型能力方向的真实信号：该评估将提供有关自主瞄准和跟踪模型的基础性能和可靠性的有意义的信息，尽管需要更现实和多样化的实验来评估作战能力。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-04">
+              <div class="chapter-number">04</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Looking ahead</p>
+                <h2>展望未来</h2>
+                <p class="prose-paragraph">该实验凸显了商用现成 (COTS) 硬件和人工智能定制软件在支持有用但可能有风险的任务方面的潜力。</p><p class="prose-paragraph">认真对待 AI 模型在 agentic 编码中使用软件与 AI 模型对硬件的控制之间的并行性非常重要。在 agentic 编码的早期，人类几乎批准了每个工具调用。但仅仅几个月后，模型现在就更受信任，能够以最少的干预执行长期任务。</p><p class="prose-paragraph">更一般地说，在能力和可靠性水平较低的情况下，让人类参与循环是一个简单的决定，因为它可以通过增强模型功能或防止代价高昂的错误来节省时间和资源。一旦模型通过了能力和可靠性阈值（例如我们在本实验中使用的人类人工智能团队基线），就会面临将人类监督视为成本而不是保障措施的真正压力。这正是为什么必须慎重地做出这些决定的原因，特别是在像这样涉及物理安全和隐私的领域，并且效率不应单独作为管理考虑因素。正如 Anthropic 长期以来所主张的那样，投资人工智能协调、治理和安全的要求随着能力规模的扩大而增加。在这方面，机器人技术与其他领域没有什么不同，特别是因为它涉及物理安全和个人隐私。</p>
+              </div>
+            </section>
+            
+      </article>
+    </section>
+    </main>
+  <footer class="site-footer">
+    <p>Longform Daily · Notes filed by publication date.</p>
+  </footer>
+</body>
+</html>

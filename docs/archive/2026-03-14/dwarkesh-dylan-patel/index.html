@@ -1,0 +1,3690 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dylan Patel — Deep dive on the 3 big bottlenecks to scaling AI compute 的中文全文与内容摘要。">
+  <title>Dylan Patel — Deep dive on the 3 big bottlenecks to scaling AI compute · Longform Daily</title>
+  <link rel="stylesheet" href="../../../assets/site.css?v=20260727-editorial-ui">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../assets/site.js?v=20260727-editorial-ui"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../../" aria-label="Longform Daily home">
+      <span class="wordmark-mark" aria-hidden="true">L</span>
+      <span>Longform Daily</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../../">Today</a>
+      <a href="../../">Archive</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="detail-hero">
+      <a class="back-link" href="../">← 返回 2026-03-14</a>
+      <div class="detail-hero-grid">
+        <div>
+          <p class="eyebrow">中文对话 · Dwarkesh Podcast</p>
+          <h1>Dylan Patel — Deep dive on the 3 big bottlenecks to scaling AI compute</h1>
+        </div>
+        <dl class="detail-stats">
+          <div><dt>章节</dt><dd>11</dd></div>
+          <div><dt>对话</dt><dd>431</dd></div>
+          <div><dt>时长</dt><dd>2:30:44</dd></div>
+        </dl>
+      </div>
+      <div class="detail-source-row">
+        <span class="source-pill source-dwarkesh"><span class="source-dot" aria-hidden="true"></span>Dwarkesh Podcast</span>
+        
+        <a href="https://www.dwarkesh.com/p/dylan-patel" target="_blank" rel="noreferrer">打开官方页面 ↗</a>
+      </div>
+    </section>
+    <section class="content-abstract" id="abstract" lang="zh-CN" aria-labelledby="abstract-title">
+      <div>
+        <p class="eyebrow">Abstract</p>
+        <h2 id="abstract-title">内容摘要</h2>
+      </div>
+      <div class="abstract-copy"><p>好吧，这是我室友教我半导体的一集。</p><p>这也是当前系列的送行。</p><p>本期对话围绕“为什么今天的 H100 比 3 年前更值钱”、“英伟达早早获得台积电分配；谷歌正在受到挤压”、“到 2030 年，ASML 将成为人工智能计算扩展的第一大约束”、“难道我们不能只使用台积电的旧晶圆厂吗？”、“中国队何时能在半决赛中超越西方？”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p><p>后半程进一步讨论“巨大的内存紧缩”、“美国的权力扩张不会成为问题”、“太空 GPU 这十年不会出现”、“为什么没有更多的对冲基金进行 AGI 交易？”、“台积电会把苹果踢出N2吗？”，并把前面的具体问题连接到更广泛的方法、制度与现实影响。</p></div>
+    </section>
+    <section class="reading-layout" lang="zh-CN">
+      <nav class="content-toc" aria-label="内容目录">
+        <p class="eyebrow">Contents</p>
+        <ol>
+            <li>
+              <a href="#section-01">
+                <span>01</span>
+                <strong>为什么今天的 H100 比 3 年前更值钱</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-02">
+                <span>02</span>
+                <strong>英伟达早早获得台积电分配；谷歌正在受到挤压</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-03">
+                <span>03</span>
+                <strong>到 2030 年，ASML 将成为人工智能计算扩展的第一大约束</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-04">
+                <span>04</span>
+                <strong>难道我们不能只使用台积电的旧晶圆厂吗？</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-05">
+                <span>05</span>
+                <strong>中国队何时能在半决赛中超越西方？</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-06">
+                <span>06</span>
+                <strong>巨大的内存紧缩</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-07">
+                <span>07</span>
+                <strong>美国的权力扩张不会成为问题</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-08">
+                <span>08</span>
+                <strong>太空 GPU 这十年不会出现</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-09">
+                <span>09</span>
+                <strong>为什么没有更多的对冲基金进行 AGI 交易？</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-10">
+                <span>10</span>
+                <strong>台积电会把苹果踢出N2吗？</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-11">
+                <span>11</span>
+                <strong>机器人与台湾风险</strong>
+              </a>
+            </li>
+            </ol>
+      </nav>
+      <article class="content-body" aria-label="中文全文">
+        
+            <section class="content-section conversation-section" id="section-01">
+              <div class="chapter-number">01</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">00:00:00 · Why an H100 is worth more today than 3 years ago</p>
+                <h2>为什么今天的 H100 比 3 年前更值钱</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    <span>00:00:00</span>
+                  </div>
+                  <p>好吧，这是我室友教我半导体的一集。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这也是当前系列的送行。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>是的。当你使用它之后，我会想，“我不能再使用它了。我必须离开这里。”</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>Dwarkesh 的每一秒都不能马虎。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>迪伦是 SemiAnalysis 的首席执行官。迪伦，这是我要问你的紧迫问题。如果将亚马逊、Meta、谷歌、微软这四大巨头加起来，您最近发布的预测今年的资本支出总额将达到 6000 亿美元。考虑到每年租赁该计算的价格，这将接近 50 吉瓦。显然，我们今年不会增加 50 吉瓦的装机容量，因此这可能是为未来几年上线的计算付费的。我们应该如何考虑资本支出上线的时间表？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>实验室也有类似的问题。 OpenAI 刚刚宣布筹集了 1100 亿美元，Anthropic 刚刚宣布筹集了 300 亿美元。如果你看看他们今年上线的计算量，你应该告诉我它有多少，但总计是否还有另外 4 吉瓦的量级？ OpenAI 和 Anthropic 今年为维持其计算支出而租用计算的成本为每吉瓦 10 至 130 亿美元。仅这些个人加薪就足以支付他们今年的计算支出。这还不包括他们今年的收入。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>所以请帮助我理解：首先，大型科技资本支出实际上线的时间范围是多少？其次，如果 1 吉瓦数据中心的年成本为 130 亿美元，那么实验室筹集所有这些资金的目的是什么？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>因此，当你谈论这些超大规模企业的资本支出约为 6000 亿美元时，再看看供应链的其余部分，你会发现它的资本支出约为 1 万亿美元。其中一部分将立即用于今年上线的计算：芯片和资本支出的其他部分将在今年得到支付。但也有很多设置资本支出。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当我们谈论美国今年新增的 20 吉瓦装机容量时，其中一部分今年并未投入使用。该资本支出的一部分实际上是在上一年花费的。当你看到谷歌拥有 1800 亿美元时，其中很大一部分都花在了“28”和“29”的涡轮机押金上。其中很大一部分用于 27 年的数据中心建设。其中很大一部分用于购买电力协议、首付以及他们未来正在做的所有其他事情，以便他们可以建立这种超快速的扩展。这适用于所有超大规模企业和供应链中的其他人员。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>因此，今年部署了大约 20 吉瓦，其中很大一部分是超大规模企业，而另一部分则不是。对于所有这些公司来说，他们最大的客户是 Anthropic 和 OpenAI。 Anthropic 和 OpenAI 目前约为 2 到 2.5 吉瓦，并且他们正在尝试扩大规模。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>如果你看看 Anthropic 在过去几个月的表现，增加了 40 亿美元或 60 亿美元的收入，我们可以画一条直线，说他们每月将再增加 60 亿美元的收入。人们会认为这是看跌的，他们应该走得更快。这意味着他们将在未来 10 个月内增加 600 亿美元的收入。正如媒体上次报道的那样，按照 Anthropic 目前的毛利率，这意味着他们为这一推论花费了大约 400 亿美元的计算支出，而这意味着他们的收入为 600 亿美元。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这 400 亿美元的计算费用，每吉瓦的租赁成本约为 100 亿美元，意味着他们需要增加 4 吉瓦的推理能力才能增加收入。这是假设他们的研发训练机队保持不变。从某种意义上说，Anthropic 需要在今年年底前达到 5 吉瓦以上。对他们来说要到达那里真的很困难，但这是可能的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我可以问这个问题吗？如果 Anthropic 无法在今年年底前实现 5 吉瓦的装机容量，但它需要它来满足比预期更疯狂的收入（甚至可能会更多），再加上研究和培训以确保其模型在明年足够好：那么这些容量将从哪里来？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>达里奥（Dario）在你的播客上时非常保守。他说：“我不会在计算上疯狂，因为如果我的收入在不同的时间点以不同的速度变化……我不想破产。我想确保我们对这种扩展负责。”但事实上，与 OpenAI 相比，他简直是完蛋了，后者的做法是：“让我们签署这些疯狂的交易吧。”</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>到今年年底，OpenAI 比 Anthropic 获得了更多的计算机会。 Anthropic 必须做什么才能获得计算？他们不得不去找以前不会去找的质量较低的提供商。 Anthropic 历史上拥有最优质的提供商，例如世界上最大的公司谷歌和亚马逊。现在，微软正在向整个供应链扩张，并且他们正在向其他新的参与者进军。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>OpenAI 在吸引更多玩家方面更加积极。是的，他们拥有来自 Microsoft、Google 和 Amazon 的大量容量，但他们也拥有来自 CoreWeave 和 Oracle 的大量容量。他们去了随机的公司，或者人们认为是随机的公司，比如软银能源公司(SoftBank Energy)，该公司一生中从未建造过数据中心，但现在正在为 OpenAI 建造数据中心。他们已经向 NScale 等许多其他公司寻求容量。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>Anthropic 面临这个难题，因为他们在计算方面非常保守，因为他们不想发疯。从某种意义上说，去年下半年的许多财务恐慌都是因为，“OpenAI 签署了所有这些交易，但他们没有钱支付这些交易……”好吧，甲骨文的股票将会下跌，CoreWeave 的股票也会下跌。所有这些公司的股票都暴跌，信贷市场变得疯狂，因为人们认为最终买家无力支付这笔费用。现在就像是，“哦等等，他们筹集了大量资金。好吧，好吧，他们可以付钱。”</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>人择要保守得多。他们的反应是，“我们会签署合同，但我们会坚持原则。我们会故意不去做我们认为可能做的事情，并且保持保守，因为我们不想破产。”</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我想了解的是，在紧要关头必须获得计算意味着什么？你必须使用 neoclouds 吗？他们的计算能力更差吗？哪方面更糟糕？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>您是否必须向云提供商支付您本来不必支付的毛利率，因为他们是在最后一刻才进来的？谁构建了备用容量，以便 Anthropic 和 OpenAI 在最后一刻可用？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>如果 OpenAI 到 2027 年最终达到相似的计算数量，那么 OpenAI 获得的具体优势是什么？他们今年年底的发电量是否会有所不同？如果是这样，到今年年底，Anthropic 和 OpenAI 的装机容量将达到多少吉瓦？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是的，为了获得多余的计算能力，超大规模企业有能力。并非所有计算合同都是长期的、为期五年的协议。有 2023 年或 2024 年的计算，或 2025 年的 H100，这些都是以较短的期限签署的。 OpenAI 的绝大多数计算都是签订五年期协议，但也有许多其他客户按需签订一年、两年、三年或六个月的协议。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>随着这些合约的到期，谁是市场参与者最愿意付出代价的人？从这个意义上说，我们看到H100的价格发生了很大的变化并上涨。人们甚至愿意以 2 美元以上的价格签订长期协议。我见过某些人工智能实验室（我在这里有点含糊其辞是有原因的）已经以高达 2.40 美元的价格签署了两到三年的 H100 协议。如果您考虑一下利润，那么在五年内建造 Hopper 的成本为 1.40 美元。两年后的现在，您以 2.40 美元的价格签下两到三年的合同？这些利润要高得多。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>现在你可以排挤所有这些其他供应商，无论是亚马逊、CoreWeave、Together AI、Nebius，还是其他供应商。这些新云公司总体上拥有较高比例的 Hopper，因为他们在这方面更加积极。他们还倾向于签署短期协议，不是 CoreWeave，而是其他公司。所以如果我想要霍珀，那里有一些能力。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>此外，虽然 Oracle 或 CoreWeave 的大部分产能都与 Blackwell 签订了长期协议，但本季度上线的任何产品都已售出。在某些情况下，他们甚至没有达到他们承诺的销售量，因为有一些数据中心延迟，不仅仅是这两个，还有 Nebius、微软、亚马逊和谷歌。但有很多新云以及一些超大规模企业，他们正在建设但尚未出售的容量，或者他们将分配给某些不一定以超级 AGI 为中心的内部用途的容量，现在他们可能会转身出售。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>或者就 Anthropic 而言，他们不必直接拥有所有计算。 Amazon 可以拥有计算并为 Bedrock 提供服务，或者 Google 可以拥有计算并为 Vertex 提供服务，或者 Microsoft 可以拥有计算并为 Foundry 提供服务，然后与 Anthropic 进行收入分成，反之亦然。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>基本上，你是说 Anthropic 必须支付这 50% 的加价，从收入分成的意义上来说，或者从最后一刻现场计算的意义上来说，如果他们提前购买了计算，他们就不必支付这种费用。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是的，这里有一个权衡。但与此同时，在整整四个月的时间里，每个人都对 OpenAI 说：“我们不会与你们签署协议。”这听起来很疯狂，但那是因为“你没有钱”。现在每个人都在说：“OpenAI，我们一直相信你。我们可以签署任何协议，因为你筹集了所有这些资金。”从这个意义上说，人择受到限制。目前还没有那么多增量购买者，因为 Anthropic 首先达到了能力层，他们的收入正在不断增长。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这很有趣。否则，您可能会认为拥有最好的模型是一种极度贬值的资产，因为三个月后你就没有最好的模型了。但它之所以重要，是因为你可以签署这些交易，提前锁定计算，并获得更好的价格。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>也许这是一个显而易见的观点。但至少直到最近，人们才对 GPU 的折旧周期提出了这一重要观点。看空者、Michael Burrys 或其他人曾说过，“听着，人们说这些 GPU 需要四年或五年。也许是因为技术进步如此之快，但实际上这些 GPU 的折旧周期为两年是有意义的”，这会增加特定年份报告的摊销资本支出，并使构建所有这些云在财务上的利润降低。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但实际上你指出，折旧周期可能比五年还要长。如果我们使用 Hoppers——特别是如果人工智能真正起飞，到 2030 年我们会说，“我们必须建立 7 纳米晶圆厂，我们必须回去重新启动 A100”——那么折旧周期实际上会非常长。我觉得你所说的这对财务产生了有趣的影响。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>那里有一些需要拉动的因素。一是 GPU 的折旧会发生什么情况？我想我没有回答你之前的问题，我认为 Anthropic 将能够在今年年底前通过自己以及通过 Bedrock、Vertex 或 Foundry 提供的产品达到 5GW 左右，甚至更多一点。我认为他们将能够达到五到六吉瓦，这远远超出了他们最初的计划。 OpenAI 的情况大致相同，根据我们的数据，实际上要高一些。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>但无论如何，GPU 的折旧周期。迈克尔·伯里说的是三年或更短的时间。这就是他的论点。有两个镜头可以看这个问题。从机制上讲，有一个 TCO 模型，即 GPU 的总拥有成本，我们可以在其中预测 GPU 的定价并计算集群的总成本。有很多成本：您的数据中心成本、您的网络成本、您的聪明双手以及数据中心中交换内容的人员。这是你的备件、你的实际芯片成本、你的服务器成本。所有这些不同的成本都集中在一起。它有一些折旧周期，有一定的信贷成本。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>您会说：“嘿，如果您的折旧年限为五年，那么五年内批量部署一台 H100 的成本为 1.40 美元/小时。”如果您在这五年内以 2 美元/小时的价格签订协议，那么您的毛利率约为 35%。比这个高一点点。如果你签的价格是 1.90 美元，大约是 35%。然后你假设在第五年，GPU 从公共汽车上掉下来并且报废了。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>在某些情况下，人们提出的论点是，如果你没有签署长期协议，因为每两年 NVIDIA 的性能就会增加三倍或四倍，而价格只增加 2 倍或 50%...然后是 H100 的价格...当然，2024 年毛利率为 35% 时，市场价值可能为 2 美元，但到 2026 年，当 Blackwell 产量极高且每年部署数百万台时，你实际上现在就值钱了。 1 美元/小时。当 Rubin 在 27 年达到超高产量时，即使今年开始发货，明年也会达到超高产量，每年将数百万个芯片部署到云中，性能又提高了 3 倍，价格又提高了 50% 或 2 倍，那么 Hopper 每小时只值 0.70 美元。因此GPU的价格将会继续下降。那是一个镜头。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>另一个问题是，您从芯片中获得的效用是什么？如果你可以构建无限的 Rubin 或无限的最新芯片，那么是的，这正是会发生的事情。随着新芯片的问世以及每性能价格的上涨，Hopper 的价格将以现货或短期合同价格下降。但由于半导体和部署时间表如此有限，这些芯片的实际定价并不是我今天可以购买的比较产品，而是我今天可以从该芯片中获得的价值。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>从这个意义上说，我们以 GPT-5.4 为例。 GPT-5.4 的运行成本比 GPT-4 更便宜，并且活动参数更少。从活跃参数的意义上来说，它要小得多，因为它是一个稀疏的 MoE，而 GPT-4 是一个较粗糙的 MoE。在训练、强化学习、模型架构和数据质量方面还有许多其他进步，使得 GPT-5.4 比 GPT-4 更好。而且服务更便宜。当您查看 H100 时，它可以为每个 GPU 5.4 提供比在其上运行 GPT-4 时更多的令牌。因此，它正在生产更多质量更高的模型代币。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>GPT-4 代币的最大 TAM 是多少？也许是几十亿美元，也许是数百亿美元。采用需要时间。对于 GPT-5.4，这个数字可能超过一千亿。但采用滞后，存在竞争，而且其他人都在不断改进。如果改进到此为止，那么 H100 的价值现在取决于 GPT-5.4 可以从中获得的价值，而不是 GPT-4 可以从中获得的价值。这些实验室处于竞争环境中，因此它们的利润不可能无限。这种动态非常有趣，因为今天的 H100 比三年前更值钱。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这太疯狂了。从推动这一进程的角度来看，这也很有趣。如果我们开发了真正的 AGI 模型，如果我们在服务器上有一个真正的人类……这些都是关于大脑可以执行多少次失败的手波数字。但在翻牌次数的基础上，H100 估计可以执行 1e15，这就是一些人估计人类大脑在翻牌次数中执行的次数。显然，就记忆而言，人脑的能力要强得多。一个 H100 有 80 GB，而大脑可能有 PB。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>哦，是的，你有拍字节吗？兄弟，请说出一 PB 的 1 和 0。给我命名一个字符串。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>嗯，这实际上是重点。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>不，我们刚刚拥有了有史以来最好的稀疏注意力技术。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>不过说真的。压缩后的信息量可能达到 PB 级。大脑是一个极其稀疏的 MoE。但无论如何，想象一下人类知识工作者每年可以创造六位数的价值。如果 H100 可以产生接近的东西，如果我们在服务器上有真人，那么 H100 的价值就在于它可以在几个月内收回成本。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>因此，当我采访达里奥时，我想说的并不是我认为奇点还需要两年的时间，因此达里奥迫切需要购买更多的计算，尽管收入肯定存在，他需要购买更多的计算。我想说的是，鉴于达里奥似乎在说——考虑到他的说法，我们距离天才数据中心还有两年的时间，而且肯定不会超过五年，而天才数据中心应该赚取数万亿美元的收入——他为什么不断发表这些关于在计算方面更加保守的言论，或者就你的观点而言，在计算方面不如 OpenAI 积极的说法是没有意义的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我想这一点已经被忽视了，因为当时人们在嘲笑我，说：“哦，这个播客正试图说服这家价值数千亿美元的公司首席执行官 YOLO ，兄弟。”我只是想说，他的说法在内部是不一致的。不管怎样，能解决掉就好了。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我认为回到之前的观点，如果模型如此强大，GPU 的价值会随着时间的推移而上升，目前只有 OpenAI 和 Anthropic 持有这种观点。但随着我们进一步发展，每个人都将能够看到每个 GPU 的价值猛增。所以从这个意义上说，你现在应该致力于计算。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>有趣的是，在人择时尚中，有一些模因表明他们有承诺问题并且有点多角恋。不是达里奥，但这有点像模因。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>解释了一切。顺便说一句，有一种有趣的经济效应，称为阿尔钦-艾伦效应，它的想法是，如果增加不同商品的固定成本，其中一种商品质量较高，另一种商品质量较低，那么人们就会在边际上选择较高质量的商品。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>举个具体的例子，假设味道较好的苹果售价两美元，味道较差的苹果售价一美元。现在假设你对它们征收进口关税。现在，大苹果和中等苹果的价格是 3 美元和 2 美元。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是因为它们都增加了一美元，还是应该增加 50%？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>不，因为它们都增加了 1 美元。整体效果是，如果固定成本适用于两者。然后它们之间的价格差异、比率就会发生变化。以前，更贵的价格要贵 2 倍。现在只贵了 1.5 倍。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>所以我想知道如果应用于人工智能，这是否意味着如果 GPU 变得更加昂贵，计算价格将会出现固定成本的增加。因此，这将促使人们愿意为稍微好一点的型号支付更高的利润。因为微积分是，无论如何我都会为计算支付所有这些钱。我不妨多花一点钱来确保它是最好的模型，而不是稍微差一点的模型。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>所以 Hopper 从 2 美元涨到了 3 美元。如果一个 Hopper 可以制作 100 万个 Opus 代币，并且可以制作 200 万个 Sonnet 代币，那么 Opus 和 Sonnet 之间的价格差异就会缩小，因为 GPU 的价格从 2 美元增加到 3 美元，增加了 1 美元。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>有趣。我认为这很有道理。我们只是看到今天所有的销量都来自最好的型号，所有的收入都来自今天最好的型号。在计算有限的世界中，会发生两件事。第一，没有承诺问题并拥有五年计算合同的公司已经锁定了巨大的利润优势。他们以两年、三年或五年前的交易价格锁定计算五年。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>然而，如果你的五年合同已经签订了三年，而其他人的两年或三年合同已经到期，现在他们试图以现代定价购买它，那么当它的定价符合模型的价值时，价格将会上涨更多。因此，早期承诺的人总体上有更好的利润。长期合同的市场百分比远大于短期合同的市场百分比，短期合同可以是您在最后一秒添加的弹性产能。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>与此同时，利润去哪儿了？由于模型变得更有价值，云厂商可以在多大程度上调整其定价？如果您查看 CoreWeave，您会发现他们的平均任期目前超过三年。对于 98% 以上的计算来说，这需要三年多的时间。他们最终遇到了这个难题，他们实际上无法调整价格。但每年他们都在逐步增加比以前更多的产能。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>仅今年一年，Meta 就增加了整个计算和数据中心的容量，以满足 2022 年为 WhatsApp、Instagram 和 Facebook 提供服务以及开展人工智能的所有目的。他们今年就单独添加了这一点。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>从同样的意义上说，你谈论 Meta、CoreWeave、谷歌和亚马逊，所有这些公司都在逐年增加疯狂的计算量。新的计算以新的价格进行交易。从某种意义上说，是的，只要我们还在起飞，你就已经锁定了。 “哦，OpenAI 去年从 600 兆瓦增加到了 2 吉瓦，今年从 2 吉瓦增加到了 6 多吉瓦，明年从 6 吉瓦增加到 12 吉瓦。”增量计算是所有成本所在，而不是之前的长期合同。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>那么持卡人就是收取保证金的基础设施提供商。现在，云厂商、neoclouds 或超大规模厂商可以收取利润。他们在某种程度上可以，但当你向上游看谁可以访问所有内存和逻辑容量时，大部分都是 Nvidia。他们签署了很多长期合同。他们今天已经签订了价值 900 亿美元的长期合同，并且正在与内存供应商谈判为期三年的协议。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>你可以通过 Broadcom 获得亚马逊和谷歌、直接获得亚马逊以及 AMD。这些公司掌握着所有的牌，因为他们已经获得了产能。台积电并没有涨价，但内存厂商在某种程度上却涨了不少价。他们将再次将价格提高一倍或三倍，但随后他们也会签署这些长期协议。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>能够获得所有利润的可能是云、可能是芯片供应商和内存供应商，直到台积电或 ASML 突然说：“不，我们要收取更多费用。”但与此同时，模型供应商是否可以收取疯狂的利润？至少今年，我们将看到模型供应商的利润大幅上升。因为它们的产能非常有限，所以它们必须破坏需求。 Anthropic 不可能在不破坏需求的情况下继续以目前的速度发展。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-02">
+              <div class="chapter-number">02</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">00:24:52 · Nvidia secured TSMC allocation early; Google is getting squeezed</p>
+                <h2>英伟达早早获得台积电分配；谷歌正在受到挤压</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    <span>00:24:52</span>
+                  </div>
+                  <p>德瓦克什·帕特尔 1:20:33</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>让我们进入逻辑和记忆。 Nvidia 究竟是如何能够锁定如此多的两者的呢？我认为根据你的数字，到 27 年，Nvidia 将拥有超过 70% 的 N3 晶圆产能，或大约在该区域。我忘记了 SK 海力士和三星等公司的内存数字是多少。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>想想 neocloud 业务如何运作以及 Nvidia 如何与之合作，或者 RL 环境业务如何运作以及 Anthropic 如何与之合作。在这两种情况下，英伟达都故意试图打破互补行业，以确保他们拥有尽可能多的影响力。他们将分配给随机的新云，以确保没有一个人拥有所有的计算能力。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>同样，当 Anthropic 或 OpenAI 与数据提供商合作时，他们会说：“不，我们只会培育这些东西的巨大产业，这样我们就不会被任何一个数据环境供应商所束缚。”</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我想知道为什么在 3 nm 工艺上——这将是 Trainium 3，这将是 TPU v7，可能还有其他加速器——为什么台积电只是将其全部交给 Nvidia，而不是试图打破市场？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这里有几点。在3纳米上，如果我们回到去年，3纳米的绝大多数是苹果。 Apple 正在转向 2 nm。内存价格不断上涨，因此苹果的销量可能会下降。随着内存价格上涨，他们要么削减利润，要么继续前进。由于他们有长期合同，因此存在一些时间滞后，但苹果可能会减少需求或更快地转向 2 纳米，而目前 2 纳米仅适用于移动芯片。未来，AI芯片将搬到那里。所以苹果有这个。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>苹果还在与第三方供应商进行谈判，因为他们正被台积电一点点挤出。台积电在高性能计算（HPC、AI芯片等）方面的利润高于移动领域，因为他们在HPC领域比在移动领域拥有更大的优势。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当你看看台积电在这里的运行演算时，他们实际上为做 CPU 的公司提供了非常好的分配。当你想到亚马逊拥有 Trainium 和 Graviton 时，它们都采用 3 nm，Graviton 是他们的 CPU，Trainium 是他们的 AI 芯片。台积电对 Graviton 的分配比对 Trainium 的分配更兴奋，因为他们认为 CPU 业务增长更稳定、更长期。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>作为一家保守的、不想过分追求增长周期的公司，其实是想先配置到比较稳定、增速较低的市场，然后再把增量产能全部配置到增速快的市场。一般情况就是这样。 AMD 也一样。台积电对 CPU 的分配比对 GPU 的分配更兴奋。对于亚马逊来说也是如此。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>Nvidia 有点独特，因为是的，他们有 CPU，他们制造交换机，他们制造网络、NVLink、InfiniBand、以太网、NIC。总的来说，到今年年底，随着 Rubin 以及该系列中所有芯片的推出，其中大部分都将采用 3 nm 工艺，其中 GPU 是最重要的。然而英伟达获得了大部分供应。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>部分原因是因为你看市场，台积电和其他公司通过多种方式预测市场需求，但这也是市场信号。市场发出信号：“嘿，我们明年需要这么多产能。我们需要这么多。我们将签署不可取消、不可退回的协议。我们甚至可能支付押金。”英伟达只是比谷歌或亚马逊早得多。在某些情况下，谷歌和亚马逊遇到了绊脚石。其中一个芯片稍微延迟了几个季度。培训班和所有这些事情都发生了。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>在这种情况下，人们会问，“嗯，这些人在拖延，但英伟达想要更多、更多、更多、更多。我们正在与供应链的其他部分检查，是否有足够的产能？”他们会向所有 PCB 供应商询问：“PCB 是否足够？” Victory Giant是Nvidia最大的PCB供应商之一，而且他们是一家中国公司。所有的多氯联苯都来自中国，或者说其中很多。他们会说，“你们有足够的 PCB 容量吗？太棒了。嘿，内存供应商，谁拥有所有的内存容量？好吧，Nvidia 有。太棒了。”</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当你看看谁拥有足够多的 AGI 来长期购买计算，其水平对于那些没有 AGI 的人来说似乎很荒谬——但尽管如此，他们愿意支付相当高的利润并立即签署，因为他们认为未来这个比率会被搞砸——同样的事情也会发生在半导体供应链上。我不认为 N​​vidia 的 AGI 能力很强。詹森不相信软件会完全自动化以及所有这些事情。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>加速计算，而不是人工智能芯片，对吧？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这是人工智能芯片。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但他就是这么称呼的，对吗？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是的。我认为这是一个更广泛的术语，人工智能也在其中，但也包括物理建模和模拟。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但他似乎并没有接受主要用例。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我认为他正在接受这一点，但我只是不认为他像达里奥或山姆那样充满了 AGI。但他仍然比去年第三季度的谷歌或去年第三季度的亚马逊更受 AGI 影响，而且他看到了更多的需求。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>原因很简单。您可以看到所有数据中心的建设情况。他说，“好吧，我想拥有这个市场份额。”我们跟踪了所有数据中心，并且有很多数据中心可能是其中之一。在某种程度上，谷歌和亚马逊，尤其是谷歌，尽管他们的 TPU 更适合他们部署，但他们不得不部署大量的 GPU，因为他们没有足够的 TPU 来填满他们的数据中心。他们无法让他们变得美好。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我对此有一个疑问。谷歌卖了100万，是v7s吗？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>——从 Ironwoods 到 Anthropic，你说现在最大的瓶颈，今年或明年，我想现在永远是逻辑和内存，以及构建这些芯片所需的东西。谷歌拥有 DeepMind，第三个著名的人工智能实验室。如果这是一个大瓶颈，他们为什么要把它卖掉而不是直接交给 DeepMind？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这又是一个……DeepMind 人员的问题，“这太疯狂了。我们为什么要这么做？”但谷歌云员工和谷歌高管看到了不同的思维过程。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>你和我都认识 Anthropic 的计算团队。两位主要人物都来自谷歌。他们看到了这种混乱，他们谈判达成了一项协议，并且在谷歌意识到之前他们能够访问这种计算。至少从我们发现的数据来看，这一连串事件发生在第三季度初，在六周的时间里，我们看到 TPU 的容量大幅增加。在那六周内，它上涨了多次。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>有多个请求。谷歌甚至不得不去找台积电，向他们解释为什么需要增加产能，因为这太突然了。产能增加的很大一部分是为了出售给 Anthropic。因为 Anthropic 在 Google 之前看到了它。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>然后谷歌推出了 Nano Banana 和 Gemini 3，这使得他们的用户指标猛增。然后谷歌的领导层就说：“哦。”然后他们开始声明我们必须每六个月进行一次计算，或者无论确切的数字是多少。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>他们真的醒了很多，然后他们去台积电说，“我们想要更多。我们想要更多。”台积电回答说：“对不起，大家，我们已经卖完了。2026 年我们可能会多涨 5-10%，但实际上我们会在 2027 年继续努力。”</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>在我看来，实验室之间存在信息不对称。我不太清楚。这是我通过查看晶圆订单供应链中的所有数据以及 Anthropic 和 Fluidstack 签署的数据中心的情况而编造的故事。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我很清楚谷歌搞砸了。你可以从 Google 的 Gemini ARR 中看到这一点。他们在第一季度到第三季度几乎没有任何东西——在第三季度，一旦他们开始变形，就有点了。但在第四季度，按 ARR 计算，他们的收入达到了 50 亿美元。很明显，谷歌最初并没有看到收入猛增。从某种意义上说，Anthropic 在 ARR 爆发之前就存在一些承诺问题，尽管他们有更多的信息不对称性并且看到了即将发生的事情。谷歌将比 Anthropic 更加保守，谷歌的 ARR 甚至更少。所以他们只是不愿意这样做，然后他们意识到他们应该这样做。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>从那时起，谷歌在他们所做的事情上就变得荒谬的 AGI 效应。他们买了一家能源公司。他们正在为涡轮机存入押金。他们购买的供电土地比例高得离谱。他们将前往公用事业公司并谈判长期协议。他们在数据中心和电源方面非常积极地这样做。我认为谷歌在去年年底就醒悟了，但他们花了一些时间。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>您认为到明年年底谷歌将拥有多少吉瓦的电力？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>购买我的数据。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>您需要为此类信息付费。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是的，是的。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-03">
+              <div class="chapter-number">03</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">00:34:34 · ASML will be the #1 constraint for AI compute scaling by 2030</p>
+                <h2>到 2030 年，ASML 将成为人工智能计算扩展的第一大约束</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    <span>00:34:34</span>
+                  </div>
+                  <p>我觉得每年阻碍我们扩展人工智能计算的瓶颈都在不断变化。几年前，它是 CoWoS。去年是权力。你会告诉我今年的瓶颈是什么。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>但我想了解五年后，限制我们部署奇点的因素是什么？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>最大的瓶颈是计算。因此，交货时间最长的供应链不是电力或数据中心。它们实际上就是半导体供应链本身。它从电源和数据中心切换回芯片作为主要瓶颈。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>在芯片供应链中，存在许多不同的瓶颈。有台积电的内存、逻辑晶圆以及晶圆厂本身。晶圆厂的建设需要两到三年的时间，而数据中心的建设则需要不到一年的时间。我们已经看到亚马逊在短短八个月内就建立了数据中心。由于建造实际制造芯片的晶圆厂的复杂性，交货时间存在很大差异。这些工具的交货时间也很长。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>随着我们规模的扩大，瓶颈已经根据供应链目前无法做到的事情而发生变化。包括 CoWoS、电力和数据中心，但这些都是交货时间较短的项目。 CoWoS 是将芯片封装在一起的更简单的过程。电力和数据中心最终比芯片的实际制造要简单得多。移动设备或个人电脑向数据中心芯片的容量有所下滑，这在某种程度上是可替代的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>而 CoWoS、电力和数据中心则必须作为供应链重新开始。但现在移动和个人电脑行业（曾经是半导体行业的大部分）已经没有更多的能力转向人工智能。 Nvidia现在是台积电和最大内存制造商SK海力士的最大客户。资源从普通人的个人电脑和智能手机上转移到人工智能芯片上是不可能的。那么现在的问题是我们如何扩大AI芯片的生产规模？这是我们迈向 2030 年的最大瓶颈。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>如果仅仅基于“我们不能生产超过这么多 EUV 机器”就能预测到 2030 年的绝对千兆瓦上限，那将是非常有趣的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>为了进一步扩展计算，今年和明年会出现不同的瓶颈，但最终到 2028 年或 2029 年，瓶颈会落到供应链的最底层，即 ASML。 ASML 制造了世界上最复杂的机器：EUV 工具。这些产品的售价为 300-4 亿美元。目前，他们可以生产大约 70 种。明年，他们将达到 80 种。即使在非常积极的供应链扩张下，到本世纪末，他们也只能达到 100 种以上。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这意味着什么？到本世纪末，他们可以制造 100 个这样的工具，现在可以制造 70 个。这实际上如何转化为人工智能计算？我们看到了 Sam Altman 和整个供应链中许多其他人的所有这些数字：千兆瓦，千兆瓦，千兆瓦。我们要增加多少吉瓦？我们看到埃隆说太空中有一百吉瓦。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>一年。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>一年。这些数字中的任何一个的问题，或者对这些数字的挑战，实际上不是电力或数据中心。我们可以深入研究这个问题，但它是制造芯片的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>采用 1 千兆瓦的 Nvidia Rubin 芯片。 Rubin 在 GTC 上宣布，我相信这个播客上线的那周。为了使英伟达今年年底发布的最新芯片达到千兆瓦的数据中心容量，您需要几种不同的晶圆技术。您需要大约 55,000 个 3 nm 晶圆。你需要大约6,000个5纳米晶圆，然后你需要大约170,000个DRAM内存晶圆。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>在这三个不同的领域，每个领域都需要不同数量的 EUV。当您制造晶圆时，有成千上万的工艺步骤来沉积材料和去除材料。但最关键的一步——至少在先进逻辑中占芯片成本的 30%——是实际上不在晶圆上放置任何东西的东西。您拿起晶圆，沉积光致抗蚀剂，这是一种当您将其暴露在光线下时会发生化学变化的化学物质。然后将其插入 EUV 工具中，该工具以某种方式向其发出光线。它塑造了它。有一种所谓的掩模，它实际上是设计的模板。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当你观察最先进的 3 nm 晶圆时，它有 70 层左右的掩模、70 层左右的光刻层，但其中 20 层是最先进的 EUV。如果每千兆瓦需要 55,000 个晶圆，并且每个晶圆经过 20 次 EUV，那么您可以进行数学计算。每千兆瓦相当于 110 万次 EUV 通过。这很简单。一旦你添加其余的东西，它最终会达到 200 万，跨越 5 nm 和所有内存。每千兆瓦大约有 200 万次 EUV 通过。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这些工具非常复杂。当你想到它在晶圆上做什么时，它会拿起晶圆并扫描并跨过。它在整个晶圆上执行此操作数十次。当您谈论 EUV 通过次数时，指的是整个晶圆以一定的速率曝光。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>EUV 设备每小时大约可以加工 75 片晶圆，并且该设备大约 90% 的时间都在运行。最后，您需要大约三个半 EUV 工具来完成 200 万次 EUV 晶圆加工，达到千兆瓦级别。所以三个半的 EUV 工具就满足了千兆瓦的需求。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>想想这些数字就很有趣。一千兆瓦的成本是多少？其成本约为 500 亿美元。三个半 EUV 工具的成本是多少？那是 12 亿美元。实际上这个数字相当低，想想就很有趣。数据中心的经济资本支出为 50 吉瓦，而在此基础上构建的代币规模甚至更大。供应链中可能有价值 1000 亿美元的人工智能价值，而这些价值 12 亿美元的工具根本无法快速扩展其供应链。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>您最近写了一篇文章，说这三年来，台积电做了什么 <span class="math-inline" data-math data-display="false">100 billion of CapEx. So it’s $30/</span>30/400 亿美元。其中一小部分被 Nvidia 用于其芯片的 3 纳米（或之前的 4 纳米）。上个季度的盈利是多少？价值 400 亿美元。所以 400 亿美元乘以四就是 1600 亿美元。仅英伟达一家就将 1000 亿美元资本支出中的一小部分（这些资本支出将在很多年内而不是仅在今年贬值）在一年内转变为 1600 亿美元。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>当你深入到 ASML 的供应链时，这种情况会变得更加严重，该公司需要价值 10 亿美元的机器来生产 1 千兆瓦的电力。当然，这些机器的使用寿命超过一年，所以它的作用远不止于此。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>现在我想了解，如果不只包括当年销售的机器，还包括前几年编译的机器，那么到2030年，这样的机器会有多少台？这意味着什么？ Sam Altman 说他希望在 2030 年每周发电 1 吉瓦。当你把这些数字加起来时，是否符合这个要求？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>如果你仔细想想，这是完全兼容的。台积电和整个生态系统已经拥有大约 250 到 300 个 EUV 工具。今年将增加 70 个，明年将增加 80 个，到 2030 年将增加到 100 个。到本世纪末，EUV 工具将达到 700 个。 700 个 EUV 工具，每千兆瓦三个半工具（假设全部分配给人工智能，但事实并非如此），可以为数据中心部署价值 200 吉瓦的人工智能芯片。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>Sam 想要每年 52 吉瓦。那时他只占25%的份额。显然，移动设备和个人电脑都有一定的份额，假设我们仍然可以拥有消费品，并且我们不会因为它们的价格而被淘汰。但粗略地说，他所说的市场份额占芯片制造总量的 25%。这是非常合理的，因为仅今年一年，我认为他就可以使用已部署的 Blackwell GPU 的 25%。没那么疯狂。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>ASML什么时候开始出货EUV工具，7纳米什么时候开始？我不知道那是什么时候。您是说，到 2030 年，他们将使用最初于 2020 年发货的机器。那么十年来，您在这个世界上技术最先进的行业中使用的是同一台最重要的机器吗？我觉得这很令人惊讶。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>ASML 推出 EUV 工具已有大约十年的时间，但直到 2020 年左右才进入量产。该工具不一样。当时，这些工具的吞吐量甚至更低。它们周围有各种规格，称为覆盖。我提到过你正在将各层堆叠在一起。你会做一些 EUV，你会做一堆不同的工艺步骤——沉积东西、蚀刻东西、清洁晶圆——在你做另一个 EUV 层之前，你会做几十个这样的步骤。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>有一个称为覆盖的规范，即：你完成了所有这些工作，你在晶圆上画了这些线，现在我想画这些点。假设我想绘制这些点以将这些金属线连接到孔，然后下一层是另一组垂直的线，所以现在您要连接彼此垂直的电线。你必须能够将它们放在一起。这就是所谓的叠加。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>Overlay 是 ASML 快速改进的一项规范。 ASML 迅速提高了晶圆产能。该工具的价格上涨了，但涨幅没有工具的功能高。最初，EUV 工具的价值为 1.5 亿美元。随着时间的推移，预计到 2028 年，它们的价值将达到 4 亿美元。但这些工具的功能也增加了一倍多，特别是在吞吐量和覆盖精度方面，即即使您在中间执行大量步骤，也能够准确地将后续通道相互叠加的能力。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>ASML 的进步速度非常快。值得注意的是，ASML 可能是世界上最慷慨的公司之一。他们有这个关键的东西。没有人有任何竞争力。也许到本世纪末，中国将拥有一些 EUV，但没有其他国家拥有接近 EUV 的产品，但他们还没有疯狂地提高价格和利润。你去问我们经常交谈的其他一些人，比如利奥波德，他们会说，“让我们涨价吧。”因为他们可以。边际就在那里。您可以拿走保证金。英伟达占据了利润。内存厂商正在占据优势。但 ASML 提高价格的幅度从未超过工具功能的提高幅度。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>从某种意义上说，他们总是为客户提供净收益。并不是工具停滞不前，而是这些工具已经过时了。是的，您可以对它们进行一些升级，新工具即将推出。为了简单起见，我们忽略了此播客中每个工具的覆盖或吞吐量方面的进步。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>你说我们今年生产 60 台这样的机器，然后在接下来的几年生产 70、80 台。如果 ASML 决定将其资本支出增加一倍或三倍，会发生什么？是什么阻止他们在 2030 年生产超过 100 个？为什么你如此有信心，即使五年后，你也能相对确定他们的产量会是多少？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我认为这里有几个因素。 ASML还没有决定只走YOLO，我们要尽快扩大产能。总体而言，半导体供应链还没有。它经历了繁荣和萧条，我们可以多谈谈它。基本上一些参与者最近已经醒悟了，但总的来说，没有人真正看到每年 200 吉瓦的人工智能芯片需求，或者每年在半导体供应链上花费数万亿美元。他们没有人工智能。它们没有 AGI 颗粒。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>今年我们将达到一万亿美元。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是的，我感觉到了，但我想说的是，供应链中没有人真正理解这一点。我们经常被告知我们的数字太高了，然后当他们是对的时候，他们会说，“哦，是的，但明年的数字仍然太高了。”</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>ASML 的工具有四个主要组件。它有来源，由圣地亚哥的 Cymer 制造。它具有在康涅狄格州威尔明顿制造的标线台。它有晶圆台。它有光学器件、镜头等。最后两个是欧洲制造的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当你审视这四个供应链时，你会发现它们都是极其复杂的供应链，(A)他们没有尝试大规模扩张，(B)当他们尝试扩张时，时间滞后相当长。再说一遍，这是人类制造的最复杂的机器，无论是任何数量的机器。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我们具体来说一下来源。源码有什么作用？它会滴下这些锡滴。它连续三次用激光完美地击中了它。第一个撞击到这个锡滴，它就会膨胀。它再次击中它，因此它膨胀成这个完美的形状，然后以超高的威力将其炸开。锡滴受到足够的激发，释放出 13.5 纳米的 EUV 光，然后这个东西会收集所有的光并将其引导到透镜堆栈中。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>然后是镜头组，正如您提到的，这是卡尔蔡司和其他一些人，但蔡司是其中最重要的部分。他们也没有尝试扩大产能，因为他们没有看到……他们会说，“由于人工智能，我们增长了很多。我们从 60 家增长到 100 家。”就像是，“不，不，不。我们需要去几百个，但没关系。无论如何。”</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我认为，这些工具中的每一个实际上都有 18 个这样的镜头。它们是多层镜子，如果我没记错的话，它们是钼和钌的完美层，多层堆叠在一起，然后光线完美地从它反射回来。当我们想到镜头时，它是有形状的，并且可以聚焦光线。这就像一面镜子，同时也是一个镜头，所以非常复杂。这些超薄沉积堆栈中的任何缺陷都会把它弄乱。任何曲率问题都会把它弄乱。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>扩大生产规模面临很多挑战。从这个意义上说，它是相当手工的，因为你不是每年生产数万个，而是生产数百个、数千个。每年 60 个工具，每个工具 18 个，您仍然处于数百个工具中，或者对于这些镜头和投影光学器件来说，您大约处于数千个工具中。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>然后你就进入了十字线阶段，这也是非常疯狂的事情。我想说，这东西的移动速度是九个G。它将移动 9 个 G，因为当您跨过晶圆时，工具将移动……晶圆台是互补的。这是晶圆部分。你把这两件事排列起来。所有的光线都通过聚焦的透镜，这里是标线，这里是晶圆。当它扫描晶圆的 26x33 毫米部分时，掩模版向一个方向移动，晶圆向另一个方向移动，然后停止。它转移到晶圆的另一部分并再次进行。只需几秒钟即可完成。它们各自以九个重力加速度朝相反方向移动。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>每一件事情都是化学、制造、机械工程和光学工程的奇迹和奇迹，因为你必须协调所有这些事情并确保它们是完美的。所有这些东西都需要大量的计量，因为你必须完美地测试一切。如果出现任何问题，产量就会为零，因为这是一个经过精心调整的系统。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>顺便说一句，它太大了，你要在荷兰埃因霍温的工厂里建造它，他们要拆解它，然后用许多飞机将它运送到客户现场，然后你在那里重新组装并再次测试。这个过程需要很多很多个月。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>供应链中有很多步骤，无论是蔡司制造镜头和投影光学器件，还是 ASML 旗下的 Cymer 制造 EUV 光源。其中每一个都有自己复杂的供应链。 ASML表示他们的供应链有上万人。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>喜欢个体供应商吗？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是的。可能不是直接的。可能是因为蔡司有这么多供应商，而XYZ公司有这么多供应商。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>如果你想一想，你正在谈论两个物理移动的物体，其大小与晶圆一样，并且它必须精确到个位数纳米的水平，甚至更小，因为整个系统、覆盖层、层与层覆盖层的变化必须在 3 纳米的数量级。如果覆盖层是 3 纳米，这意味着每个单独的部件，其物理运动的精度必须比这个更小。在大多数情况下，它必须是亚一纳米，因为这些东西的误差会叠加。没有办法仅仅打个响指就能增加产量。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>事情就像权力一样简单。美国从百分之零的电力增长到百分之二的电力增长，尽管中国已经三十了，对美国来说是很难做到的。这是一个非常简单的供应链，其中很少有人做困难的事情。在美国可能有 100,000 名电工和电力供应链工作人员，甚至更多？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当你看看 ASML 时，你会发现他们雇用的员工很少。卡尔蔡司从事这项工作的员工可能不到一千人，而且所有这些人都非常非常专业。你不能在弹指间就训练随机的人来做这件事。您不能仅仅让整个供应链都得到镀锌。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>英伟达必须做很多事情才能让整个供应链达到今年的产能。当你与 Anthropic 交谈时，他们会说：“我们缺少 TPU、我们缺少训练、我们缺少 GPU。”当你和 OpenAI 交谈时，他们会说，“我们缺少这些东西。”</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>OpenAI 和 Anthropic 知道他们需要 X。Nvidia 并不那么擅长 AGI。他们正在构建 X - 1。沿着供应链，每个人都在做 X - 1。在某些情况下，他们正在做 X ÷ 2，因为他们没有 AGI 填充。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>最终，鞭子的反应会有时间滞后。人工智能的发展和提高产量的愿望需要很长时间。一旦他们最终明白他们需要迅速增加产量……他们认为他们明白了。他们认为人工智能意味着我们必须从 60 到 100，除了工具变得更好更快、电源功率从 500 瓦增加到 1,000 瓦，以及供应链所有其他方面的技术进步和产量增加之外。他们认为他们实际上大幅增加了产量。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>但如果你仔细观察这些数字……埃隆想要什么？他希望到 2028 年或 2029 年，每年太空发电量达到 100 吉瓦。萨姆·奥尔特曼希望到本十年末，每年发电量达到 52 吉瓦。 Anthropic 可能也需要同样的东西，而 Google 也需要它。你穿过供应链，就会发现，等等，不，供应链不可能建立足够的能力让每个人都能在计算方面获得他们想要的东西。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-04">
+              <div class="chapter-number">04</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">00:55:47 · Can’t we just use TSMC’s older fabs?</p>
+                <h2>难道我们不能只使用台积电的旧晶圆厂吗？</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    <span>00:55:47</span>
+                  </div>
+                  <p>我觉得过去几年在数据中心供应链中，人们一直在争论，“我们受到这个特定事物的瓶颈，因此人工智能计算的规模无法超过 X。”但正如您所写，如果电网是瓶颈，那么我们就在现场进行仪表后面的工作，我们生产燃气轮机等。如果这不起作用，人们还可以求助于所有其他替代方案。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我想问我们是否可以想象在半导体供应链中发生类似的事情。如果EUV成为瓶颈，如果我们回到7纳米并像中国目前正在做的那样，用DUV机器生产具有多重图案的7纳米芯片会怎么样？如果你看看像 A100 这样的 7 nm 芯片，从 A100 到 B100 或 B200 显然已经取得了很大的进步。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>其中有多少进展只是数字？如果你只是保持 FP16 从 A100 到 B100 不变。 B100 的运算能力略高于 1 petaflops，A100 的运算能力约为 300 teraflops。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是的，312。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>保持数值不变，从 A100 到 B100 的性能提高了 3 倍。其中一些是流程改进，一些只是加速器设计改进，我们将来可以再次复制。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>看起来工艺从 7nm 改进到 4nm 实际上影响很小。我暂时不知道具体数字，但假设每月有 15 万个 3 nm 晶圆，最终 2 nm 的数量也类似。但 7 nm 也有类似的数量。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>如果你拥有所有这些旧晶圆，并且可能会有 50% 的削减，因为每个晶圆面积的位数减少了 50% 之类的，那么仅仅使用 7 nm 晶圆似乎并没有那么糟糕，如果这能给你带来另外 50 或 100 吉瓦的功率。告诉我为什么这很天真。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我们可能会变得足够疯狂，以至于发生这种情况，因为我们只需要增量计算，并且计算值得这些芯片的更高成本和功率。但这在很大程度上也不太可能，因为其中一些比较并不公平。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>例如，从 312 teraflops 的 A100，到 1,000 或 2,000 FP16 的 Blackwell，再到 5,000 左右 FP16 的 Rubin……这不是一个公平的比较，因为这些芯片的设计目标截然不同。在 A100 中，Nvidia 针对 FP16 和 BF16 数字进行了优化。当你看看霍珀时，你会发现他们并不太关心这一点。他们关心 FP8。当你看Rubin时，他们不太关心FP16和BF16，他们主要关心FP4和FP6。他们设计芯片的目的就是数字。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>假设我们在 7 nm 上进行了新的芯片设计，并针对现代数字进行了优化。性能差异仍然比您提到的 FLOPS 差异大得多。通常很容易将事情归结为每瓦的 FLOPS 或每美元的 FLOPS，但这并不是一个公平的比较。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我们来看看Kimi K2.5和DeepSeek。当您在非常优化的软件上查看这两个模型及其在 Hopper 与 Blackwell 上的性能时，您会得到截然不同的性能。其中大部分不归因于 FLOPS 或数字，因为这些模型实际上是八位的。因此，Blackwells 和 Hopper 并不是都针对八位进行了优化，而且 Blackwell 并没有真正利用其四位的优势。性能差距实际上要大得多。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当然，缩小工艺技术并使晶体管更小是一回事，这样每个芯片就有 X 数量的 FLOPS，但你忘记了大的门控因素。这些模型不在单芯片上运行。它们同时运行数百个芯片。如果你看看 DeepSeek 的生产部署，它已经运行了一年多了，它们运行在 160 个 GPU 上。这就是他们为生产流量提供服务的原因。他们将模型拆分到 160 个 GPU 上。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>每次从一个芯片跨越障碍到另一个芯片时，都会造成效率损失。您必须通过高速电气 SerDes 进行传输，这会带来延迟成本和电力成本。所有这些动态都会造成伤害。随着工艺节点不断缩小，单芯片的计算量也随之增加。现在，芯片内的数据移动速度至少为每秒数十 TB，甚至每秒数百 TB。而在芯片之间，每秒的传输速度约为 TB。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>然后，您就可以在物理上彼此非常接近的芯片之间进行数据移动。你只能将这么多芯片物理上彼此靠近放置，因此你必须将芯片放置在不同的机架中。机架之间的数据移动速度约为每秒数百吉比特、每秒 400 吉比特或 800 吉比特，即每秒大约 100 吉字节。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>所以你有这个巨大的阶梯：片上通信速度超快，机架内的通信速度慢一个数量级，而机架外的通信速度则慢一个数量级。当你打破芯片的界限时，你最终会导致性能损失。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我之所以解释这一点，是因为当你比较 Hopper 与 Blackwell 时，即使两者都使用一个机架的芯片，Hopper 的速度也要慢得多。每个域内的任务所利用的性能量（这些处理元素之间每秒数十 TB 的通信量与这些处理元素之间每秒 10 TB 的通信量）要高得多，因此性能也高得多。当您查看 DeepSeek 和 Kimi K2.5 每秒 100 个令牌的推理时，Hopper 和 Blackwell 之间的性能差异约为 20 倍。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>它并不像 FLOPS 性能差异所示的 2 倍或 3 倍，即使它们位于同一进程节点上。只是网络技术和他们所从事的工作有所不同。您可以将其中一些转换回来，但是当您使用 Rubin 查看他们在 3 nm 上所做的事情时，您会发现其中一些事情根本不可能在 A100 上完成，即使您为 7 nm 制造了新芯片。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>有些架构改进可以移植，有些则不能移植。性能差异不仅仅是 FLOPS 的差异。从某种意义上说，它是每个芯片的 FLOPS、芯片之间的网络速度、芯片上与系统上的 FLOPS 数量以及单个芯片与整个系统上的内存带宽之间的差异的累积。所有这些事情都复合了。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我可以问你一个非常幼稚的问题吗？ B200 现在在单个芯片上有两个芯片，因此您无需通过 NVLink 或 InfiniBand 即可获得该带宽。明年，Rubin Ultra 将在一个芯片上安装四个芯片。是什么阻止我们用较旧的芯片来做到这一点……在单个芯片上可以有多少个芯片，并且每秒仍能获得数十 TB 的数据？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>即使在 Blackwell 内部，在芯片上通信与跨芯片通信时的性能也存在差异。这些界限显然比你走出整个芯片时要小得多。当您增加芯片数量时，会出现一些性能损失。它并不完美，但比不同的整个包要好得多。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>先进封装规模能达到多大？ Nvidia 的做法是 CoWoS。谷歌、博通、联发科和亚马逊的 Trainium 都在做 CoWoS。但实际上你可以回顾一下 Tesla 对 Dojo 所做的事情，他们取消并重新启动了 Dojo。 Dojo 是一个芯片，其大小相当于整个晶圆。他们上面有 25 个筹码。有一些权衡。他们无法将 HBM​​ 放在上面。但积极的一面是他们有 25 个筹码。迄今为止，它仍然可能是运行卷积神经网络的最佳芯片。它不太适合变形金刚，因为芯片的形状、内存、算术以及所有这些不同的规格都不太适合变形金刚。它们非常适合 CNN。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>Dojo 芯片围绕这一点进行了优化，并且他们制作了更大的封装。但当你的封装变得越来越大时，你就会遇到其他限制：网络速度、内存带宽和冷却能力。所有这些事情都开始浮出水面。这并不简单。但是，是的，您会看到封装上有更多芯片的趋势线，并且您将能够在 7 nm 上做到这一点。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>事实上，华为的 Ascend 910C 或 D 就是这么做的。他们一开始放了一个，然后又放了两个。他们专注于扩大包装规模，因为在这个领域他们可以比他们无法缩小的工艺技术进步得更快。但归根结底，您也可以在领先的芯片上做到这一点。就封装而言，您在 7 nm 上所做的任何事情，也可以在 3 nm 上完成。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-05">
+              <div class="chapter-number">05</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">01:05:37 · When will China outscale the West in semis?</p>
+                <h2>中国队何时能在半决赛中超越西方？</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    <span>01:05:37</span>
+                  </div>
+                  <p>如果我们在 2030 年最终进入这个世界，西方拥有最先进的工艺技术，但没有提高那么多，而中国……我不知道你是否认为到 2030 年他们会拥有 EUV 和 2 nm 或其他技术。但它们是半导体堆，并且正在大批量生产。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>基本上，我想知道哪一年会出现交叉，我们在工艺技术上的优势已经足够减弱，而他们在规模上的优势却已经足够增强。而且，如果他们的优势在于拥有一个拥有整个供应链本土化的国家，而不是在德国和荷兰随机拥有供应商，那么中国将在生产大规模失败产品的能力方面处于领先地位。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>迄今为止，中国仍然没有完全本土化的半导体供应链。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但 2030 年他们会这么做吗？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>到 2030 年，他们有可能做到这一点。但迄今为止，中国的7纳米和14纳米产能全部使用ASML DUV工具。他们可以从ASML进口的数量很大。但 ASML 的绝大多数收入，尤其是 EUV 的收入，都来自中国境外。规模优势仍然有利于西方以及台湾、日本、韩国等。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但他们正在尝试制造自己的 DUV 和 EUV 工具，对吗？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>他们正在努力做所有这些事情。问题是他们能以多快的速度推进和扩大生产以及质量。到目前为止，我们还没有看到这一点。现在我非常乐观地认为他们将能够在未来五到十年内完成这些事情。他们将真正扩大生产规模并加速生产。他们有更多的工程师致力于解决这个问题，也更愿意投入资金来解决这个问题。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>那么到2030年，他们会拥有完全本土化的DUV吗？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我想是肯定的。深紫外，是的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>到 2030 年实现 EUV 完全国产化？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我认为他们会有工作工具。我认为他们还不能大量生产。先是让它发挥作用，然后就是生产地狱。 ASML 在 2010 年代初期就已开始以一定产能运行 EUV。这些工具不够准确。它们无法适应大批量生产，也不够可靠。他们必须提高产量，而这一切都需要时间。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>生产地狱需要时间。这就是为什么 EUV 又花了五到七年的时间才在晶圆厂进行大规模生产，而不仅仅是在实验室中进行。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>您认为 2030 年他们将能够生产多少 DUV 工具？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>阿斯麦？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>不，中国。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这是一个很好的问题。特别是研究这个供应链是一个挑战。我们真的很努力。在某些情况下，他们从日本供应商那里购买东西。如果他们想要一个完全本土化的供应链，他们不需要从日本供应商那里购买这些镜头、投影光学器件或舞台。他们需要在内部构建它。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>很难说他们能到达哪里。老实说，我认为这是一次黑暗中的尝试。但他们不太可能每年生产 100 个 DUV 工具，而 ASML 目前每年生产数百个 DUV 工具。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>没有一家公司拥有每月生产一百万片晶圆的工艺节点。埃隆说他想这么做，中国显然也会这么做。台积电正在尝试这样做。内存制造商也可能每月生产 100 万片晶圆，但不是在一家晶圆厂内生产。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这样的规模令人难以置信，而看到供应链为此受到激励也具有挑战性。我不想怀疑中国的扩展能力。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我想这是一个有趣的问题。我认为半分析会在某个时候对此进行深入研究。到什么时候，中国本土产量将超过西方其他国家的总和。输入您的模型，了解他们何时会大规模拥有 DUV 机器和 EUV 机器？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>因为存在这样一个问题：如果你在人工智能方面有很长的时间表（从长远来看，2035 年，这在宏伟的计划中并没有那么长），你是否应该期待一个中国在半导体领域占据主导地位的世界？这个问题被问得还不够多，因为如果你在旧金山，我们考虑的时间尺度是几周。如果你不在旧金山，你根本就不会考虑通用人工智能。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>如果我们有 AGI 会怎样？如果这种变革性的事物能够带来数十或数百万亿美元的经济增长和 token 产出，但它发生在 2035 年，该怎么办？这对西方与中国意味着什么？ SemiAnalysis 必须为此编写明确的模型。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当你把时间尺度拉得那么远时，这真的很有挑战性。我们倾向于关注的是跟踪每个数据中心、每个晶圆厂和所有工具。我们追踪他们的去向，但这些事情的时滞相对较短。我们只能根据土地购买、许可证和涡轮机购买对数据中心容量做出合理准确的估计。我们知道所有这些事情的去向，这就是我们出售的数据。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>到了 2035 年，情况就发生了根本性的变化。你的误差线变得如此之大，以至于很难做出估计。但归根结底，如果起飞或时间表足够慢，我不明白为什么中国无法大幅赶上。从某种意义上说，我们已经进入了这个山谷，三到六个月前，甚至现在，中国模特的竞争力与以往一样。我认为 Opus 4.6 和 GPT 5.4 确实拉开了差距，差距变得更大了，但我相信一些新的中国型号将会问世。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当我们从销售代币（他们提供整个推理链）转向销售自动化白领工作时——自动化软件工程师，你向他们发送请求，他们给你返回结果，而后端有很多他们没有向你展示的思考——从美国模式提炼成中国模式的能力将变得更加困难。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>其次，看看实验室拥有的计算规模。去年，OpenAI 的发电量约为 2 吉瓦。 Anthropic 今年将达到超过 2 吉瓦。到明年年底，它们的容量都将达到 10 吉瓦。中国扩展人工智能实验室计算的速度远没有那么快。在某种程度上，当你无法将这些实验室的学习成果提炼到中国模型中时，再加上 OpenAI、Anthropic、Google 和 Meta 都在进行的计算竞赛，他们最终会达到模型性能应该开始出现更大差异的地步。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>然后看看所有这些资本支出都花在数据中心上。亚马逊花费了 2000 亿美元，谷歌花费了 1800 亿美元。所有这些公司都在资本支出上花费了数千亿美元。今年，美国数据中心的资本支出大约有近万亿美元。这里的投资资本回报率是多少？你和我都会认为数据中心资本支出的投资回报率非常高。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>如果我们看一下 Anthropic 的收入，一月份他们增加了 40 亿美元。 2 月份是较短的一个月，他们增加了 60 亿美元。鉴于计算限制是其增长的瓶颈，我们将在三月和四月看看他们能做什么。Claude的可靠性相当低，因为它们的计算量非常有限。但如果这种情况持续下去，那么这些数据中心的投资回报率将会非常高。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>在某些时候，由于所有这些资本支出、这些模型产生的所有收入以及下游供应链，美国经济在今年和明年开始增长得越来越快。中国还没有这个。他们还没有建立一定规模的基础设施来投资模型、获取功能，然后以如此规模部署这些模型。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当你看看 Anthropic 时，你会发现它们的 ARR 为 200 亿美元。至少根据 The Information 最新报道，利润率低于 50%。因此，就租赁成本而言，它运行的计算成本为 13 或 140 亿美元，这实际上是有人为 Anthropic 创造当前收入而投入的价值 500 亿美元的资本支出。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>中国只是没有这样做。如果以及何时 Anthropic 的收入再次达到 10 倍——我认为我们的答案是何时，而不是是否——中国没有足够的计算能力来部署如此规模的计算。因此，我们有一种感觉，我们正处于快速起飞之中。这并不是说我们谈论的是 X 日期的戴森球，而是收入的复利速度确实影响了经济增长。这些实验室正在收集的资源正在快速增长。中国还没有做到这一点，所以在这一点上，美国和西方其实是有分歧的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>另一方面是这些基础设施投资的回报中等。也许他们并没有想象中的那么好。也许谷歌想要将自由现金流降至零并在明年花费 3000 亿美元用于资本支出是错误的。也许他们只是错了，而华尔街上看空的人和不了解人工智能的人是正确的。在这种情况下，美国正在建设所有这些能力，但并没有获得巨大的回报。同时，中国能够建立一个完全垂直的、本土化的供应链，而不是美国/日本/韩国/台湾/东南亚/欧洲国家共同建立这个不太垂直的供应链。从某种意义上说，如果人工智能达到某些能力水平所需的时间比本播客中绝大多数嘉宾所认为的要长，那么在某种程度上，中国能够超越我们。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>时间很快，美国赢了；时间长了，中国赢了。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是的，但我不知道快速时间表意味着什么。我认为你不必相信 AGI 就能确定美国获胜的时间表。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-06">
+              <div class="chapter-number">06</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">01:16:01 · The enormous incoming memory crunch</p>
+                <h2>巨大的内存紧缩</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    <span>01:16:01</span>
+                  </div>
+                  <p>让我们回到记忆中。我认为华尔街的人和业内人士都明白这有多大，但也许一般人不明白这有什么大不了的。正如您所说，我们遇到了内存短缺的情况。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>早些时候我问过，哦，我们可以通过回到七纳米来解决 EUV 工具短缺的问题吗？那么让我问一个关于记忆的类似问题。 HBM 由 DRAM 制成，但每晶圆面积的位数比其制成的 DRAM 少三到四倍。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>未来的加速器是否有可能只使用商用 DRAM 而不是 HBM，这样我们就可以从现有的 DRAM 中获得更多容量？我认为这可能是可能的原因是，如果我们要让代理立即开始工作，并且它不是同步聊天机器人应用程序，那么您不一定需要极快的延迟。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>也许您可以拥有较低的带宽，因为将 DRAM 堆叠到 HBM 中的原因是为了获得更高的带宽。是否有可能使用 HBM 加速器，基本上与 Claude Code Fast 相反，就像 Claude Slow 一样？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>最终，愿意为代币支付最高价格的增量购买者最终也会成为对价格不太敏感的人。在资本主义社会中，计算应该分配给具有最高价值的商品，而私人市场则通过支付意愿来决定这一点。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>在某种程度上，Anthropic实际上可以发布慢速模式。他们可以发布Claude慢速模式并大幅增加每美元的代币数量。他们可能会将 Opus 4.6 的价格降低 4-5 倍，并将速度降低 2 倍。推理吞吐量与速度的关系曲线已经在 HBM 上出现了。但他们没有这样做，因为没有人真正想要使用缓慢的模型。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>此外，在这些 agentic 任务中，模型可以在数小时的时间范围内运行，这非常棒。但如果模型运行得更慢，这些时间就会变成一天。反之亦然，如果模型运行得更快，这些时间就会变成一个小时。没有人真正愿意进入长达一天的等待期，因为最高价值的任务对它们也有一定的时间敏感性。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我很难理解……是的，您可以使用常规 DRAM。这存在一些挑战。芯片的核心限制之一是芯片有一定的尺寸，并且所有的 I/O 都在边缘逃逸。通常，芯片的左侧和右侧是 HBM，因此从芯片到 HBM 的 I/O 位于两侧，然后顶部和底部是到其他芯片的 I/O。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>如果您要从 HBM 更改为 DDR，突然之间，边缘上的 I/O 的带宽会显着减少，但每个芯片的容量会显着增加。但您真正关心的指标是每晶圆的带宽，而不是每晶圆的位数。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>因为限制 FLOPS 的只是进出下一个矩阵，为此您只需要更多带宽。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是的，拿出重物并进出KV cache。在许多情况下，这些 GPU 并未以满内存容量运行。这显然是一个系统设计的问题：模型、硬件和软件协同设计。您必须弄清楚您需要多少KV cache，您在芯片上保留多少，您卸载到其他芯片并在需要工具调用时调用多少，以及您在多少芯片上并行化。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>显然，搜索空间非常广泛，这就是为什么我们有 InferenceX，这是一个开源模型，可以搜索各种不同芯片和模型的所有推理最佳点。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>关键是，你并不总是受到内存容量的限制。您可能会受到 FLOPS、网络带宽、内存带宽或内存容量的限制。如果你真正简化它，就会发现有四个约束，并且每个约束都可以分解为更多。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>如果您改用 DDR，是的，每个 DRAM 晶圆生产的位数是原来的四倍，但突然之间，约束条件发生了很大变化，您的系统设计也发生了变化。你走慢点。市场还小吗？或许。而且，所有这些 FLOPS 都被浪费了，因为它们只是坐在那里等待内存。您不需要所有的容量，因为您无法真正增加批量大小，因为那样 KV cache 将需要更长的时间来读取。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>有道理。 HBM 和普通 DRAM 的带宽差异是多少？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>HBM4 堆栈（我们来谈谈 Rubin 中的内容，因为这就是我们一直在索引的内容）跨度为 2048 位，在 13 毫米宽的区域中连接。它以每秒大约 10 GB 的速度传输内存。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>因此，HBM4 堆栈在大约 11 到 13 毫米宽的区域上有 2048 位。这就是您在芯片上拍摄的海岸线。在那条海岸线上，有 2048 位以每秒 10 千兆位的速度进行传输。将它们相乘，再除以 8（位换算为字节），每个 HBM 堆栈每秒的传输速度约为 2.5 TB。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当你观察 DDR 时，在同一区域，它可能是 64 或 128 位宽。 DDR5 的传输速度从每秒 6.4 到 8,000 千兆传输不等。所以你的带宽明显较低。它是 64 乘以 8,000 除以 8，即每秒 64 GB。即使您对 128 乘以 8 GB 传输进行宽泛的解释，同一海岸线的传输速度为每秒 128 GB，而不是每秒 2.5 TB。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>每个边缘区域的带宽存在一个数量级的差异。如果您的芯片是正方形的，即 26 x 33 毫米（这是单个芯片的最大尺寸），那么您的边缘区域就只有这么多。在该芯片的内部，您放置了所有的计算。您可以采取一些措施来尝试改变这种情况，例如更多的 SRAM 或更多的缓存。但归根结底，您会受到带宽的很大限制。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>接下来的问题是，你可以在哪里摧毁需求，为人工智能腾出足够的空间。我想情况尤其糟糕，因为正如你所说，如果需要四倍的晶圆面积才能获得相同的字节，那么对于 HBM 来说，你必须破坏四倍的消费者对笔记本电脑和手机的需求，才能为人工智能腾出一个字节。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这对未来一两年意味着什么？很抱歉问了这个连续的问题，在您的时事通讯中，您说大型科技公司 2026 年 30% 的资本支出将用于内存？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这太疯狂了，对吧？在 6000 亿美元之类的资金中，30% 都被遗忘了。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是的。显然，Nvidia 存在一定程度的边距堆叠，因此您必须将其分离出来并将其边距应用于内存和逻辑。但最终，他们三分之一的资本支出将被遗忘。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这太疯狂了。当内存紧缩来袭时，我们应该对未来一两年有何期待？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>内存短缺将继续加剧，价格将继续上涨。这对市场的不同部分产生不同的影响。人们会越来越讨厌人工智能吗？是的，因为智能手机和个人电脑不会逐年变得更好。事实上，它们会变得越来越糟。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>如果您查看 iPhone 的物料清单，您会发现内存占其中的比例是多少？如果内存贵两倍，iPhone 会贵多少？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我相信 iPhone 有 12 GB 内存。过去每场演出的费用约为 3-4 美元，所以现在是 50 美元。但现在内存的价格已经涨了两倍。假设 DDR 的价格为每演出 12 美元。现在您谈论的是 150 美元与 50 美元。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这对 Apple 来说意味着成本增加了 100 美元。苹果有一定的利润，但他们不会只是吃掉利润。 NAND 也具有相同的市场动态，因此实际上，iPhone 上的价格可能会上涨 150 美元。所以现在成本增加了 100 美元，而且这只是在 DRAM 上。 NAND也有同样的市场。所以事实上 iPhone 的价格可能上涨了 150 美元。苹果要么必须将其转嫁给消费者，要么吃掉它。我不认为苹果会减少太多利润，也许他们吃了一点。但归根结底，这意味着最终消费者要为 iPhone 多付 250 美元。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>现在这只是去年的定价与今天的定价的比较。苹果公司在感受到压力之前需要一段时间，因为他们往往签订为期三个月到一年的长期内存合同。但最终，苹果受到了相当严重的打击。直到下一款 iPhone 发布时，它们才会真正进行调整。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>但这是高端市场，每年只有几亿部手机。苹果公司每年销售二三亿部手机。市场大部分是中低端产品。过去，智能手机的年销量为 14 亿部。现在我们的人数约为 11 亿。我们的预测是，今年可能会下降到 8 亿，明年会下降到 500 或 6 亿。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我们查看来自亚洲、新加坡、香港和台湾的一些分析师的来自中国的数据。他们一直在跟踪这一情况，他们发现小米和 Oppo 将中低端智能手机销量削减了一半。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是的，对于 1,000 美元的 iPhone，BOM 只增加了 150 美元，而苹果的利润率更高。但对于较小的手机，用于内存和存储的 BOM 百分比要大得多。而且利润率较低，因此吞噬利润的能力也较小。而且他们通常也倾向于不就记忆达成长期协议。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>为什么这是一件大事，因为如果智能手机销量减半，下降将发生在中低端，而不是高端。所以释放的比特数并没有减半。目前，消费类设备占内存需求的一半以上。即使你把智能手机的销量减半，由于减半的形状，低端产品会减少一半以上，而高端产品会减少一半以下，因为你我仍然会购买千元以上的高端手机。即使它们贵一点，我们也会买。苹果的销量下降幅度不会像低端智能手机供应商那么大。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这同样适用于个人电脑。这对市场的影响是相当剧烈的。 DRAM 被释放并用于人工智能芯片，他们愿意签订长期合同并支付更高的利润，因为最终他们从最终用户那里获取的利润要大得多。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这可能会导致人们更加讨厌人工智能。今天，您已经在 PC subreddits 和游戏 PC Twitter 上看到了所有模因。猫舞视频说：“这就是内存价格翻倍而你无法获得新的游戏 GPU 或台式机的原因。”当内存价格再次翻倍时，情况会更糟，尤其是 DRAM。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>另一个有趣的动态是，它不仅仅是 DRAM，还有 NAND。 NAND的价格也在上涨。过去几年，这两个市场的产能扩张都非常缓慢，NAND 几乎为零。应用于手机和 PC 的 NAND 比例高于应用于手机和 PC 的 DRAM 比例。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当你破坏需求（主要是出于 DRAM 的目的）时，你就会解锁更多的 NAND，这些 NAND 会被分配并进入其他市场。 DRAM 的价格涨幅将比 NAND 的涨幅更大，因为你从消费者那里释放了更多的内存，事实上，你为人工智能生产了更多的内存。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>抱歉，也许你刚刚解释了这一点，而我错过了。是因为数据中心大量使用SSD吗？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>它们是，但数量不如 DRAM。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>好吧，他们也会增加，因为他们会使用一定数量，但需求量没有 HBM 那么多。有道理。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>在阅读你们的一些时事通讯之前，我没有意识到的一件事是，在未来几年内阻碍逻辑扩展的同样的限制与阻碍我们生产更多内存晶圆的因素非常相似。事实上，内存需要同一个机器，即这个 EUV 工具。所以我想现在有人可能会问的问题是，为什么我们不能制造更多内存？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>正如我之前提到的，这些限制不一定是今天或明年的 EUV 工具。当我们进入这个十年的后半段时，它们就变成了这样。目前，限制更多的是他们在物理上还没有建造晶圆厂。在过去的三四年里，这些供应商没有建造新的晶圆厂，因为内存价格确实很低。他们的利润很低，事实上，他们在 2023 年就在亏损。因此他们决定不再建造新的晶圆厂。随着时间的推移，市场慢慢复苏，但直到去年才真正变得令人惊叹。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>2024 年，我们敲鼓说推理意味着长上下文，这意味着很大的 KV cache，这意味着你需要大量的内存需求。我们已经讨论这个问题一年半、两年了。那时懂人工智能的人记忆力真的很长。所以你已经看到了这种动态，但现在它终于在定价上发挥了作用。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>花了很长时间才发现显而易见的事情：长上下文意味着 KV cache 变得更大，您需要更多内存。加速器成本的一半是内存。当然，他们会开始为此疯狂。花了一年的时间才真正反映在内存价格上。一旦内存价格反映出这一点，内存供应商又需要三到六个月的时间才能开始建造晶圆厂。这些工厂需要两年时间才能建成。因此，直到 2027 年末或 2028 年，我们才会有真正有意义的晶圆厂来安装这些工具。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>相反，你已经看到了一些非常疯狂的东西来获得容量。美光科技从台湾一家生产落后芯片的公司手中购买了一座晶圆厂。海力士和三星正在做一些相当疯狂的事情，试图扩大其现有工厂的产能，这也对经济产生了巨大的连锁反应。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>那么为什么我们不能建设更多的能力呢？没有地方可以放置工具。不仅仅是 EUV；还有其他涉及 DRAM 和逻辑的工具。从逻辑上讲，对于N3来说，最终晶圆成本的约28%是EUV。当你观察 DRAM 时，你会发现它处于十几岁的水平。它正在上升，但占成本的比例要小得多。这些其他工具也是瓶颈，尽管它们的供应链不像 ASML 的那么复杂。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>你会看到应用材料公司、泛林研究公司和所有其他公司也在大幅扩大产能。但你没有地方可以放置工具，因为人们建造的最复杂的建筑是晶圆厂，而晶圆厂需要两年的时间才能建成。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我最近采访了埃隆，他的整个计划是他们将建造这个 TeraFab，他们将建造洁净室。我什至不会问你关于脏房间的事情，但假设他们建造了干净的房间。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我有几个问题。第一，你认为埃隆公司能够比人们传统的建造速度更快地建造这种东西吗？这不是关于构建最终工具。这只是关于建造设施本身。仅以极快的速度建造洁净室有多复杂？如果这是我们今年或明年遇到的瓶颈，埃隆可以用他的“快速行动”方法做得更快吗？第二，如果两年后您认为我们的瓶颈不是洁净室空间而是工具，这还重要吗？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>与任何复杂的供应链一样，这需要时间，并且限制因素会随着时间的推移而变化。即使某件事不再是制约因素，也不意味着市场不再有利润。例如，几年后能源将不会成为一个大瓶颈，但这并不意味着能源不会快速增长并且没有利润空间。这并不是关键瓶颈。在晶圆厂领域，洁净室是今年和明年最大的瓶颈。到了 2028 年、2029 年、2030 年，仍然存在限制。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>埃隆的特点是他拥有巨大的能力来获取物质资源和真正聪明的人来建造东西。他招募优秀人才的方式就是尝试打造最疯狂的东西。就人工智能而言，这并没有真正发挥作用，因为每个人都在尝试构建通用人工智能。每个人都非常有野心。但就前往火星而言，制造能够自行着陆的火箭、全自动电动汽车或人形机器人，这些都是招募那些认为这是世界上最重要问题的人来解决这个问题的方法，因为他是唯一真正努力尝试的人。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>就半导体而言，他表示他希望建造一家每月生产一百万片晶圆的晶圆厂。没有人拥有这么大的晶圆厂。他有可能招募到很多非常优秀的人才，让他们承担每月生产一百万个晶圆的疯狂任务。第一步是建造洁净室，我认为他可能能做到。他关于删除东西的心态，即它可能很脏，也很好，可能是不对的。其实我觉得100%不对。您需要晶圆厂非常干净。工厂里的所有空气每三秒就会更换一次，速度就是这么快。必须有这么少的颗粒。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>但我认为他可以建造洁净室。这需要一两年的时间。最初，它不会很快，但随着时间的推移，他会变得更快。真正复杂的部分实际上是开发工艺技术和构建晶圆。我认为他不可能发展得那么快。这里面有很多积累的知识。非常昂贵的工具和供应链的最复杂的集成是由台积电、英特尔或三星完成的。另外两家公司在这方面甚至没有那么出色，而且非常复杂。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>如果到 2030 年，我们不使用 EUV 时发生了一些彻底的颠覆，您会感到多么惊讶？如果我们使用的东西效果更好、生产更简单并且可以大量生产怎么办？我确信作为一名业内人士，这听起来像是一个非常天真的问题，但你明白我在问什么吗？我们应该把什么可能性放在完全出乎意料之外的东西上，以使所有这些变得无关紧要？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>对于非常简单且易于扩展的东西，我分配的概率非常非常低。有许多公司正在研究有效的粒子加速器或同步加速器，这些加速器或同步加速器可以产生 13.5 纳米的光（例如 EUV），或更窄的波长（例如 7 纳米的 X 射线），然后用于光刻工具。但那些东西是产生这种光的巨大粒子加速器。这是一件非常复杂的事情。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我认为有几家公司可能会对 EUV 以外的行业造成重大破坏。但我不认为我们会神奇地构建一些新的东西，直接写入和超级简单，并且可以大批量生产，尽管有人尝试做这样的事情。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我问这个问题是因为如果你想想埃隆过去的公司，火箭技术被认为是——而且确实是——极其复杂的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>听着，与埃隆相比，我只是一个天真的爱嚷嚷的人。我建造了什么？所以也许这是可能的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>为了在未来构建更多内存，我们是否可以像 3D NAND 那样构建 3D DRAM，然后再回到 DUV？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这就是目前的希望。每个人的 3D DRAM 路线图都是仍然使用 EUV，因为您想要更紧密的覆盖。当您执行这些后续处理步骤时，所有内容都是垂直堆叠的，并且彼此之上有更多层。您希望间距更紧凑。所以总的来说，人们仍在尝试用 EUV 来做。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>但 3D 要做的是改变单个 EUV 通道可以产生多少位的计算。如果采用 3D DRAM，这个数字将会大幅上升。这就是希望。目前，每个人的路线图都是从当前的 6F 单元，到 4F 单元，最后在本世纪末或下一个十年初期转向 3D DRAM。仍有大量研发、制造和集成工作要做。我不会认为这是不可能的。我认为这很有可能会发生。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>它还需要对晶圆厂进行大规模的设备重组。晶圆厂中工具的分解将有很大不同。光刻工具实际上是唯一没有什么不同的东西。但它们的数量相对于不同类型的化学气相沉积、原子层沉积、干法蚀刻或具有不同化学成分的不同类型的蚀刻室……您拥有适用于不同工艺节点的所有这些不同工具。您无法在短时间内将逻辑晶圆厂转换为 DRAM 晶圆厂，反之亦然，或者将 NAND 晶圆厂转换为 DRAM 晶圆厂。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>同样，现有的 DRAM 工厂需要大量的设备重组才能从 1-alpha 到 1-beta 再到 1-gamma 工艺节点，因为当您在沉积和蚀刻方面使用 EUV 时，它们必须添加 DUV 并更改化学堆栈。 EUV 工具必须在那里。此外，当转向 3D DRAM 时，将会发生更大的转变，因此需要对这些晶圆厂进行大量的设备重组。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这将是一个很大的干扰。这将使 EUV 需求普遍下降。但正如我们所见，光刻需求占晶圆成本的百分比呈上升趋势。在 2014 年左右，它占晶圆成本的 17%，在过去 15 年里已经上升到 30%。对于 DRAM，它的值是十几岁到十几岁，现在趋势是十几岁。在我们进入 3D DRAM 之前，它可能会跨越 20% 的范围。但是，如果我们谈到 3D DRAM，最终晶圆总成本再次占 EUV 槽的百分比。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我想您不太关心成本的百分比，而更关心它对生产的阻碍程度。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是的，但是成本的百分比——</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这是一个代理，是的。如果你是 Jensen 或 Sam Altman，或者任何想从扩大 AI 计算规模中获益匪浅的人，他们都会向台积电询问这些故事，并说：“为什么我们不能访问 Y 和 Z？”但我认为你要表达的观点是，从某种意义上说，台积电做什么并不重要。事实上，即使你让英特尔和三星建造更多的代工厂，从长远来看，你也会受到 ASML 和其他工具和材料制造商的瓶颈。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>首先，这是正确的解释吗？其次，硅谷人现在是否应该去荷兰尝试说服 ASML 制造更多工具，以便在 2030 年拥有更多的 AI 计算能力？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这是我们在 2023 年、2024 年和 2025 年看到的一个有趣的动态。那些先于其他人不对称地看到能源瓶颈的人去了西门子、三菱，当然还有 GE Vernova，并购买了涡轮机产能。现在，由于能源的原因，他们可以为在某些地方部署这些涡轮机收取额外费用。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>从同样的意义上说，这也可以用于 EUV，只不过 ASML 不会轻易相信任何想要购买 EUV 工具的笨蛋。这些涡轮机比 EUV 工具便宜得多，而且产量也更多。尤其是一旦你接触到工业燃气轮机，不仅是联合循环，而且是更便宜、更小、效率更低的燃气轮机，人们就会为它们支付押金。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>有人可以做到这一点。有人应该去荷兰说，“我将付给你 10 亿美元。你给我两年后购买十个 EUV 工具的权利，我排在第一位。”然后在这两年里，你四处走动，等待每个人都意识到，“哦，糟糕，我没有足够的 EUV 工具”，然后你尝试以一定的溢价出售你的选择。你实际上所做的就是说：“ASML，你很蠢。你在这些产品上没有赚到足够的利润。我要赚点利润。”问题是，ASML 会同意吗？我不这么认为。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>在这个世界里，他们至少能从中得到增加产量的需求信号。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>有潜力。我同意。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但听起来你是说，考虑到供应链，如果他们愿意，他们甚至无法增加产量。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>对。但这正是这样的市场……如果他们不能增加产量，就像台积电不能那么快地增加产量一样，但需求却在下降，那么显而易见的解决方案就是套利。你和我都知道需求远高于他们的预测和他们的建设能力。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>你可以通过锁定产能、签订远期合约来套利，然后在其他人意识到一切都搞砸了并且我们没有足够的产能时尝试在晚些时候出售它。然后你就会得到 ASML 和台积电应该收取的疯狂利润。但问题是，我不知道 ASML 和台积电是否会同意这一点。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-07">
+              <div class="chapter-number">07</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">01:42:34 · Scaling power in the US will not be a problem</p>
+                <h2>美国的权力扩张不会成为问题</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    <span>01:42:34</span>
+                  </div>
+                  <p>现在我来问你关于权力的事。听起来你认为权力可以任意缩放。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>不是任意的，但是是的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但超出了这些数字。如果我没记错的话，您关于 AI 实验室如何增加功率的博客文章暗示 GE Vernova、三菱和西门子的燃气轮机每年可以生产 60 吉瓦。还有其他来源，但它们的重要性不如涡轮机。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我认为其中只有一小部分用于人工智能。如果到 2030 年，我们有足够的逻辑和内存来实现每年 200 吉瓦的发电量，您是否认为这些东西正在逐步增加到每年 200 吉瓦以上，或者您看到了什么？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>现在我们的数量是 20 或 30。顺便说一句，这是关键的 IT 能力，这是值得一提的重要事项。当我谈论这些千兆瓦时，我谈论的是关键 IT 容量。服务器已插入，这就是它所消耗的电量。但整个链条上也存在损失。传输、转换、冷却等方面存在损耗。因此，您应该将这一因素从今年的 20 吉瓦增加到本世纪末的 200 吉瓦，增加到 20-30%。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>然后你就有能力因素。涡轮机不会以 100% 的速度运行。如果你看看 PJM，我认为它是美国最大的电网——覆盖中西部和东北部的一些地区——在他们的模型中，他们希望有大约 20% 的过剩容量。在这 20% 的过剩容量中，他们以 90% 的速度运行所有涡轮机，因为出于可靠性、维护等原因，它们的额定值有所降低。事实上，由于所有这些因素，铭牌上的能源容量始终远高于实际的终端关键 IT 容量。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>但这不仅仅是涡轮机。如果你只是用涡轮机发电，那就简单、无聊、容易。人类和资本主义要有效得多。该博客的重点是，是的，只有三个人制造联合循环燃气轮机，但我们可以做的还有很多。我们可以做航空衍生品。我们可以将飞机发动机变成涡轮机。市场上甚至还有新进入者，比如 Boom Supersonic 就试图做到这一点并与 Crusoe 合作。市场上也已经存在所有其他类似的产品。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>还有中速往复式发动机：绕圈旋转的发动机，如柴油发动机。有十个人以这种方式制造发动机。我来自佐治亚州，人们过去常常对 RAM 卡车说：“天啊，你那里有康明斯发动机”。汽车制造业正在下降，因此这些公司都有产能，并且可以扩展并将其转换为数据中心电源。你把所有这些往复式发动机都放进去。它不像联合循环那么干净，但如果你愿意的话，也许你可以将它们从柴油转换为天然气。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>船舶发动机呢？所有这些用于大型货船的发动机都很棒。 Nebius 正在为新泽西州的微软数据中心做这件事。他们运行船舶发动机来发电。 Bloom Energy 正在生产燃料电池。一年半以来我们一直对他们非常乐观，因为他们有能力增加产量。即使成本比联合循环高一点，其产量增加的投资回收期也非常快，这对于成本和效率来说是最好的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>然后是太阳能加电池，随着成本曲线继续下降，太阳能加电池可以上线。对于风，您可能只期望最大功率的 15%，因为物体会振荡，但您需要添加电池。所有这些事情都有。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>另一件事是，电网是按比例缩放的，因此我们不会在夏季最热的一天用电高峰时切断电源。但实际上，这个负载峰值比平均值高 10-20%。如果你只是放置了足够的公用事业规模的电池，或者一年中只运行一小部分时间的调峰发电厂，这些发电厂可能是燃气、工业燃气轮机、联合循环、电池或我提到的任何其他来源，那么突然间你就释放了美国 20% 的电网用于数据中心。大多数时候，该容量处于闲置状态。它实际上只在高峰期出现，高峰期只有一年中几天的几个小时。如果你有足够的能力来吸收峰值负载，那么突然之间你就将其全部转移了。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>如今，数据中心仅占美国电网电力的 3-4%，到 2028 年，这一比例将达到 10%。但如果你能像这样解锁美国20%的电网，那就没那么疯狂了。美国电网是太瓦级，而不是数百吉瓦级。所以我们可以添加更多的能量。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我并不是说这很容易。这些事情将会很困难。有很多艰苦的工程、人们必须承担的风险以及人们必须使用的新技术。但埃隆是第一个在电表后面进行天然气开发的人，从那时起，我们就看到人们为了获得电力而采取的各种不同的做法。它们并不容易，但人们一定能够做到。供应链比芯片简单得多。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>有趣。他在采访中指出，对于他正在考虑的特定涡轮机的特定叶片，交货时间将超过 2030 年。您的观点是——</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>太好了。还有很多其他方法可以产生能量。只是效率低下。没关系。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>目前，联合循环燃气轮机的资本支出为每千瓦 1,500 美元。你是说要么拥有比这贵得多的技术，要么其他东西变得足够便宜以使其具有竞争力才有意义？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>正是如此。每千瓦的价格可能高达 3,500 美元。它可能是联合循环成本的两倍，而基于 TCO 的 GPU 总成本每小时只增加了几美分。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>因为我们一直在讨论 Hopper 定价，即 1.40 美元，假设电价翻倍。 Hopper 的成本为 1.40 美元，现在为 1.50 美元。我不在乎，因为这些模型改进得如此之快，以至于它们的边际效用远远超过能源增加十美分。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>所以你说 20% 的电网（电网约为 1 太瓦）可以通过公用事业规模的电池上网，从而增加你愿意投入电网的电量。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>顺便说一句，那里的监管机制并不容易。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但如果这种情况真的发生的话，那就是 200 吉瓦。仅从您提到的不同天然气发电来源（不同类型的发动机和涡轮机）来看，到本世纪末，它们可以释放多少吉瓦电力？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我们正在数据中跟踪这一点。仅天然气发电就有超过 16 家不同的制造商。是的，联合循环涡轮机制造商只有三个，但我们正在跟踪 16 个不同的供应商，并且我们有他们的所有订单。事实证明，各个数据中心都有数百吉瓦的订单。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>到了本世纪末，我们认为新增容量的大约一半将在电表后面。电表后面几乎总是比并网更昂贵，但并网存在很多问题：许可证和互连队列以及所有此类问题。因此，尽管价格更高，人们还是在电表后面进行操作。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>他们在仪表后面所做的事情范围广泛。它可以是往复式发动机、船舶发动机或航改发动机。它可以是联合循环，尽管联合循环对于仪表后面来说并不是那么好。它可以是 Bloom Energy 燃料电池，或太阳能加电池。可能是这些事情中的任何一个。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>您是说其中任何一个单独的功率都可以达到数十吉瓦？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>其中任何一个单独的功率都将达到数十吉瓦，而作为一个整体，它们的功率将达到数百吉瓦。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>好的。因此，仅此一项就应该超过——</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>电工的工资可能会再增加一倍或三倍。将会有很多新人进入这个领域，也会有很多人赚钱，但我不认为这是主要瓶颈。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>目前，在阿比林，Crusoe 正在为 OpenAI 建造 1.2 吉瓦的数据中心，我认为他们有 5,000 名员工在那里工作，或者说在高峰期他们有 5,000 名员工在那里工作。如果你把它变成 100 吉瓦——我相信随着时间的推移事情会变得更加高效——那么建造 100 吉瓦将需要 400,000 人。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>如果你想想美国的劳动力，有多少电工，有多少建筑工人……我猜有 80 万电工。不知道是不是都可以这样替代。有数百万建筑工人。但是，如果我们处于每年增加 200 吉瓦的世界中，我们最终是否会面临劳动力短缺，或者您认为这实际上并不是一个真正的限制？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>劳动力是一个很大的限制。这是一个巨大的限制。人们必须接受培训。同样，我们可能会开始进口最高技能的劳动力。这是有道理的，一位在欧洲致力于摧毁发电厂的真正高技能电工现在来到美国，并正在建造穿过数据中心的高压电力。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>人形机器人或机器人技术至少可能会开始提供帮助，但减少人员数量的主要因素将是将事物模块化并在亚洲的工厂制造。不幸的是，对于美国来说，韩国、东南亚等地以及中国在很多方面都将运送越来越多的数据中心内置部分，这些部分将被运送进来。今天，你目前运送服务器或机架，然后将其插入从不同地方运送的不同部件中。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>但现在你要把它运送到工厂并集成整个东西。也许这是一个两兆瓦的块，这个块从高压交流电源转换为您传送到机架的直流电压，或者类似的东西。或者通过冷却，您可以运送一个完全集成的单元，其中已经组装了许多冷却子系统，因为管道工也是一个很大的限制。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>此外，您不再只是在一个机架上为所有这些机架连接电源，而是采用滑橇并将整排服务器直接从工厂运送到上面。如今，单个机架的功率可能为 120 或 140 千瓦，但当我们使用下一代 Nvidia Kyber 等产品时，它几乎是一兆瓦。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>此外，如果你做一整排，它会将机架、网络、冷却和电源全部集成在一起。现在，当您进来时，您需要电缆的地方就少了很多。网络光纤、电源连接和管道设备都更少。这可以大大减少在数据中心工作的人员数量，因此我们构建数据中心的能力将会大得多。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>一路走来，有些人会更快地接受新事物，而有些人会进展得更慢。 Crusoe 和 Google 一直在谈论这种模块化，Meta 等公司也是如此。更快地接受新事物的人可能会面临延误，而较慢的人将面临劳动力问题。市场总会出现混乱，因为这是一个非常复杂的供应链。归根结底，它仍然很简单，我们将能够在所需的时间内通过资本主义和人类的聪明才智来解决它。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-08">
+              <div class="chapter-number">08</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">01:54:44 · Space GPUs aren’t happening this decade</p>
+                <h2>太空 GPU 这十年不会出现</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    <span>01:54:44</span>
+                  </div>
+                  <p>谈到需要解决的重大问题，埃隆·马斯克非常看好太空 GPU。如果你是对的，电力不是地球上的限制……我想他们有意义的另一个原因是，即使地球上有足够的燃气轮机或其他什么，埃隆的下一个论点是你无法获得在地球上建造数百吉瓦的许可。你相信这个论点吗？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>就土地而言，美国很大。数据中心实际上并不占用那么多空间，所以你可以解决这个问题。在许可方面，空气污染许可证是一个挑战，但特朗普政府让这变得容易得多。你去德克萨斯州，你可以跳过很多繁文缛节。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>埃隆必须在孟菲斯处理很多复杂的事情，然后为巨像 1 号和巨像 2 号跨越边境建造一座发电厂。但最终，在德克萨斯州中部还有更多事情可以做。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>鉴于埃隆住在德克萨斯州，他为什么不直接去德克萨斯州呢？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我认为部分原因是他们在一段时间内对电网电力的指数过高。这正是他们认为自己需要更多的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>因为他们在那里有一家铝精炼厂并网。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这实际上是一家闲置的电器厂。但我认为他们可能更多地对电网电力、供水和天然气接入进行了索引。我认为他们购买时知道天然气管道就在那里并且他们要利用它。水也一样。这是一大堆不同的限制。这可能是一个更容易找到电工的地区。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>归根结底，我不太清楚他们为什么选择该网站。我敢打赌，如果埃隆可以回去的话，他会选择德克萨斯州的某个地方，因为他面临着监管挑战。归根结底，许可是一个挑战，但美国幅员辽阔，有 50 个州，一切都会完成。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>在许多小型司法管辖区，您可以临时运送所需的所有工人，为期三到十二个月，具体取决于承包商。你可以把他们安置在临时住房中并支付全部费用，因为相对于 GPU 和网络以及它将产生的代币的最终价值来说，劳动力非常便宜。因此，有足够的空间来支付所有这些事情。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>此外，现在人们也变得多样化。澳大利亚、马来西亚、印度尼西亚和印度都是数据中心发展速度更快的国家。但目前，超过70%的人工智能数据中心仍然在美国，而且这仍然是趋势。人们正在研究如何建造这些东西。最终，在德克萨斯州、怀俄明州或新墨西哥州的偏僻地区处理许可和繁文缛节可能比将东西送入太空要容易得多。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>一旦您认为能源只占数据中心总拥有成本的一小部分，除了经济论点就没有意义之外，您持怀疑态度的其他原因还有哪些？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>显然，权力在太空中基本上是免费的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这就是这样做的原因。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是的，这就是这样做的原因。但还有其他所有的反对意见。即使地球上的电力成本翻倍，它仍然只占 GPU 总成本的一小部分。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>主要挑战是……我们有 ClusterMAX，它可以对所有 Neocloud 进行评级。我们测试了 40 多家云公司，包括 hyperscalers 和 neoclouds。除了软件之外，这些云最与众不同的是它们部署和管理故障的能力。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>GPU 极其不可靠。即使在今天，部署的 Blackwell 中约有 15% 必须进行 RMA 处理。你必须把它们拿出来。有时您只需将它们重新插入，但有时您必须将它们取出并将它们运回 Nvidia 或其进行 RMA 等的合作伙伴。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>你如何看待 Elon 的论点，即在初始阶段之后，他们实际上不会失败那么多？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当然可以，但现在你已经做到了这一点，测试了它们，解构了它们，将它们放在宇宙飞船上，将它们发射到太空，然后再次将它们放到网上。这需要几个月的时间。如果您的论点是 GPU 的使用寿命为 5 年，而这还需要 6 个月的时间，那么这就是集群使用寿命的 10%。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>由于我们的容量非常有限，因此从理论上讲，该计算在您拥有它的前六个月内最有价值。我们现在比未来受到更多限制。该计算可以在未来为更好的模型做出贡献，或者在今天产生收入，您可以用它来筹集更多资金。所有这些事情使得现在成为最重要的时刻，但您可能会将计算部署推迟六个月。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这些云提供商的不同之处在于……我们看到一些云需要六个月的时间才能在地球上部署 GPU。我们看到云的形成时间远少于六个月。那么问题来了，空间从哪里来呢？我不知道如何在地球上测试它们，解构它们，然后将它们运送到太空，而不会花费比将它们留在测试它们的设施中更长的时间。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我想问的问题是关于空间通信的拓扑结构。目前，Starlink 卫星之间的通信速度为每秒 100 吉比特。您可以想象，通过为此优化的光学星间激光链路，该数字会更高。这实际上非常接近 InfiniBand 带宽，即每秒 400 GB。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>但这是按 GPU 计算的，而不是按机架计算的。因此，将其乘以 72。另外，那是霍珀。当你去布莱克威尔和鲁宾时，又是 2x 和 2x。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但是每次进行多少计算……在推理过程中，不同的扩展是否仍然一起工作，或者推理只是在单个扩展中作为批处理进行？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>许多模型都适合一个扩展域，但很多时候您会将它们拆分到多个扩展域中。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>随着模型变得越来越稀疏（这是总体趋势），您希望每个 GPU 只 ping 几个专家。如果当今的领先模型有数百名（如果不是一千名）专家，那么即使我们迈向未来，您也会希望在数百或数千个芯片上运行它。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>因此，最终会遇到需要将所有这些卫星连接在一起进行通信的问题。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>那会很艰难。如果有一个世界，你可以在一次扩展中对一批进行推理，那么也许它更合理。但如果没有，那就是另一回事了。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>将这些芯片联网是一个问题，而且你不能让卫星变得无限大。要使卫星变得非常大，存在很多物理挑战。这就是为什么卫星之间需要这些互连。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这些互连更加昂贵。在集群中，15-20% 的成本是网络成本。突然之间，您使用的是太空激光器，而不是使用可插拔收发器生产了数百万台的简单激光器。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这些东西也非常不可靠，顺便说一句，比 GPU 更不可靠。在集群的整个生命周期中，您必须始终拔掉电源并进行清洁。您必须出于随机原因拔掉并重新插入它们。这些东西并不那么可靠。所以你也有这个问题。你有一个更昂贵、更复杂的太空激光器来进行通信，而不是这种大批量生产的可插拔光学收发器。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>总而言之，这对太空数据中心意味着什么？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>空间数据中心实际上不受其能源优势的限制。它们受到相同的竞争资源的限制。到本世纪末，我们每年只能生产 200 吉瓦的芯片。我们要做什么才能获得这种能力？无论是在陆地上还是在太空中，都没有关系。这并不重要，因为你可以建立这种力量。人类的能力和能力可能会达到每年在全球范围内增加一太瓦各种类型电力的时期。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>在某些时候，我们确实跨越了太空数据中心有意义的鸿沟，但不是这个十年。一旦能源限制实际上成为一个大瓶颈，而土地许可成为一个更大的瓶颈，因为它包含了更多的经济内容，那就更遥远了。至关重要的是，一旦芯片不再是瓶颈。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>目前，芯片是最大的瓶颈。您希望它们在制造出来的那一刻就被部署并用于人工智能。人们正在做很多事情来加快速度。他们正在对数据中心进行模块化，甚至对在数据中心放置芯片的机架进行模块化，但只有芯片和其他所有东西都已连接好并准备就绪。人们正在做一些类似的事情来减少在太空中无法做的时间。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>归根结底，在芯片受限的世界中，最重要的是让这些芯片尽快生产代币。也许到 2035 年，一旦钟摆摆动，我们能够制造足够的芯片，半导体行业、ASML、蔡司以及 Lam Research 和 Applied Materials 等供应商以及其他晶圆厂制造商将迎头赶上。然后我们将优化每个刻度盘，优化 10-15% 的能源成本是有意义的。当我们潜在地转向 ASIC 时，如果 Nvidia 的利润率不是 +70%，那么能源成本可能会变成集群的 30%。这些都是需要优化的地方。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>但埃隆并没有通过 20% 的涨幅获胜。他永远不会以这种方式获胜。当埃隆冲向栅栏并获得 10 倍收益时，他就获胜了。这就是 SpaceX 的使命。这就是特斯拉的意义所在。他所有的成功都与此有关，而不是追逐那 20%。我认为随着地球资源变得越来越有争议，太空数据中心最终将获得 10 倍的收益，但这不是这个十年。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>只是为了对地球上有多少土地产生一些直觉……显然，对于芯片本身来说，特别是如果你搬到一个拥有兆瓦机架的世界——</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>那是另一回事。如果制造是限制因素，那么目前人工智能芯片的功耗大约为每平方毫米一瓦。一种简单的改进方法是将其功率提高到每平方毫米 2 瓦。您可能无法获得 2 倍的性能，您可能只能获得 20% 的性能提升，而这需要更奇特的冷却。它需要更复杂的冷板和复杂的液体冷却，甚至可能需要浸入式冷却之类的东西。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>在太空中，提高每毫米瓦数是非常困难的，而在地球上，这些问题都已解决。其中一件事情可以让你获得更多的代币，也许每制造一块晶圆就能多获得 20% 的代币，这是一个巨大的胜利。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>平方毫米，你指的是芯片面积吗？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>是的，模具区。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这对于空间来说会更好，因为每毫米瓦数越高意味着芯片运行温度越高。我猜这是计算机芯片工程的问题，但根据斯蒂芬-玻尔兹曼定律，它冷却到了四次方。如果你可以运行一个非常热的芯片，它可以允许很多——</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>不，你不能让它运行得更热。你只能运行得更密集。问题在于，将热量从密集区域中散发出来意味着您必须从标准的空气和液体冷却转向更奇特的液体冷却形式，甚至浸入式冷却，以获得更高的功率密度。这在太空中比在地球上更困难。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>也许现在值得解释一下放大到底是什么，以及 Nvidia 与 Trainium 与 TPU 的对比。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>之前我提到过芯片内的通信是如何超快的。同一机架中的芯片内的通信速度很快，但速度不那么快。它的数量级为 TB。很远的通信量约为数百GB。当距离越来越远时，也许是在全国范围内，数量级达到千兆字节的数量级。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>纵向扩展域是一个紧密的域，其中芯片以每秒 TB 量级的速度进行通信。对于 Nvidia 来说，以前这意味着 H100 服务器有八个 GPU，这八个 GPU 可以每秒 TB 的速度相互通信。借助 Blackwell NVL72，他们实现了机架规模扩展。这意味着机架中的所有 72 个 GPU 都可以每秒 TB 的速度相互连接。速度一代又一代地翻倍，但最重要的创新是领域从八个增加到七十二个。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当我们看看谷歌时，他们的扩展领域是完全不同的。一直以来都是数千人的数量级。对于 TPU v4，他们的 Pod 大小为 4000 个芯片。对于 v8 或 v7，他们有八九千个 Pod。这里重要的是它与 Nvidia 不同。这不是同类。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>Google 有一个圆环拓扑。每个芯片都连接到六个邻居。 Nvidia 的 72 个 GPU 可实现全方位连接。他们可以每秒向该扩展容器中的任意其他芯片发送 TB 级的数据。而谷歌则必须通过芯片来反弹。如果 TPU 1 需要与 TPU 76 通信，它必须通过各种芯片，并且在执行此操作时总会出现一些资源阻塞，因为该 TPU 只连接到其他 6 个 TPU。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>因此，拓扑和带宽存在差异，两者各有利弊。谷歌获得了一个大规模的扩展领域，但他们需要在芯片间跳跃以从一个芯片到另一个芯片进行权衡。您只能与六个直接邻居交谈。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>亚马逊已经改变了他们的扩展域。他们介于英伟达和谷歌之间。他们正在尝试扩大规模。他们尝试在某种程度上使用交换机来实现全对所有，这就是 Nvidia 所做的，但他们也在某种程度上使用像 Google 那样的环面拓扑。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当我们向下一代迈进时，他们三个都在朝着蜻蜓拓扑方向发展。这意味着存在一些完全连接的元素和一些不完全连接的元素。您可以将规模扩大到数百或数千个芯片，但也可以使其在芯片间跳跃时​​不会争夺资源。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>相关问题：我听到有人声称参数缩放速度缓慢的原因（直到现在我们才从 OpenAI 和 Anthropic 获得更大的模型）是……原始的 GPT-4 超过一万亿个参数，直到现在模型才开始再次接近这个参数。我听到一个理论，认为原因是 Nvidia 的扩展没有那么多内存容量。假设您有一个以 FP8 运行的 5T 模型，即 5 万亿 GB。然后你就有了KV cache，假设它是——</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>就称其为相同大小即可。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>好吧，假设一批的尺寸相同。所以你需要 10 TB 才能运行......</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>一次向前传球，是的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>然后只有 GB200 和 NVL72 才有 Nvidia 的扩展，容量为 20 TB，而在此之前它们要小得多。而另一方面，谷歌拥有这些巨大的 TPU Pod，虽然不是全能的，但在单次扩展中仍然具有数百 TB 的容量。这是否可以解释为什么参数缩放速度很慢？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我认为部分是容量和带宽，而且当你构建更大的模型时，部署它的能力会变慢。就最终用户的推理速度而言，这无关紧要。真正相关的是强化学习。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我们在实验室中看到的这些模型和计算分配……分配计算的主要方法有几种。您可以将其分配给推理，即收入。您可以将其分配给开发，即制作下一个模型。您可以将其分配给研究。具体来说，在开发过程中，您将其分为 预训练 和 RL。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当您考虑正在发生的事情时，您从研究中获得的计算效率收益是如此之大，以至于您实际上希望大部分计算用于研究，而不是开发。所有这些研究人员都在产生新的想法，尝试它们，测试它们，并继续将 Scaling Laws 的帕累托最优曲线推得越来越远。根据经验，我们看到模型成本每年都会便宜十倍，甚至更多。在相同的规模下，它的价格要便宜十倍，而要到达新的领域，它的成本要相同或更多。所以你不想为 预训练 和 RL 分配太多资源。您实际上希望将大部分资源分配给研究。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>中间是这个发展期。如果你预训练一个 5 万亿参数的模型，你需要在 RL 中进行多少次 rollouts？ 5 万亿参数模型的推出量是 1 万亿参数模型的五倍。如果您想要进行尽可能多的部署（也许较大的模型的样本效率是原来的两倍），那么现在您需要 2.5 倍的 RL 时间才能使模型变得更智能。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>或者你可以用 2 倍的时间 RL 较小的模型。在大模型中仍然存在 25% 的差异，即样本效率是 2 倍，并且进行了 X 次部署。但是较小的模型（有一万亿个参数）虽然样本效率较低，但推出的次数是原来的两倍，而且速度仍然更快。你可以更快地获得模型，完成更多的强化学习，然后你可以利用该模型来帮助你构建下一个模型，帮助你的工程师进行培训，并完成所有这些研究想法。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>在任何情况下，无论您的硬件是什么，这个反馈循环实际上都会针对较小的模型进行权衡。当你看看 Google 时，他们确实使用 Gemini Pro 部署了所有主要实验室中最大的生产模型。它是比 GPT-5.4 更大的模型。它是一个比 Opus 更大的型号。谷歌这样做是因为他们拥有一套单极计算。几乎都是TPU。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>而 Anthropic 正在处理 H100、H200、Blackwell、Trainium 和各代 TPU。 OpenAI 目前主要与 Nvidia 打交道，但也将与 AMD 和 Trainium 打交道。像谷歌这样的计算舰队可以围绕更大的模型进行优化。他们可以在扩展域中利用一千个芯片来获得更快的 RL 时间速度，从而使反馈循环变得更快。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>但归根结底，孤立地看，你几乎总是想要使用更小的模型，这样可以更快地进行强化学习，并更早地部署到研发中。您可以构建下一个产品并获得更高的效率。制作一个更小的模型可以更早地部署到研发中，从而产生复合效应。我在训练上花费的计算量更少，因为我能够将更多的计算分配给研究。这种能够越来越快地进行研究的复合效应可能会带来更快的起飞。这就是这些公司想要的：尽可能最快的起飞。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-09">
+              <div class="chapter-number">09</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">02:14:07 · Why aren’t more hedge funds making the AGI trade?</p>
+                <h2>为什么没有更多的对冲基金进行 AGI 交易？</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    <span>02:14:07</span>
+                  </div>
+                  <p>好吧，一个辛辣的问题。您已经解释过 SemiAnalysis 销售这些电子表格。你总是指出六个月或一年前，你警告人们内存不足。现在你正在告诉人们洁净室的紧缩，以及未来的工具紧缩。为什么利奥波德是唯一一个使用你的电子表格赚大钱的人？其他人都在做什么？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我认为有很多人通过多种方式赚钱。利奥波德开玩笑说，他是我唯一一个告诉我我们的人数太低的客户。其他人都告诉我我们的数字太高了，几乎令人作呕。无论是一个超大规模企业说，“嘿，另一个超大规模企业，他们的数量太高了”，我们都会说，“不，就是这样。”他们就像，“不，不，不，这是不可能的”，等等，等等。当我们与超大规模企业或人工智能实验室合作时，你最终必须通过所有这些事实和数据说服他们，事实上，不，这个数字并不太高，这是正确的。最终，有时他们需要六个月或一年后才能意识到。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>交易方面的其他客户也使用我们的数据。我的业务大约 60% 是工业。因此，人工智能实验室、数据中心公司、超大规模企业、半导体公司以及人工智能基础设施的整个供应链。但我们 40% 的收入来自对冲基金。我不会评论我们的客户是谁，但很多人都在使用这些数据。只是你如何解释它，然后你认为它之外是什么？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我想说，利奥波德几乎是唯一一个总是告诉我我的数字太低的人。有时他太高，有时我太低。但总的来说，我认为其他人也在这样做。你可以纵观对冲基金的整个空间，看看他们的 13F，看看他们拥有什么，也许不完全是利奥波德所做的，因为这始终是一个什么是最受限制的问题。最超出预期的事情是什么？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这就是你真正想要利用的：市场的低效率。从某种意义上说，我们的数据通过使正在发生的事情的基础数据更加准确来提高市场效率。许多基金确实根据现有信息进行交易……我不认为利奥波德是唯一的人。不过，我认为他对 AGI 的腾飞最有信心。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>是的，但赌注不是关于 2035 年发生的事情。你所做的赌注——至少从我们可以看到的包括利奥波德在内的不同基金的公共回报中可以看出——是关于去年发生的事情。可以使用电子表格来预测去年的情况。这是关于购买明年的电子表格。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>它们不仅仅是电子表格。有报道称。可通过 API 访问数据。有很多数据。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但你明白我的意思吗？这与一些疯狂的奇点无关。这是关于，你买内存紧缩吗？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>如果你相信人工智能将会取得巨大的发展，那么你只会相信内存不足。内存紧缩，很大程度上是基于……至少对于湾区考虑基础设施的人来说，这是显而易见的。 KV cache 随着上下文长度变长而爆炸，因此您需要更多内存。然后你做数学计算。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>您还必须对供应链有大量了解，了解正在建设哪些晶圆厂、正在建设哪些数据中心、有多少芯片以及所有这些事情。我们非常紧密地跟踪所有这些不同的数据集，但最终，需要有人完全相信这将会发生。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>一年前，如果你告诉某人内存价格将翻两番，智能手机销量将在一两年内下降 40%，人们会说，“你疯了。这永远不会发生。”除了少数人确实相信这一点，而且那些人确实交换了记忆。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>人们做到了。我不认为利奥波德是唯一购买存储公司的人。当然，他在调整规模、定位和做事方面比某些人（也许是大多数人）更好。我不想评论谁的回报是什么，但他确实做得很好。其他人也做得非常好。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>哇，你第一次让我变得外交化。不，不，你很好。我觉得这很搞笑。我是一名外交官，而通常我很辣。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-10">
+              <div class="chapter-number">10</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">02:18:30 · Will TSMC kick Apple out from N2?</p>
+                <h2>台积电会把苹果踢出N2吗？</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    <span>02:18:30</span>
+                  </div>
+                  <p>好吧，来点速射来结束吧。如果你说内存、逻辑等等，N3 主要是 AI 加速器，但还有 N2，现在主要是苹果……未来，我想 AI 也会想继续 N2。如果英伟达、亚马逊和谷歌说：“嘿，我们愿意为 N2 产能支付很多钱”，那么台积电能否赶走苹果呢？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我认为这样做的挑战是芯片设计时间需要很长一段时间，所以需要一年多的时间，而两纳米的设计则需要一年多的时间。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>真正发生的情况是英伟达和所有其他公司都会说，“嘿，我们要预付容量，你要为我们扩展它。”也许台积电会拿走一点点利润，但不会太多。他们不会将苹果完全踢出局。他们要做的是，当苹果订购 X 时，他们可能会说，“嘿，我们预计你只需要 X 减一，所以这就是我们要给你的，X 减一。”然后是苹果公司的弹性产能。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>传统上，苹果公司在一年中总是超额订购 10%，并削减 10%。有些年份他们达到了全部 10%。产量因季节和宏观因素而异。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我不认为台积电会赶走苹果。我认为苹果在台积电收入中所占的比例将越来越小，因此台积电满足其需求的相关性越来越小。台积电最终可能会开始说，“嘿，你必须预先预订明年、两年后的产能，而且你必须预付资本支出”，因为这就是英伟达、亚马逊和谷歌正在做的事情。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我想知道是否值得输入具体数字。我手头没有这些。与 AI 相比，苹果在未来几年掌握 N2 的比例是多少？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>今年，苹果将生产 N2 的大部分产品。 AMD 有一点。他们正在尝试尽早制造一些AI芯片和CPU芯片。有一点，但大部分都是苹果。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>当我们展望后一年时，随着其他人开始增加，苹果仍然接近一半，但随后急剧下降，就像 N3 一样，他们是一半。当我说 N2 时，包括 A16，它是 N2 的变体。随着时间的推移，这些节点将占据大多数。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>同样有趣的是，从传统上看，苹果是第一个采用工艺节点的。 2 nm 实际上是第一次。嗯，这不包括华为。华为早在 2020 年及之前就率先与苹果合作，但他们都生产智能手机。现在，AMD 正在尝试采用 2 纳米技术，在与 Apple 相同的时间范围内制造 CPU 和 GPU 小芯片，并使用先进的封装技术将其封装在一起。这对 AMD 来说是一个很大的风险，可能会导致延迟，因为它是一种全新的工艺技术。这很难。但归根结底，这是他们想要比英伟达更快地扩展并试图击败他们的赌注。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>随着我们继续前进，当我们转向A16节点时，那里的第一个客户甚至不是苹果。这是人工智能。随着我们的前进，这种情况将变得越来越普遍。苹果不仅不会成为第一个节点，而且也不会成为新节点的大部分交易量。然后他们就会像任何老顾客一样。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>由于台积电的资本支出规模不断膨胀，而苹果的业务却没有以同样的速度增长，他们变得越来越不相关。他们还会削减订单，因为供应链中的因素正在将他们踢出局，无论是包装、材料、DRAM 还是 NAND。这些东西的成本正在增加。他们无法将所有成本转嫁给客户，可能是因为消费者并不那么强大。你最终会遇到这个难题，他们不像历史上那样是台积电最好的伙伴。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>你认为如果华为能够进入3纳米，他们会拥有比Rubin更好的加速器吗？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>有可能，是的。华为也是第一个拥有7纳米AI芯片的公司。他们是第一个采用 5 nm 移动芯片的公司，但他们也是第一个采用 7 nm AI 芯片的公司。我认为华为 Ascend 比 TPU 早两个月，比 Nvidia A100 早四个月。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这只是转移到流程节点。这并不意味着软件或硬件设计或所有其他东西。但华为可以说是世界上唯一一家拥有所有优势的公司。华为拥有破解软件工程师。华为已经破解了网络技术。事实上，这是他们历史上最大的业务。他们已经破解了人工智能人才。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>此外，除了英伟达之外，他们实际上拥有更好的人工智能研究人员。除了英伟达之外，他们还有自己的晶圆厂。除了英伟达之外，他们还有自己的销售代币和类似产品的终端市场。华为能够得到最顶尖、最顶尖的人才。英伟达也是如此，但没有那么集中，而华为在中国拥有更大的资源。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>很有争议的是，华为如果有台积电，会比英伟达更好。在某些领域，中国具有优势，而英伟达却无法轻易进入。不仅仅是规模，还有中国真正擅长的某些光学技术。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我觉得很有道理，如果2019年华为没有被禁止使用台积电，华为早就超越苹果成为台积电最大客户了。华为在网络、计算、CPU 等领域拥有巨大的份额。他们会不断获得份额，而且很可能成为台积电最大的客户。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-11">
+              <div class="chapter-number">11</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">02:24:16 · Robots and Taiwan risk</p>
+                <h2>机器人与台湾风险</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    <span>02:24:16</span>
+                  </div>
+                  <p>哇。这太疯狂了。我有一个随机的最后问题要问你。埃隆采访的另一部分是机器人。如果类人机器人的起飞速度比人们预期的要快，如果到 2030 年将有数百万个类人机器人运行，并且每个机器人都需要本地计算，那么这意味着什么？为此需要什么？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>人们在机器人上部署 VLM 和 VLA 存在很多困难。但在某种程度上，你并不需要拥有机器人的所有智能。不这样做会更有效率。因为在云中，您可以批处理和所有这些事情。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>您可能想要做的是，由云中以非常高的批量大小运行的功能更强大的模型来确定大量规划和长期任务。然后它将这些方向推送给机器人，机器人在每个后续动作之间进行插值。或者发出诸如“嘿，拿起那个杯子”之类的命令，然后机器人上的模型就可以拿起杯子。随着速度的加快，重量和力等因素可能必须由机器人上的模型决定，但并非所有事情都需要如此。它可以说，“嘿，这是一个耳机”，云中的超级模型可以说，“我知道这些耳机是索尼 XM6s”，这不是 Dwarkesh 广告位，但是......</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我想，为什么这家伙这么努力地堵住这个东西。它在桌子上。当我们一起采访萨蒂亚时，它就挂在他脖子上。索尼给他付钱了吗？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>不幸的是没有。但无论如何，它可能会说，“嘿，头带很软，这就是它的重量”，等等。然后机器人上的模型可以不那么智能，接受这些输入并执行操作。云中的模型可能每秒告知一次，也可能每秒告知十次，具体取决于操作的频率。但其中很多都可以转移到云端。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>否则，如果你在设备上进行所有处理，我相信它会更昂贵，因为你无法批量处理。第二，你不可能拥有像在云中那样多的智能，因为云中的模型会更大。第三，我们正处于半导体短缺的世界，您部署的任何机器人都需要领先的芯片，因为功率对机器人来说确实很糟糕。你需要它低功耗和高效，突然间你就需要人工智能数据中心的电源和芯片，并将它们放入机器人中。因此，如果您要部署数百万个类人机器人，200 吉瓦的功率就会降低。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我认为这非常有趣，因为人们可能不会意识到未来智能在物理意义上将是多么集中。现在，有八十亿人，他们的计算就在他们的头脑里，在他们的身上。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>未来，即使机器人已经存在于世界各地——显然，知识工作将以集中的方式从拥有数十万甚至数百万个实例的数据中心完成——您所建议的未来是更加集中的思维和集中的计算，驱动数以百万计的机器人走向世界。这是关于未来的一个有趣的事实，我认为人们可能不会欣赏。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>我认为埃隆认识到了这一点，这就是为什么他会去不同的地方寻找芯片。他与三星签署了这项大规模协议，在德克萨斯州生产机器人芯片，因为我个人认为他认为台湾风险巨大。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>由于这一点以及资源集中在台湾，将他的机器人芯片放在德克萨斯州意味着拥有一条不受限制的独立供应链。除了英伟达推出的新 LPU 之外，没有人真正在三星制造 AI 芯片。他们将于下周推出，但我们是在前一周录制的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>本集将于周五播出。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>哦，这集以前就出过。生病的。他们将于下周推出这款新的人工智能芯片，该芯片是基于三星构建的，但这是英伟达最近开发的。这是那里唯一的其他人工智能需求，而在台积电，一切都在竞争。他的机器人同时获得了地缘政治多元化和供应链多元化，而且他并没有与为数据中心天才支付的无限意愿进行竞争。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>最后一个问题，关于台湾。如果我们认为工具是最终的瓶颈，那么我们可以通过计划在台积电的每一位工艺工程师被封锁或发生其他情况时将其空运出去，从而降低台湾在人工智能半导体供应链中的地位有多大？或者您是否仍然需要运送 EUV 工具，每个工具需要多个平面负载并且不切实际？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>如果你把所有的工艺工程师都运出去，假设天气足够热，你摧毁了晶圆厂，那么现在台湾没有人拥有所有的晶圆厂，这是一个很大的风险。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>这些工具实际上使用了大量台湾制造的半导体。这是一条蛇吃自己的尾巴模因，因为没有台湾的芯片就无法制造工具，没有台湾的工具就无法使用工具。那里显然存在一些多元化。他们在光刻工具中不使用超级先进的芯片，但归根结底，有一些龙吃它的尾巴。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>只要运走所有工程师并炸毁晶圆厂，就意味着中国在垂直化方面比世界其他地区拥有更强大的半导体供应链，既然你已经去掉了台湾。你已经掌握了所有的专业知识，但你必须将其复制到亚利桑那州或台积电的任何地方。台积电多年来建立的所有产能将需要很长时间才能建成。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>因此，美国和全球 GDP 大幅放缓。不仅仅是增长，国内生产总值也大幅缩水，而且还有很多更大的问题。您增加计算能力的增量几乎为零。假设台湾发生了一些事情，到本世纪末，每年的发电量不会达到数百吉瓦，而现在英特尔和三星的发电量可能达到 10 吉瓦，或者 20 吉瓦。没什么。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>现在突然间你真的在人工智能领域引起了一些疯狂的动态。当然，您拥有所有现有容量，但现有容量与正在扩展的容量相比就相形见绌了。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>好的。迪伦，那太棒了。非常感谢您参加播客。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dylan Patel</strong>
+                    
+                  </div>
+                  <p>谢谢你有我。今晚见。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+      </article>
+    </section>
+    </main>
+  <footer class="site-footer">
+    <p>Longform Daily · Notes filed by publication date.</p>
+  </footer>
+</body>
+</html>

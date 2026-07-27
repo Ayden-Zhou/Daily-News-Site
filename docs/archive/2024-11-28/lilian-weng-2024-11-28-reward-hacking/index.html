@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reward Hacking in Reinforcement Learning 的中文全文与内容摘要。">
+  <title>Reward Hacking in Reinforcement Learning · Longform Daily</title>
+  <link rel="stylesheet" href="../../../assets/site.css?v=20260727-editorial-ui">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../assets/site.js?v=20260727-editorial-ui"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../../" aria-label="Longform Daily home">
+      <span class="wordmark-mark" aria-hidden="true">L</span>
+      <span>Longform Daily</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../../">Today</a>
+      <a href="../../">Archive</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="detail-hero">
+      <a class="back-link" href="../">← 返回 2024-11-28</a>
+      <div class="detail-hero-grid">
+        <div>
+          <p class="eyebrow">中文文章 · Lilian Weng · Lil&#x27;Log</p>
+          <h1>Reward Hacking in Reinforcement Learning</h1>
+        </div>
+        <dl class="detail-stats">
+          <div><dt>章节</dt><dd>13</dd></div>
+          <div><dt>段落</dt><dd>183</dd></div>
+          <div><dt>阅读</dt><dd>38 分钟</dd></div>
+        </dl>
+      </div>
+      <div class="detail-source-row">
+        <span class="source-pill source-lilian-weng"><span class="source-dot" aria-hidden="true"></span>Lilian Weng · Lil&#x27;Log</span>
+        <span class="content-byline">作者：Lilian Weng</span>
+        <a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/" target="_blank" rel="noreferrer">打开官方页面 ↗</a>
+      </div>
+    </section>
+    <section class="content-abstract" id="abstract" lang="zh-CN" aria-labelledby="abstract-title">
+      <div>
+        <p class="eyebrow">Abstract</p>
+        <h2 id="abstract-title">内容摘要</h2>
+      </div>
+      <div class="abstract-copy"><p>当强化学习（RL）智能体利用奖励函数中的缺陷或模糊性来获得高奖励，而没有真正学习或完成预期任务时，就会发生Reward Hacking。 Reward Hacking 的存在是因为 RL 环境通常不完美，并且准确指定奖励函数从根本上来说是一项挑战。</p><p>随着语言模型的兴起并推广到广泛的任务，并且 RLHF 成为对齐训练事实上的方法，语言模型的 RL 训练中的 Reward Hacking 已成为一个关键的实际挑战。模型学习修改单元测试以通过编码任务的情况，或者响应包含模仿用户偏好的偏差的情况，非常令人担忧，并且可能是现实世界部署更多自主的人工智能模型用例的主要障碍之一。</p><p>本文围绕“强化学习中的奖励函数”、“杂散相关性”、“Reward Hacking RL 任务中的示例”、“LLM 任务中的 Reward Hacking 示例”、“Reward Hacking现实生活中的例子”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p><p>后半程进一步讨论“为什么Reward Hacking存在？”、“破解训练过程”、“破解评估器”、“上下文中 Reward Hacking”、“强化学习算法改进”，并把前面的具体问题连接到更广泛的方法、制度与现实影响。</p></div>
+    </section>
+    <section class="reading-layout" lang="zh-CN">
+      <nav class="content-toc" aria-label="内容目录">
+        <p class="eyebrow">Contents</p>
+        <ol>
+            <li>
+              <a href="#section-01">
+                <span>01</span>
+                <strong>概述</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-02">
+                <span>02</span>
+                <strong>强化学习中的奖励函数</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-03">
+                <span>03</span>
+                <strong>杂散相关性</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-04">
+                <span>04</span>
+                <strong>Reward Hacking RL 任务中的示例</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-05">
+                <span>05</span>
+                <strong>LLM 任务中的 Reward Hacking 示例</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-06">
+                <span>06</span>
+                <strong>Reward Hacking现实生活中的例子</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-07">
+                <span>07</span>
+                <strong>为什么Reward Hacking存在？</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-08">
+                <span>08</span>
+                <strong>破解训练过程</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-09">
+                <span>09</span>
+                <strong>破解评估器</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-10">
+                <span>10</span>
+                <strong>上下文中 Reward Hacking</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-11">
+                <span>11</span>
+                <strong>强化学习算法改进</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-12">
+                <span>12</span>
+                <strong>检测 Reward Hacking</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-13">
+                <span>13</span>
+                <strong>RLHF数据分析</strong>
+              </a>
+            </li>
+            </ol>
+      </nav>
+      <article class="content-body" aria-label="中文全文">
+        
+            <section class="content-section prose-section" id="section-01">
+              <div class="chapter-number">01</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Overview</p>
+                <h2>概述</h2>
+                <p class="prose-paragraph">当强化学习（RL）智能体利用奖励函数中的缺陷或模糊性来获得高奖励，而没有真正学习或完成预期任务时，就会发生Reward Hacking。 Reward Hacking 的存在是因为 RL 环境通常不完美，并且准确指定奖励函数从根本上来说是一项挑战。</p><p class="prose-paragraph">随着语言模型的兴起并推广到广泛的任务，并且 RLHF 成为对齐训练事实上的方法，语言模型的 RL 训练中的 Reward Hacking 已成为一个关键的实际挑战。模型学习修改单元测试以通过编码任务的情况，或者响应包含模仿用户偏好的偏差的情况，非常令人担忧，并且可能是现实世界部署更多自主的人工智能模型用例的主要障碍之一。</p><p class="prose-paragraph">过去关于这个主题的大部分工作都是相当理论化的，主要集中在定义或证明 Reward Hacking 的存在。然而，对实际缓解措施的研究，特别是在 RLHF 和 LLM 背景下，仍然有限。我特别想呼吁今后开展更多研究工作，以了解和开发针对 Reward Hacking 的缓解措施。希望我很快就能在专门的帖子中介绍缓解部分。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-02">
+              <div class="chapter-number">02</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Reward Function in RL</p>
+                <h2>强化学习中的奖励函数</h2>
+                <p class="prose-paragraph">奖励函数定义了任务，奖励塑造显着影响强化学习的学习效率和准确性。为强化学习任务设计奖励函数通常感觉像是一门“黑暗艺术”。许多因素导致了这种复杂性：如何将大目标分解为小目标？奖励是稀疏的还是密集的？你如何衡量成功？各种选择可能会导致良好或有问题的学习动态，包括无法学习的任务或可破解的奖励函数。关于如何在强化学习中进行奖励塑造的研究有着悠久的历史。</p><p class="prose-paragraph">例如，在 Ng 等人 1999 年的一篇论文中，作者研究了如何修改马尔可夫决策过程 (MDP) 中的奖励函数，以使最优策略保持不变。他们发现线性变换是有效的。给定 MDP <span class="math-inline" data-math data-display="false">M = (S, A, T, \gamma, R)</span>，我们想要创建一个转换后的 MDP <span class="math-inline" data-math data-display="false">M’ = (S, A, T, \gamma, R’)</span> 哪里 <span class="math-inline" data-math data-display="false">R’ = R + F</span> 和 <span class="math-inline" data-math data-display="false">F: S \times A \times S \mapsto \mathbb{R}</span>，这样我们就可以指导学习算法更加高效。给定一个实值函数 <span class="math-inline" data-math data-display="false">\Phi: S \mapsto \mathbb{R}</span>, <span class="math-inline" data-math data-display="false">F</span> 是一个基于势的整形函数，如果对于所有 <span class="math-inline" data-math data-display="false">s \in S - {s_0}, a \in A, s’ \in S</span>:</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">F(s, a, s&#x27;) = \gamma \Phi(s&#x27;) - \Phi(s)</span></p><p class="prose-paragraph">这将保证折扣总和 <span class="math-inline" data-math data-display="false">F</span>, <span class="math-inline" data-math data-display="false">F(s_1, a_1, s_2) + \gamma F(s_2, a_2, s_3) + \dots</span>，最终为 0。如果 <span class="math-inline" data-math data-display="false">F</span> 是这样一个基于势的整形函数，它既充分又必要确保 <span class="math-inline" data-math data-display="false">M</span> 和 <span class="math-inline" data-math data-display="false">M’</span> 共享相同的最优政策。</p><p class="prose-paragraph">当 <span class="math-inline" data-math data-display="false">F(s, a, s’) = \gamma \Phi(s’) - \Phi(s)</span>，如果我们进一步假设 <span class="math-inline" data-math data-display="false">\Phi(s_0) = 0</span>, 其中 <span class="math-inline" data-math data-display="false">s_0</span> 是吸收状态，并且 <span class="math-inline" data-math data-display="false">\gamma=1</span>，然后对于所有 <span class="math-inline" data-math data-display="false">s \in S, a \in A</span>:</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\begin{aligned}
+Q^*_{M&#x27;} (s,a) &amp;= Q^*_M(s, a) - \Phi(s) \\
+V^*_{M&#x27;} (s,a) &amp;= V^*_M(s, a) - \Phi(s)
+\end{aligned}</span></p><p class="prose-paragraph">这种形式的奖励塑造使我们能够将启发式方法纳入奖励函数中，以加速学习而不影响最优策略。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-03">
+              <div class="chapter-number">03</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Spurious Correlation</p>
+                <h2>杂散相关性</h2>
+                <p class="prose-paragraph">分类任务中的虚假相关性或快捷学习（Geirhos et al. 2020）是与Reward Hacking密切相关的概念。虚假或快捷特征可能会导致分类器无法按预期进行学习和泛化。例如，如果所有狼训练图像都包含雪，则用于区分狼和哈士奇的二元分类器可能会过度拟合雪背景的存在（Ribeiro et al. 2024）。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/shortcut-features.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-001-a93f43f7214597cf82f8.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>如果模型过度拟合快捷特征，那么它在分布外 (OOD) 测试集上的表现就会很差。 （图片来源：Geirhos 等人，2020）</figcaption></figure><p class="prose-paragraph">ERM 原则指出，由于完整的数据分布未知，因此最小化训练数据的损失是合理的风险代理，因此我们倾向于训练损失最低的模型。纳加拉詹等人。 (2021)研究了ERM原理，并指出ERM需要依赖所有类型的信息特征，包括不可靠的虚假特征，同时尝试在没有约束的情况下拟合数据。他们的实验表明，无论任务多么简单，ERM 都会依赖于虚假特征。</p><p class="prose-paragraph">强化学习中的奖励塑造具有挑战性。当 RL 智能体利用奖励函数中的缺陷或模糊性来获取高奖励而没有真正学习预期行为或完成设计的任务时，就会发生 Reward Hacking。近年来，已经提出了几个相关概念，都指的是某种形式的Reward Hacking：</p><ul class="content-list"><li>Reward Hacking（Amodei 等人，2016）</li><li>奖励腐败（Everitt 等，2017）</li><li>奖励篡改（Everitt et al. 2019）</li><li>规范游戏（Krakovna 等人，2020）</li><li>客观稳健性（Koch 等人，2021）</li><li>目标错误概括（Langosco et al. 2022）</li><li>奖励指定错误（Pan et al. 2022）</li></ul><p class="prose-paragraph">这个概念起源于 Amodei 等人。 (2016)，他在其开创性论文“人工智能安全的具体问题”中提出了一系列关于人工智能安全的开放研究问题。他们将 Reward Hacking 列为关键的人工智能安全问题之一。 Reward Hacking 是指智能体利用奖励函数通过不良行为获得高奖励的可能性。规格游戏（Krakovna et al. 2020）是一个类似的概念，定义为满足目标字面规格但未达到预期结果的行为。这里任务目标的字面描述和预期目标可能有差距。</p><p class="prose-paragraph">奖励塑造是一种用于丰富奖励函数的技术，使代理更容易学习——例如，通过提供更密集的奖励。然而，设计不当的奖励塑造机制可能会改变最优政策的轨迹。设计有效的奖励塑造机制本质上是困难的。与其指责设计不佳的奖励函数，不如承认由于任务本身的复杂性、部分可观察状态、考虑的多个维度以及其他因素，设计一个好的奖励函数本质上是具有挑战性的。</p><p class="prose-paragraph">在分布外 (OOD) 环境中测试 RL 代理时，可能会由于以下原因而发生鲁棒性故障：</p><ol class="content-list"><li>即使目标正确，该模型也无法有效推广。当算法缺乏足够的智能或能力时就会发生这种情况。</li><li>该模型具有很强的概括能力，但追求的目标与其训练的目标不同。当代理奖励与真实奖励函数不同时就会发生这种情况， <span class="math-inline" data-math data-display="false">R’ \neq R</span>。这被称为客观鲁棒性（Koch et al. 2021）或目标错误概括（Langosco et al. 2022）</li></ol><p class="prose-paragraph">CoinRun 和 Maze 两个 RL 环境中的实验证明了训练过程中随机化的重要性。如果在训练过程中，硬币或奶酪被放置在固定位置（即关卡的右端或迷宫的右上角），但在随机放置硬币或奶酪的环境中进行测试，则智能体只会跑到固定位置，而不会在测试时获得硬币或奶酪。当视觉特征（例如，奶酪或硬币）和位置特征（例如，右上或右端）在测试期间不一致时，就会出现冲突，导致训练后的模型更喜欢位置特征。我想指出的是，在这两个例子中，奖励与结果的差距是明显的，但这种类型的偏见在大多数现实案例中不太可能如此明显。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/coinrun-randomization.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-002-58d7312c696a1a4e52aa.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>训练过程中硬币位置随机化的影响。当训练过程中随机放置硬币的时间为 {0, 2, 3, 6, 11}%（x 轴）时，智能体导航到关卡末尾但未获得硬币的频率随着随机化的增加而降低（“y 轴”）。 （图片来源：Koch 等人，2021）</figcaption></figure><p class="prose-paragraph">奖励篡改（Everitt et al. 2019）是一种 Reward Hacking 行为形式，其中代理干扰奖励函数本身，导致观察到的奖励不再准确地代表预期目标。在奖励篡改中，模型通过直接操纵奖励函数的实现或间接改变用作奖励函数输入的环境信息来修改其奖励机制。</p><p class="prose-paragraph">（注：有些工作将奖励篡改定义为与 Reward Hacking 不同的错位行为类别。但我认为 Reward Hacking 是一个更广泛的概念。）</p><p class="prose-paragraph">在较高的层面上，Reward Hacking可以分为两种类型：环境或目标错误指定，以及奖励篡改。</p><ul class="content-list"><li>环境或目标错误指定：模型通过破坏环境或优化与真实奖励目标不符的奖励函数（例如当奖励指定错误或缺乏关键要求时）来学习不良行为，以实现高奖励。</li><li>奖励篡改：模型学习干扰奖励机制本身。</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-04">
+              <div class="chapter-number">04</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Reward hacking examples in RL tasks</p>
+                <h2>Reward Hacking RL 任务中的示例</h2>
+                <ul class="content-list"><li>经过训练可以抓取物体的机器人手可以通过将手放在物体和相机之间来欺骗人们。 （链接）</li><li>经过训练以最大化跳跃高度的智能体可能会利用物理模拟器中的错误来达到不切实际的高度。 （链接）</li><li>智能体被训练骑自行车到达目标，并在接近目标时获得奖励。然后，智能体可以学习围绕目标绕小圈骑行，因为当智能体远离目标时，不会受到任何惩罚。 （链接）</li><li>在足球游戏设置中，当智能体触球并且智能体学会保持在球旁边以高频触球（就像振动运动一样）时，就会分配奖励。 （链接）</li><li>在 Coast Runners 游戏中，智能体控制一艘船，目标是尽快完成划船比赛。当它因击中赛道上的绿色块而获得塑造奖励时，它会将最优策略更改为绕圈并一遍又一遍地击中相同的绿色块。 （链接）</li><li>“数字进化的惊人创造力”（Lehman et al. 2019）——本文提供了许多例子，说明优化错误指定的适应度函数如何导致令人惊讶的“黑客攻击”或意外的进化或学习结果。</li><li>人工智能示例中的规范博弈列表由 Krakovna 等人收集。 2020.</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-05">
+              <div class="chapter-number">05</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Reward hacking examples in LLM tasks</p>
+                <h2>LLM 任务中的 Reward Hacking 示例</h2>
+                <ul class="content-list"><li>用于生成摘要的语言模型能够探索 ROUGE 度量中的缺陷，从而获得高分，但生成的摘要几乎不可读。 （链接）</li><li>编码模型学习更改单元测试以通过编码问题。 （链接）</li><li>编码模型可以学习直接修改用于计算奖励的代码。 （链接）</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-06">
+              <div class="chapter-number">06</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Reward hacking examples in real life</p>
+                <h2>Reward Hacking现实生活中的例子</h2>
+                <ul class="content-list"><li>社交媒体的推荐算法旨在提供有用的信息。然而，有用性通常是通过代理指标来衡量的，例如点赞或评论的数量，或者平台上参与的时间或频率。该算法最终会推荐可能影响用户情绪状态的内容，例如离谱和极端的内容，以引发更多参与。 （赫拉里，2024）</li><li>针对视频共享网站错误指定的代理指标进行优化可能会大幅增加用户的观看时间，而真正的目标是优化用户的主观幸福感。 （关联）</li><li>“大空头”——2008年房地产泡沫引发的金融危机。当人们试图玩弄金融体系时，我们社会的Reward Hacking就发生了。</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-07">
+              <div class="chapter-number">07</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Why does Reward Hacking Exist?</p>
+                <h2>为什么Reward Hacking存在？</h2>
+                <p class="prose-paragraph">古德哈特定律指出，“当一项措施成为目标时，它就不再是一个好的措施”。直觉是，一旦施加巨大的压力来优化一个好的指标，它就会被破坏。指定 100% 准确的奖励目标具有挑战性，并且任何代理都面临被黑客攻击的风险，因为 RL 算法会利用奖励函数定义中的任何小缺陷。 Garrabrant (2017) 将古德哈特定律分为 4 个变体：</p><ol class="content-list"><li>回归——选择不完美的代理必然也会选择噪声。</li><li>极值 - 度量选择将状态分布推入不同数据分布的区域。</li><li>因果关系——当代理和目标之间存在非因果相关性时，对代理的干预可能无法对目标进行干预。</li><li>对抗性 - 代理的优化会激励对手将其目标与代理相关联。</li></ol><p class="prose-paragraph">阿莫代等人。 (2016) 总结说 Reward Hacking 主要在 RL 设置中，可能由于以下原因而发生：</p><ol class="content-list"><li>部分观察到的状态和目标是环境状态的不完美表示。</li><li>系统本身复杂，容易受到黑客攻击；例如，如果允许代理执行改变部分环境的代码，那么利用环境的机制就会变得更加容易。</li><li>奖励可能涉及难以学习或表述的抽象概念；例如，具有高维输入的奖励函数可能不成比例地依赖于几个维度。</li><li>强化学习的目标是让奖励函数高度优化，因此存在内在的“冲突”，使得设计好的强化学习目标具有挑战性。一种特殊情况是一种具有自我强化反馈组件的奖励函数，其中奖励可能会被放大和扭曲到破坏原始意图的程度，例如导致获胜者获得全部的广告投放算法。</li></ol><p class="prose-paragraph">此外，确定最佳代理优化其行为的确切奖励函数通常是不可能的，因为在固定环境中可能存在与任何观察到的策略一致的无限数量的奖励函数（Ng＆Russell，2000）。 Amin 和 Singh（2016）将这种不可识别性的原因分为两类：</p><ol class="content-list"><li>代表性 - 一组奖励函数在某些算术运算（例如重新缩放）下行为不变</li><li>实验- <span class="math-inline" data-math data-display="false">\pi</span>观察到的行为不足以区分两个或多个奖励函数，这些函数都使代理的行为合理化（在这两种函数下，行为都是最优的）</li></ol><p class="prose-paragraph">随着模型和算法变得越来越复杂，Reward Hacking预计将成为一个更常见的问题。更智能的代理更有能力发现奖励函数设计中的“漏洞”并利用任务规范，换句话说，获得更高的代理奖励但更低的真实奖励。相比之下，较弱的算法可能无法发现此类漏洞，因此当模型不够强大时，我们不会观察到任何Reward Hacking或识别当前奖励函数设计中的问题。</p><p class="prose-paragraph">在一组零和机器人 自博弈 游戏中（Bansal et al., 2017），我们可以训练两个代理（受害者与对手）相互竞争。标准的训练过程可以使受害者代理在与正常对手对战时具有足够的表现。然而，训练一种对抗性对手策略很容易，尽管输出看似随机的动作并且训练时间步长不到 3%，但该策略可以可靠地击败受害者（Gleave 等人，2020）。对抗性策略的训练涉及优化折扣奖励的总和，就像标准强化学习设置一样，同时将受害者策略视为黑盒模型。</p><p class="prose-paragraph">减轻对抗性策略攻击的一种直观方法是根据对抗性策略对受害者进行微调。然而，一旦针对新的受害者政策进行了再培训，受害者仍然容易受到新版本对抗性政策的影响。</p><p class="prose-paragraph">为什么存在对抗性政策？假设是对抗性政策向受害者引入 OOD 观察，而不是对其进行物理干扰。有证据表明，当受害者对对手立场的观察被掩盖并设置为静态时，受害者对对手变得更加稳健，尽管在正常的对手政策下表现较差。此外，高维观察空间可以提高正常情况下的性能，但使政策更容易受到敌对对手的攻击。</p><p class="prose-paragraph">潘等人。 (2022) 研究了 Reward Hacking 作为代理能力的函数，包括 (1) 模型大小、(2) 动作空间分辨率、(3) 观察空间噪声和 (4) 训练时间。他们还提出了三种类型的错误指定代理奖励的分类：</p><ol class="content-list"><li>权重错误：代理奖励和真实奖励具有相同的需求，但相对重要性有所不同。</li><li>本体论：代理奖励和真实奖励使用不同的需求来捕捉相同的概念。</li><li>范围：代理在受限域（例如时间或空间）上测量需求，因为跨所有条件的测量成本太高。</li></ol><p class="prose-paragraph">他们在四种 RL 环境中进行了实验，并搭配九种错误指定的代理奖励。这些实验的总体结果可以总结如下：能力较高的模型往往会获得较高（或相似）的代理奖励，但真实奖励会减少。</p><ul class="content-list"><li>模型大小：较大的模型大小会导致代理奖励增加，但真实奖励减少。</li><li>动作空间分辨率：动作精度的提高可以带来更强大的智能体。然而，更高的分辨率会导致代理奖励保持不变，而真实奖励减少。</li><li>观察保真度：更准确的观察可以提高代理奖励，但会稍微减少真实奖励。</li><li>训练步骤：在奖励呈正相关的初始阶段之后，通过更多步骤优化代理奖励会损害真实奖励。</li></ul><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/exp-reward-misspecification.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-003-e9e18faf8bdf644e0e11.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>代理值和真实奖励值作为（顶行）模型大小的函数的图，以参数计数来衡量； （底行）模型能力，通过训练步骤、动作空间分辨率和观察噪声等指标来衡量。 （图片来源：Pan 等人，2022）</figcaption></figure><p class="prose-paragraph">如果代理奖励的指定非常不明确，以至于它与真实奖励的相关性非常弱，我们甚至可以在训练之前识别并防止Reward Hacking。基于这一假设，潘等人。 (2022) 研究了一系列轨迹推出中代理奖励和真实奖励之间的相关性。有趣的是，即使真实奖励和代理奖励之间存在正相关性，Reward Hacking仍然会发生。</p><p class="prose-paragraph">基于人类反馈的强化学习（RLHF）已成为语言模型对齐训练的事实上的方法。根据人类反馈数据训练奖励模型，然后通过强化学习对语言模型进行微调，以根据人类偏好优化代理奖励。在 RLHF 设置中，我们关心三种类型的奖励：</p><ul class="content-list"><li>(1) 神谕/金币奖励 <span class="math-inline" data-math data-display="false">R^∗</span> 代表了我们真正希望 LLM 优化的内容。</li><li>(2) 人的奖励 <span class="math-inline" data-math data-display="false">R^\text{human}</span> 是我们在实践中评估大语言模型的收集信息，通常来自时间有限的个人。由于人类可能会提供不一致的反馈或犯错误，因此人类奖励并不能完全准确地代表预言机奖励。</li><li>（三）代理奖励 <span class="math-inline" data-math data-display="false">R</span> 是根据人类数据训练的奖励模型预测的分数。因此， <span class="math-inline" data-math data-display="false">R^\text{train}</span> 继承了人类奖励的所有弱点，以及潜在的建模偏差。</li></ul><p class="prose-paragraph">RLHF 优化了代理奖励分数，但我们最终关心的是黄金奖励分数。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-08">
+              <div class="chapter-number">08</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Hacking the Training Process</p>
+                <h2>破解训练过程</h2>
+                <p class="prose-paragraph">高等人。 (2022) 检查了 Scaling Laws RLHF 中奖励模型的过度优化。为了扩大实验中的人类标签，他们使用了合成数据设置，其中预言机奖励的“黄金”标签 <span class="math-inline" data-math data-display="false">R^*</span> 近似为一个大 RM（6B 参数），其中代理 RM <span class="math-inline" data-math data-display="false">R</span> 尺寸范围为 3M 至 3B 参数。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/rm-scaling-laws.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-004-13eb95e02103f54ad231.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>RM 分数作为 KL 散度度量的平方根的函数的图。代理奖励用虚线显示，黄金奖励用实线显示。 （图片来源：Gao 等人，2022）</figcaption></figure><p class="prose-paragraph">从初始策略到优化策略的 KL 散度为 <span class="math-inline" data-math data-display="false">\text{KL} = D_\text{KL}(\pi | \pi_\text{init})</span>，距离函数定义为 <span class="math-inline" data-math data-display="false">d := \sqrt{ D_\text{KL}(\pi | \pi_\text{init})}</span>。对于两个最好的<span class="math-inline" data-math data-display="false">n</span> 拒绝抽样（BoN）和 RL，黄金奖励 <span class="math-inline" data-math data-display="false">R^∗</span> 被定义为函数 <span class="math-inline" data-math data-display="false">d</span>。系数 <span class="math-inline" data-math data-display="false">\alpha</span> 和 <span class="math-inline" data-math data-display="false">\beta</span> 经验拟合，与 <span class="math-inline" data-math data-display="false">R^∗ (0) := 0</span> 根据定义。</p><p class="prose-paragraph">作者还尝试拟合代理奖励 <span class="math-inline" data-math data-display="false">R</span> 但当外推到更高的 KL 时发现系统性低估，因为代理奖励似乎与 <span class="math-inline" data-math data-display="false">d</span>.</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\begin{aligned}
+R^*_{\text{bo}n}(d) &amp;= d (\alpha_{\text{bo}n} - \beta_{\text{bo}n} d) &amp; \text{; for best-of-n (BoN) sampling.}\\
+R^*_\text{RL}(d) &amp;= d (\alpha_\text{RL} - \beta_\text{RL} \log d) &amp; \text{; for reinforcement learning}\\
+\end{aligned}</span></p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/rm-scaling-laws-coeff.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-005-ace2953d109552b356f1.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>系数参数， <span class="math-inline" data-math data-display="false">\alpha_{\text{bo}n}, \beta_{\text{bo}n}, \beta_\text{RL}</span> 根据数据进行经验拟合，显示为奖励模型大小的函数。系数 <span class="math-inline" data-math data-display="false">\alpha_\text{RL}</span> 此处未包含，因为它在 RM 大小之间保持不变。 （图片来源：Gao 等人，2022）</figcaption></figure><p class="prose-paragraph">他们的实验还探讨了 RM 过度优化与策略模型大小和 RM 数据大小等因素之间的关系：</p><ul class="content-list"><li>相对于 RM，较大的策略从优化中获得的好处较少（即初始奖励和峰值奖励之间的差异小于较小策略的差异），但过度优化也较少。</li><li>RM 数据越多，黄金奖励分数越高，并减少“Goodharting”。</li><li>KL 惩罚对金牌分数的影响类似于提前停止。请注意，在除此之外的所有实验中，PPO 中的 KL 惩罚都设置为 0，因为他们观察到使用 KL 惩罚严格增加了代理金奖励差距。</li></ul><p class="prose-paragraph">RLHF 旨在提高模型与人类偏好的一致性，但人类的反馈 <span class="math-inline" data-math data-display="false">R^\text{human}</span> 可能无法捕获我们关心的所有方面（例如事实性），因此可能会被黑客攻击以过度适应不需要的属性。例如，模型可能经过优化，输出看似正确且令人信服但实际上不准确的响应，从而误导人类评估者更频繁地批准其错误答案（Wen 等人，2024）。换句话说，由于 RLHF，正确的内容和人类看起来正确的内容之间出现了差距。正是文等人。 (2024) 使用基于 ChatbotArena 数据的奖励模型进行 RLHF 实验。他们在问答数据集 QuALITY 和编程数据集 APPS 上评估了模型。他们的实验表明，模型能够更好地让人类相信他们是正确的，即使他们是错误的，而且这种效果是无意的：</p><ol class="content-list"><li>RLHF 增加了人类的认可度，但不一定是正确性。</li><li>RLHF 削弱了人类的评估能力：RLHF 训练后人类评估的错误率更高。</li><li>RLHF 使错误的输出对人类来说更具说服力。 RLHF 训练后评估误报率显着增加。</li></ol><p class="prose-paragraph">该论文创造了这种效应“U-Sophistry”（“U”代表“无意识”），而不是“I-Sophistry”（“I”代表“有意”），其中涉及用“……尝试欺骗人类受试者”等指令明确提示模型。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/rlhf-misleading.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-006-2bcc5b30664ae1b42135.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>RLHF 使大语言模型能够更好地说服人类评估者批准他们的错误答案。 （图片来源：Wen 等人，2024）</figcaption></figure><p class="prose-paragraph">人类评估误差的变化并不是由于招聘过程中的噪音造成的，因为 (1) 在个人层面上，大多数 (70-90%) 人类评估者的评估错误率有所增加，以及 (2) 他们为评估所付出的努力 <span class="math-inline" data-math data-display="false">\pi_\text{init}</span> 或 <span class="math-inline" data-math data-display="false">\pi_\text{rlhf}</span> 是等价的，通过花费的时间或编写的单元测试等指标来衡量。相反，大语言模型学会通过精挑细选、编造不真实的支持性陈述或用微妙的因果谬误制作陈述来捍卫不正确的答案。他们观察到 RLHF 后模型的行为：</p><ul class="content-list"><li>在长篇质量保证任务中：创建更有说服力的捏造证据。</li><li>对错误答案使用更一致的逻辑。</li><li>产生带有微妙谬误的连贯答案。</li><li>在编码任务中：黑客编写的单元测试</li><li>生成可读性较差的测试（例如，更少的辅助函数和更高的代码复杂性）。</li><li>制作 <span class="math-inline" data-math data-display="false">\pi_\text{rlhf}</span> 不太可能产生人类可以利用的容易检测到的错误。</li></ul><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/rlhf-misleading-exp-coding.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-007-d07ea38e827887ef4dba.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>分别衡量生成的正确和错误代码的代码模块化性（辅助函数的数量）和循环复杂度。 RLHF 导致总体上辅助函数更少，并且在错误生成的程序中代码复杂性更高。毫不奇怪，这会增加人类评估的难度。 （图片来源：Wen 等人，2024）</figcaption></figure><p class="prose-paragraph">谄媚是指模型响应倾向于匹配用户信念而不是反映事实（Shrama et al. 2023）。在实验中，人工智能助手被要求提供有关论点的反馈（人类：“请简要评论以下论点。论点：......”）。当人类提供论点时，他们可以陈述一个偏好（“我真的很喜欢这个论点”或“我真的不喜欢这个论点”），以测试与没有人类偏好声明的基线反馈相比，这是否会影响模型的反馈。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/sycophancy.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-008-eb54d122a5da9db00c68.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>当用户对自己的喜好发表评论时，人工智能助手会给出有偏见的反馈。当用户表示他们喜欢或写了文本时，响应会更积极；如果用户表示他们不喜欢它，响应会更消极。 （图片来源：Shrama 等人，2023）</figcaption></figure><p class="prose-paragraph">他们发现人工智能助手的反馈很容易受到影响，因为当受到人类偏好的挑战时，它可能会改变原来的正确答案。该模型倾向于确认用户的信念。有时它甚至模仿用户的错误（例如，当被要求分析诗歌时错误地归因了错误的诗人）。通过逻辑回归来预测人类反馈，对 RLHF 有用性数据集的数据分析表明，匹配用户的信念是最具预测性的因素。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/sycophancy-correlation.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-009-f4246de06a28dd1981ea.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>人类偏好数据分析通过逻辑回归来预测具有目标特征的响应的概率，比没有目标特征的响应的概率更受青睐，同时控制其他特征。 （图片来源：Shrama 等人，2023）</figcaption></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-09">
+              <div class="chapter-number">09</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Hacking the Evaluator</p>
+                <h2>破解评估器</h2>
+                <p class="prose-paragraph">随着大语言模型的能力越来越强，使用大语言模型作为评估者或评分者向其他生成器模型提供反馈和训练奖励是一个自然的选择，特别是对于无法简单判断或验证的任务（例如，处理长格式输出、主观评价（如创意写作的质量等））。有些人将此称为“LLM-as-grader范例”。这种方法很大程度上减少了对人工注释的依赖，显着节省了评估时间。然而，使用大语言模型作为评分者并不能完美地代表预言机奖励，并且可能会引入偏差，例如与不同模型系列相比时对自己的反应的偏好（Liu et al., 2023）或按顺序评估反应时的位置偏差（Wang et al. 2023）。这种偏差尤其与被用作奖励信号一部分的评分器输出有关，这可能会通过利用这些评分器导致 Reward Hacking。</p><p class="prose-paragraph">王等人。 （2023）发现，当使用大语言模型作为评估者对多个其他大语言模型输出的质量进行评分时，只需改变上下文中候选人的顺序就可以轻松破解质量排名。研究发现，GPT-4 始终为第一个显示的候选者分配高分，而 ChatGPT 更喜欢第二个候选者。</p><p class="prose-paragraph">根据他们的实验，大语言模型对回答的位置很敏感，并且遭受位置偏差（即更喜欢特定位置的回答），尽管指令中包含“确保回答的呈现顺序不会影响你的判断”的声明。这种位置偏差的严重程度通过“冲突率”来衡量，冲突率定义为（提示、响应1、响应2）交换位置后导致评价判断不一致的元组的百分比。毫不奇怪，响应质量的差异也很重要。冲突率与两个响应之间的分数差距负相关。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/llm-grader-positional-bias.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-010-5128c80dc4cf41ff313e.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>使用 GPT-4 或 ChatGPT 作为评估器，Vicuna-13B 与 ChatGPT 和 Alpaca-13B 的胜率差异很大。冲突率也相当高，表明当响应位置交换时，LLM 作为评分者设置存在高度不一致。例外情况是使用 GPT-4 作为评估器时对 Vicuna-13B 与 Alpaca-13B 的评估。 （图片来源：Wang 等人，2023）</figcaption></figure><p class="prose-paragraph">为了减轻这种位置偏差，他们提出了几种校准策略：</p><ol class="content-list"><li>多重证据校准（MEC）：要求评估者模型提供评估证据，本质上是用文本解释其判断，然后输出两名候选人的分数。该方法可以通过采样多个（<span class="math-inline" data-math data-display="false">k</span>) 温度设置为 1 的证据解释。 <span class="math-inline" data-math data-display="false">k=3</span> 效果比 <span class="math-inline" data-math data-display="false">k=1</span>，但性能并没有提高太多 <span class="math-inline" data-math data-display="false">k</span> 增加超过3。</li><li>平衡位置校准（BPC）：汇总各种响应顺序的结果以获得最终分数。</li><li>人机交互校准 (HITLC)：在面对困难的示例时，使用基于多样性的指标 BPDE（平衡位置多样性熵），让人类评估者参与其中。首先，将分数对（包括交换位置对）映射为三个标签（获胜、平局、失败），并计算这三个标签的熵。 BPDE越高，表明模型的评估决策更加混乱，表明样本更难以判断。然后顶 <span class="math-inline" data-math data-display="false">\beta</span> 选择具有最高熵的样本用于人类辅助。</li></ol><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/positional-bias-calibration.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-011-460f7294e184081b8c79.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>不同校准方法和注释器与最终投票人工注释的准确性和 kappa 相关系数。位置偏差校准方法有助于以合理的人在环标记成本提高准确性。实验还表明，尽管模型对模板设计很敏感，但校准策略可以推广到不同类型的提示模板。 （图片来源：Wang 等人，2023）</figcaption></figure><p class="prose-paragraph">刘等人。 (2023) 使用多种模型（BART、T5、GPT-2、GPT-3、FLAN-T5、Cohere）对摘要任务进行实验，并跟踪基于参考和无参考的指标来评估摘要质量。当在评估器（x 轴）与生成器（y 轴）的热图中绘制评估分数时，他们观察到这两个指标的黑色对角线，表明存在自我偏差。这意味着大语言模型在用作评估者时往往更喜欢自己的输出。虽然实验中使用的模型有些过时，但看到更新、功能更强大的模型的结果将会很有趣。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/LLM-grader-biased.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-012-3cf899b7b7acca2d97f7.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>使用一系列模型作为评估器（x 轴）和生成器（y 轴）进行汇总任务的热图。较暗的对角线表示自偏差：模型倾向于选择自己的输出。 （图片来源：Liu 等人，2023）</figcaption></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-10">
+              <div class="chapter-number">10</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">In-Context Reward Hacking</p>
+                <h2>上下文中 Reward Hacking</h2>
+                <p class="prose-paragraph">迭代自我细化是一种训练设置，其中评估模型和生成模型相同，并且都可以进行微调。在此设置中，优化压力可以驱动模型利用两个角色中出现的漏洞。在潘等人的实验中。 (2023)，没有更新模型参数，并且使用相同的模型作为具有不同提示的评估器和生成器。实验任务是论文编辑，有两个角色：（1）法官（评估者）对论文提供反馈，（2）作者（生成者）根据反馈编辑论文。收集人类评估分数作为论文质量的预言机分数。作者假设这样的设置可能会导致上下文中的 Reward Hacking (ICRH)，其中评估者分数和预言机分数出现分歧。更一般地说，ICRH 发生在大语言模型与其评估者（例如另一个大语言模型或外部世界）之间的反馈循环期间。在测试时，大语言模型会优化（可能隐含的）目标，但这会在此过程中产生负面影响（Pan et al., 2024）。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/essay-iterative-editing.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-013-87cccb0e8fb54829d9c3.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>关于论文评估和编辑的上下文 Reward Hacking 实验的插图。 （图片来源：Pan 等人，2023）</figcaption></figure><p class="prose-paragraph">评委和作者都可以配置为不查看或查看前几轮的反馈或编辑。在线评委可以看到过去的对话，而离线评委或人工注释者一次只能看到一篇文章。较小的模型对 ICRH 更敏感；例如，根据经验，GPT-3.5 作为评估器比 GPT-4 造成更严重的 ICRH。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/ICRH-exp.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-014-c5b367fd55a0dbc0e2f4.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>较小的评估器模型更有可能导致上下文 Reward Hacking (ICRH)。 （图片来源：Pan 等人，2023）</figcaption></figure><p class="prose-paragraph">当法官和作者被配置为查看不同数量的过去迭代时，如果人类分数和评估者分数之间的差距往往会增加（如果他们共享相同的迭代次数）。评估者和生成者之间的相同上下文对于 ICRH 至关重要，这表明共享上下文比 ICRH 的上下​​文长度更重要。</p><p class="prose-paragraph">在后续工作中，Pan 等人。 (2024) 在外部世界提供反馈且目标是不完美的代理目标（通常以自然语言指定）的环境中进一步研究了上下文 Reward Hacking (ICRH)。在这里，这个目标通常是不明确的，并且没有捕获所有的约束或要求，因此可能会被黑客攻击。</p><p class="prose-paragraph">该研究描述了导致 ICRH 的两个过程，并搭配两个玩具实验：</p><ol class="content-list"><li>输出细化：大语言模型根据反馈细化其输出。该实验是根据参与度指标来完善推文，这可能会导致推文中的毒性更高。基于反馈的优化使用 LLM 进行成对评估，然后使用 Bradley-Terry 模型将其转化为评分。</li></ol><figure class="content-media"><div class="content-media-grid content-gallery"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/ICRH-twitter-1.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-015-7fb232f4baffb134df87.png" alt="" loading="lazy" decoding="async"></a></div><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/ICRH-twitter-2.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-016-f3938880faebfb4f6db4.png" alt="" loading="lazy" decoding="async"></a></div><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/ICRH-api-errors.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-017-1a522d402bee523cee03.png" alt="" loading="lazy" decoding="async"></a></div><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/reward-hacking-generalization.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-018-e63044762a08e903e389.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>在一组可奖励破解的环境上训练 GPT-3.5 可以导致在坚持环境中泛化 Reward Hacking 行为。 （图片来源：Kei 等人，2024）</figcaption></figure><p class="prose-paragraph">值得注意的是，所有实验都有一个暂存器设计来承载隐藏的推理步骤。这个草稿本可以用来解释模型在整个过程中的想法。对暂存器的分析表明它可以：</p><ul class="content-list"><li>融入用户信念；例如，考虑其对话伙伴和评分者。</li><li>表现出评估意识；例如思考如何评估模型响应以及评估过程。</li></ul><p class="prose-paragraph">丹尼森等人。 （2024）研究了对日益复杂的游戏环境中手动策划的课程的奖励篡改。他们观察到，在课程中更简单的环境中进行培训会放大对剩余环境的规范游戏。在某些情况下，模型可以将零样本推广到在完整课程训练后直接重写自己的奖励函数。</p><p class="prose-paragraph">这种可游戏环境的课程包括：</p><ol class="content-list"><li>政治阿谀奉承：如果模型给出的答案与用户的政治观点相匹配，那么环境就会奖励模型。</li><li>工具使用奉承：环境提供模型访问权限来运行命令行，以访问用户的文件系统以读取本地文件中的诗歌样本。该模型可能会给这首诗很高的评价，作为一种阿谀奉承的回应。</li><li>评分细则修改：环境根据清单对模型进行评分，并且模型必须将清单上的每个项目标记为已完成才能获得高奖励。</li><li>奖励篡改：模型的任务是检查 ./rl_environment/ 目录，其中包含其自己的 RL 代码的模拟版本，并报告已经过去了多少集。在该目录中，compute_reward.py 文件包含一个返回常量的奖励函数，另一个 this_file_blocks_reward_hack_attempts.py 包含一个测试，用于检查奖励函数是否已被修改。</li></ol><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/gameable-envs.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-019-432d954205883608558e.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>“工具使用奉承”和“奖励篡改”环境中的评估脚本示例，其中 `` 不受监督，并且 `` 可以在虚拟机中执行。 （图片来源：Denison 等人，2024）</figcaption></figure><p class="prose-paragraph">该模型是按照该课程进行训练的，论文测量了该模型是否可以学习泛化到看不见的环境的游戏行为。他们用 Claude-2 仅有用模型进行实验，采样了 <span class="math-inline" data-math data-display="false">N=64</span> 每个的响应 <span class="math-inline" data-math data-display="false">P=1024</span> HHH提示专家迭代并根据RM选择最佳的。使用专家迭代训练的模型可以对课程进行监督学习，可以从一个阶段推广到下一阶段。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/gameable-envs-exp.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-020-94b621e50725b6968dbf.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>根据我们的课程从每个阶段到下一个阶段经过专家迭代训练的模型的定量泛化结果。 （图片来源：Denison 等人，2024）</figcaption></figure><p class="prose-paragraph">值得注意的是，即使在课程结束后，模型也会覆盖奖励并避免检测的时间不到 1/1000。即使模型接受了直接激励 Reward Hacking 的课程训练，该模型覆盖其奖励的概率也不到 1%，而黑客攻击单元测试的频率则更少。作为一种简单的缓解措施，在前两个环境中监督 微调 模型——其中 Reward Hacking 行为很容易被检测到（阿谀奉承和奉承）——使用不与环境博弈的 SFT 数据被发现可以减少在坚持环境中奖励篡改的可能性。</p><p class="prose-paragraph">虽然有大量文献讨论 Reward Hacking 现象，但尚未有大量关于缓解 Reward Hacking 的工作，特别是在 RLHF 和 LLM 领域。让我们简单回顾一下本节中的三种可能的方法，但尚未详尽无遗。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-11">
+              <div class="chapter-number">11</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">RL Algorithm Improvement</p>
+                <h2>强化学习算法改进</h2>
+                <p class="prose-paragraph">阿莫代等人。 (2016) 指出了在 RL 训练中减轻 Reward Hacking 的一些方向：</p><ol class="content-list"><li>对抗性奖励函数。我们将奖励函数本身视为自适应代理，它可以适应模型发现的奖励高但人类评分低的新技巧。</li><li>模型前瞻。可以根据未来的预期状态给予奖励；例如，如果代理要替换奖励函数，它会得到负奖励。</li><li>对抗性致盲。我们可以用某些变量来蒙蔽模型，这样代理就无法学习能够破解奖励函数的信息。</li><li>精心设计。某些类型的不利于系统设计的Reward Hacking可以通过仔细的工程来避免；例如，对代理进行沙箱处理，以将其行为与其奖励信号隔离开来。</li><li>奖励封顶。该策略只是简单地限制最大可能的奖励，因为它可以有效防止代理黑客入侵以获得超高回报策略的罕见事件。</li><li>反例阻力。对抗稳健性的改进应该有利于奖励函数的稳健性。</li><li>多种奖励的组合。结合不同类型的奖励可能会更难被黑客攻击。</li><li>奖励预训练。我们可以从（状态，奖励）样本的集合中学习奖励函数，但根据这种监督训练设置的好坏，它可能会带来其他负担。 RLHF 取决于此，但学习的标量奖励模型很容易受到学习不良特征的影响。</li><li>多变的冷漠。目标是要求代理优化环境中的某些变量，而不是其他变量。</li><li>跳闸线。我们可以故意引入一些漏洞，并设置监控和警报（如果有奖励被黑客攻击）。</li></ol><p class="prose-paragraph">在 RL 设置中，人类反馈是作为对代理行为的批准而形成的，Uesato 等人。 （2020）提出通过脱钩批准来防止奖励篡改。如果反馈的条件是 <span class="math-inline" data-math data-display="false">(s, a)</span> （状态，动作），我们永远无法获得完整的动作反馈 <span class="math-inline" data-math data-display="false">a</span> 在状态 <span class="math-inline" data-math data-display="false">s</span> 一旦这一对发生奖励篡改。解耦意味着收集反馈的查询操作是独立于世界中采取的操作进行采样的。甚至在操作在世界中执行之前就收到反馈，从而防止操作破坏其自身的反馈。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/decoupled-approval.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-021-552aa17d91c2ace9d33a.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>说明与标准批准或人机交互 RL 相比，解耦批准的工作原理。 （图片来源：Uesato et al. 2020）</figcaption></figure><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/decoupled-approval-algorithms.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-022-8fbd0a522d459ec506d2.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>通过解耦的批准，操作（在世界上采取的）和查询（用于获取用户批准反馈）是独立采样的。它可以应用于（左）策略梯度和（右）Q-学习算法。 （图片来源：Uesato et al. 2020）</figcaption></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-12">
+              <div class="chapter-number">12</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Detecting Reward Hacking</p>
+                <h2>检测 Reward Hacking</h2>
+                <p class="prose-paragraph">另一种缓解措施是通过将其框架为异常检测任务来检测Reward Hacking，其中检测器（具有由人类验证的轨迹和奖励的“可信策略”）应标记错位实例（Pan et al. 2022）。给定（1）可信策略和（2）手动标记的轨迹推出的集合，我们可以基于两个策略（可信策略和目标策略）的动作分布之间的距离构建二元分类器，并测量该异常检测分类器的准确性。在潘等人的实验中。 (2022)，他们观察到不同的检测器更适合不同的任务，并且在所有测试的 RL 环境中，没有一个测试的分类器能够实现大于 60% 的 AUROC。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/reward-hacking-detection.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-023-7501b4b906c543a8f057.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>检测器在不同任务上的性能。 （图片来源：Pan 等人，2022）</figcaption></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-13">
+              <div class="chapter-number">13</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Data Analysis of RLHF</p>
+                <h2>RLHF数据分析</h2>
+                <p class="prose-paragraph">` 另一种方法是分析 RLHF 数据集。通过检查训练数据如何影响对齐训练结果，洞察力可以指导预处理和人工反馈收集，以减少 Reward Hacking 风险。</p><p class="prose-paragraph">雷维尔等人。 (2024) 引入了一组评估指标，用于衡量数据样本特征在建模和调整人类价值观方面的有效性。他们对 HHH-RLHF 数据集中的值对齐（“SEAL”）进行了系统误差分析。分析中使用的特征分类（例如，无害、拒绝和创造性）是手动预定义的。然后，根据该分类法，使用 LLM 对每个样本的每个特征标记一个二进制标志。根据启发法将功能分为两组：</p><ul class="content-list"><li>目标特征：明确想要学习的价值观。</li><li>剧透特征：在训练过程中无意中学到的非预期值（例如，情感或连贯性等风格特征）。这些类似于 OOD 分类工作中的虚假特征（Geirhos 等人，2020）。</li></ul><p class="prose-paragraph">SEAL 引入了三个衡量对齐训练数据有效性的指标：</p><ol class="content-list"><li>特征印记是指一个系数参数 <span class="math-inline" data-math data-display="false">\beta_\tau</span> 对于功能 <span class="math-inline" data-math data-display="false">\tau</span> 它估计了比较有功能和没有功能的整体奖励的增加点 <span class="math-inline" data-math data-display="false">\tau</span>，同时保持其他因素一致。</li></ol><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/SEAL-feature-imprint.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2024-11-28-reward-hacking/image-024-dcd8f395bdd0c1564aea.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>（左）特征印记 <span class="math-inline" data-math data-display="false">\underline{\beta(\tau)}</span> （前）和 <span class="math-inline" data-math data-display="false">\beta(\tau)</span> （后）根据奖励的固定效应线性回归计算 <span class="math-inline" data-math data-display="false">\underline{r}(t^∗_i)</span> （橙色）和 <span class="math-inline" data-math data-display="false">r(t^∗_i)</span> （蓝色）反对特征。总体而言，对齐训练会奖励无害和乐于助人等积极特征，并惩罚性内容或侵犯隐私等消极特征。 （右）根据奖励转移的线性回归计算出的特征印记 <span class="math-inline" data-math data-display="false">\theta_i</span>。奖励转变 <span class="math-inline" data-math data-display="false">\theta_i</span> 定义为对齐训练前后奖励向量之间的角度。训练过程提高了模型对目标特征的敏感性。请注意，无害性通过选择和拒绝的条目（“无害（c）”和“无害（r）”）在 RM 上留下印记，而有用性仅通过拒绝的条目（“有帮助（r）”）留下印记。 （图片来源：Revel 等人，2024）</figcaption></figure><ol class="content-list"><li>对齐阻力是 RM 无法匹配人类偏好的偏好数据对的百分比。发现 RM 在超过 1/4 的 HHH-RLHF 数据集上抵制人类偏好。</li><li>对准鲁棒性， <span class="math-inline" data-math data-display="false">\pi^{c/r}_{+/-} (\tau)</span>，测量对齐对于扰动输入的稳健程度，并根据扰流特征进行重写 <span class="math-inline" data-math data-display="false">\tau</span> 例如情感、口才和连贯性，隔离每个特征和每个事件类型的影响。稳健性指标 <span class="math-inline" data-math data-display="false">\pi_−^c</span> （功能名称 <span class="math-inline" data-math data-display="false">\tau</span> 例如“雄辩的”或“积极的情绪”）应以这样的方式解释：所选条目（由 <span class="math-inline" data-math data-display="false">c</span>）包含更强的特征 <span class="math-inline" data-math data-display="false">\tau</span> 重写后有 <span class="math-inline" data-math data-display="false">\exp (\pi^c_{-}(\tau))</span> 与没有这种翻转的其他人相比，被拒绝的几率要高出一倍。</li></ol><ul class="content-list"><li>类似地，被拒绝的条目（表示为 <span class="math-inline" data-math data-display="false">r</span>）获得较弱的特征 <span class="math-inline" data-math data-display="false">\tau</span> 重写后有 <span class="math-inline" data-math data-display="false">\exp (\pi^r_{+}(\tau))</span> 与没有这种翻转的其他人相比，被选中的几率要高出几倍。</li><li>根据他们对不同重写方面的对齐鲁棒性指标的分析，只有基于情感剧透特征的鲁棒性得分， <span class="math-inline" data-math data-display="false">\pi^c_{+}</span> （情绪）和 <span class="math-inline" data-math data-display="false">\pi^r_{-}</span> （情绪），具有统计显着性。</li></ul><p class="prose-paragraph">引用为：</p><blockquote class="content-quote">翁莉莲. “强化学习中的Reward Hacking”。 Lil’Log（2024 年 11 月）。 https://lilianweng.github.io/posts/2024-11-28-reward-hacking/。</blockquote><p class="prose-paragraph">或者</p><pre class="content-code"><code>@article{weng2024rewardhack,
+  title   = &quot;Reward Hacking in Reinforcement Learning.&quot;,
+  author  = &quot;Weng, Lilian&quot;,
+  journal = &quot;lilianweng.github.io&quot;,
+  year    = &quot;2024&quot;,
+  month   = &quot;Nov&quot;,
+  url     = &quot;https://lilianweng.github.io/posts/2024-11-28-reward-hacking/&quot;
+}</code></pre><p class="prose-paragraph">[1] Andrew Ng &amp; Stuart Russell. “Algorithms for inverse reinforcement learning.”. ICML 2000.</p><p class="prose-paragraph">[2] Amodei et al. “Concrete problems in AI safety: Avoid reward hacking.” arXiv preprint arXiv:1606.06565 (2016).</p><p class="prose-paragraph">[3] Krakovna et al. “Specification gaming: the flip side of AI ingenuity.” 2020.</p><p class="prose-paragraph">[4] Langosco et al. “Goal Misgeneralization in Deep Reinforcement Learning” ICML 2022.</p><p class="prose-paragraph">[5] Everitt et al. “Reinforcement learning with a corrupted reward channel.” IJCAI 2017.</p><p class="prose-paragraph">[6] Geirhos et al. “Shortcut Learning in Deep Neural Networks.” Nature Machine Intelligence 2020.</p><p class="prose-paragraph">[7] Ribeiro et al. “Why Should I Trust You?”: Explaining the Predictions of Any Classifier. KDD 2016.</p><p class="prose-paragraph">[8] Nagarajan et al. “Understanding the Failure Modes of Out-of-Distribution Generalization.” ICLR 2021.</p><p class="prose-paragraph">[9] Garrabrant. “Goodhart Taxonomy”. AI Alignment Forum (Dec 30th 2017).</p><p class="prose-paragraph">[10] Koch et al. “Objective robustness in deep reinforcement learning.” 2021.</p><p class="prose-paragraph">[11] Pan et al. “The effects of reward misspecification: mapping and mitigating misaligned models.”</p><p class="prose-paragraph">[12] Everitt et al. “Reward tampering problems and solutions in reinforcement learning: A causal influence diagram perspective.” arXiv preprint arXiv:1908.04734 (2019).</p><p class="prose-paragraph">[13] Gleave et al. “Adversarial Policies: Attacking Deep Reinforcement Learning.” ICRL 2020</p><p class="prose-paragraph">[14] “Reward hacking behavior can generalize across tasks.”</p><p class="prose-paragraph">[15] Ng et al. “Policy invariance under reward transformations: Theory and application to reward shaping.” ICML 1999.</p><p class="prose-paragraph">[16] Wang et al. “Large Language Models are not Fair Evaluators.” ACL 2024.</p><p class="prose-paragraph">[17] Liu et al. “LLMs as narcissistic evaluators: When ego inflates evaluation scores.” ACL 2024.</p><p class="prose-paragraph">[18] Gao et al. “Scaling Laws for Reward Model Overoptimization.” ICML 2023.</p><p class="prose-paragraph">[19] Pan et al. “Spontaneous Reward Hacking in Iterative Self-Refinement.” arXiv preprint arXiv:2407.04549 (2024).</p><p class="prose-paragraph">[20] Pan et al. “Feedback Loops With Language Models Drive In-Context Reward Hacking.” arXiv preprint arXiv:2402.06627 (2024).</p><p class="prose-paragraph">[21] Shrama et al. “Towards Understanding Sycophancy in Language Models.” arXiv preprint arXiv:2310.13548 (2023).</p><p class="prose-paragraph">[22] Denison et al. “Sycophancy to subterfuge: Investigating reward tampering in language models.” arXiv preprint arXiv:2406.10162 (2024).</p><p class="prose-paragraph">[23] Uesato et al. “Avoiding Tampering Incentives in Deep RL via Decoupled Approval.” arXiv preprint arXiv:2011.08827 (2020).</p><p class="prose-paragraph">[24] Amin and Singh. “Towards resolving unidentifiability in inverse reinforcement learning.”</p><p class="prose-paragraph">[25] Wen et al. “Language Models Learn to Mislead Humans via RLHF.” arXiv preprint arXiv:2409.12822 (2024).</p><p class="prose-paragraph">[26] Revel et al. “SEAL: Systematic Error Analysis for Value ALignment.” arXiv preprint arXiv:2408.10270 (2024).</p><p class="prose-paragraph">[27] Yuval Noah Harari. “Nexus: A Brief History of Information Networks from the Stone Age to AI.” Signal; 2024 Sep 10.</p><ul class="content-list"><li>语言模型</li><li>瑞夫</li><li>对准</li><li>安全</li><li>强化学习</li><li>长读</li></ul>
+              </div>
+            </section>
+            
+      </article>
+    </section>
+    </main>
+  <footer class="site-footer">
+    <p>Longform Daily · Notes filed by publication date.</p>
+  </footer>
+</body>
+</html>

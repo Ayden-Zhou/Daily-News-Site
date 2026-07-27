@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The next big breakthrough will be AIs learning on the job 的中文全文与内容摘要。">
+  <title>The next big breakthrough will be AIs learning on the job · Longform Daily</title>
+  <link rel="stylesheet" href="../../../assets/site.css?v=20260727-editorial-ui">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../assets/site.js?v=20260727-editorial-ui"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../../" aria-label="Longform Daily home">
+      <span class="wordmark-mark" aria-hidden="true">L</span>
+      <span>Longform Daily</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../../">Today</a>
+      <a href="../../">Archive</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="detail-hero">
+      <a class="back-link" href="../">← 返回 2026-06-26</a>
+      <div class="detail-hero-grid">
+        <div>
+          <p class="eyebrow">中文对话 · Dwarkesh Podcast</p>
+          <h1>The next big breakthrough will be AIs learning on the job</h1>
+        </div>
+        <dl class="detail-stats">
+          <div><dt>章节</dt><dd>06</dd></div>
+          <div><dt>对话</dt><dd>038</dd></div>
+          <div><dt>时长</dt><dd>19:53</dd></div>
+        </dl>
+      </div>
+      <div class="detail-source-row">
+        <span class="source-pill source-dwarkesh"><span class="source-dot" aria-hidden="true"></span>Dwarkesh Podcast</span>
+        
+        <a href="https://www.dwarkesh.com/p/the-next-paradigm" target="_blank" rel="noreferrer">打开官方页面 ↗</a>
+      </div>
+    </section>
+    <section class="content-abstract" id="abstract" lang="zh-CN" aria-labelledby="abstract-title">
+      <div>
+        <p class="eyebrow">Abstract</p>
+        <h2 id="abstract-title">内容摘要</h2>
+      </div>
+      <div class="abstract-copy"><p>这是实验室目前正在进行的重大研究赌注：如果我们训练人工智能在数千个不同的强化学习环境中完成数百万个可验证的任务，那么我们基本上就已经建立了通用人工智能。因为这样的培训将培养这些一般的问题解决技能（例如如何在面对错误、失误和歧义的情况下连续几周在开放式任务上取得进展）。</p><p>对这一愿景持乐观态度的人会说，我们认为当前学习范式的任何根本缺陷（例如，数据效率低下和缺乏持续学习）都可以通过扩大培训规模来解决，就像自然语言处理中所有所谓的“基本”研究问题在大语言模型的大量计算面前崩溃一样。</p><p>本期对话围绕“可持续攻坚性与可验证性同样重要”、“RLVR 本身就能泛化吗？”、“让学习回到权重”、“做梦”、“2027 年会是什么样子”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p></div>
+    </section>
+    <section class="reading-layout" lang="zh-CN">
+      <nav class="content-toc" aria-label="内容目录">
+        <p class="eyebrow">Contents</p>
+        <ol>
+            <li>
+              <a href="#section-01">
+                <span>01</span>
+                <strong>概述</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-02">
+                <span>02</span>
+                <strong>可持续攻坚性与可验证性同样重要</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-03">
+                <span>03</span>
+                <strong>RLVR 本身就能泛化吗？</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-04">
+                <span>04</span>
+                <strong>让学习回到权重</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-05">
+                <span>05</span>
+                <strong>做梦</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-06">
+                <span>06</span>
+                <strong>2027 年会是什么样子</strong>
+              </a>
+            </li>
+            </ol>
+      </nav>
+      <article class="content-body" aria-label="中文全文">
+        
+            <section class="content-section conversation-section" id="section-01">
+              <div class="chapter-number">01</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Overview</p>
+                <h2>概述</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这是实验室目前正在进行的重大研究赌注：如果我们训练人工智能在数千个不同的强化学习环境中完成数百万个可验证的任务，那么我们基本上就已经建立了通用人工智能。因为这样的培训将培养这些一般的问题解决技能（例如如何在面对错误、失误和歧义的情况下连续几周在开放式任务上取得进展）。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>对这一愿景持乐观态度的人会说，我们认为当前学习范式的任何根本缺陷（例如，数据效率低下和缺乏持续学习）都可以通过扩大培训规模来解决，就像自然语言处理中所有所谓的“基本”研究问题在大语言模型的大量计算面前崩溃一样。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>是的，这些模型在训练期间的样本效率是人类的百万分之一。但培训的一次性成本需要在数十亿次用户会话中摊销。重要的是模型在一次会话中的智能性、通用性和样本效率，随着我们进行更多的强化学习训练，这一点显然正在得到改善。人工智能能够在越来越长的时间跨度内解决越来越多的雄心勃勃的问题——任何使用这些模型进行编码的人都知道这一点。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>同样，持续学习（定义为模型的权重从部署中更新）可能根本没有必要。再说一遍，因为如果情境学习在越来越长的视野中变得如此出色，那么我们就不需要再提炼权重来进行在职学习。人们经常说，他们的员工只有在工作六个月或更长时间后才能达到净生产力，因此显然在线学习对于提高能力是必要的。但是，如果您可以将这六个月放入上下文窗口中呢？ Transformer 上有大量的架构创新，极大地增加了您可以存储的上下文的长度。经过几年的进展，为什么我们不能拥有任意大的上下文窗口？</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-02">
+              <div class="chapter-number">02</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Grindability is just as important as verifiability</p>
+                <h2>可持续攻坚性与可验证性同样重要</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>为了解决这是否可行，我想首先绕道问一个关于我觉得令人困惑和有趣的人工智能进展的当前性质的问题。为什么计算机使用的进展如此缓慢？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>电脑的使用是如此的可核实(是否订购了想要的Etsy项目, 电脑使用的进展比编码、数学和其他可验证域慢得多, 我敢肯定,这有很多原因,其中的一个事实是,这些模型在20世纪80年代接触到的高质量多式联运数据要低得多。 预训练,而该视频消耗上下文窗口的速度要快得多。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但我认为它被低估的一个原因是，一个领域仅仅可验证是不够的，这也揭示了人工智能进步的河流只会慢慢侵蚀的峡谷壁。它还必须具有很强的可磨性，即您可以针对确定性且可重玩的模拟器运行大量并行部署。如果您想使模型更擅长编码，您可以创建一个环境，其中包含一个软件存储库，其中缺少一些功能，您已责成人工智能创建这些功能，然后您有一千个并行代理来解决问题，每个代理都有相同的容器副本。 [2]</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但这不适用于计算机使用——至少不是那么简单。你不可能让一千个客服人员在 Amazon.com 上尝试相同的结账流程。因为安迪·贾西会找到并检测你的机器人并关闭你的屁股。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>您可以通过克隆 Slack、Gmail 以及所有其他常见应用程序和网站来解决此问题。但至少目前，这是一种非常劳动密集型且不可扩展的环境构建方式。当然，一旦人工智能足够擅长编码，能够以极高的保真度构建这些克隆，那么我确信计算机的使用将会取得巨大的进步。而且这种程序也是一石二鸟，因为让 AI 从头开始​​重建整个复杂的应用程序对于编码来说也是一个很好的 RL 目标。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但是，虽然计算机使用本身可能很快就会得到解决，但它目前的萎靡状态告诉我们以下几点：除非你能为某个领域构建一个非常可重玩的训练目标，否则模型将很难取得太大进展。当然，之所以如此，是因为模型在训练过程中样本效率低得令人难以置信。这就是我在上一篇独白中表达的观点。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>在计算机使用中，我们也许能够通过构建这些可农场的确定性模拟器来弥补样本效率的不足。但对于 AGI 需要学习的许多不同类型的技能，我们根本无法做到这一点。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我们怎样训练人工智能来建立企业? 如何做一个真正擅长赢得法庭审判的AI? 或者在市场上进行有利可图的交易? 还是帮助候选人赢得选举? 那个 rollout 需要与世界互动,不能仅仅在数据中心内重建。 而外部循环核查可能需要数月或数年的时间才能引起真实世界的行动,而不能通过同时干扰模型的数千次行动来重新观察,这样你就可以孤立模型究竟做了哪些实际工作。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>处理这种无需重置的非平稳环境是强化学习中一个已知的开放问题。我并不是在指出任何新内容。但我确实想强调，由于世界上大多数领域的数据具有特殊性和稀疏性，因此您需要样本效率才能精通。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>如果人工智能要发展人类拥有的所有技能，甚至人类没有的技能，那么它们需要能够从现实世界稀缺的交互中以非结构化、无法验证和模糊的方式揭示的信息中学习。因为在许多领域，相关的培训信息根本不以任何其他方式存在。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>什么样的强化学习环境才能让人工智能像林登·约翰逊 (Lyndon Johnson) 一样擅长政治，或者像埃隆·马斯克 (Elon Musk) 一样擅长建立太空发射业务？</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-03">
+              <div class="chapter-number">03</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Will RLVR alone generalize?</p>
+                <h2>RLVR 本身就能泛化吗？</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>实验室认为 RLVR 将推广到所有其他领域。如果您在足够的容器化、可重复的环境中进行训练，您将开发出一个非常通用的代理，它可以制定和执行计划，并从新信息中快速学习，甚至掌握新技能，所有这些都在一个会话中完成。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>如果你把这个无休止的 RLVRed AI 投入到 1948 年的德克萨斯州政治中，它可能会给你比林登·约翰逊更好的赢得参议院席位的建议；如果你在 2002 年给它 1 亿美元并让它做饭，它可以为你建造 SpaceX。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>RLVR 能否很好地概括这一点是一个开放的实证问题：如果实验室在 RL 环境上的花费从数十亿美元增加到数万亿美元，你会得到在上下文窗口中运行的完全通用的、类人的智能吗？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>Dario 在我们的播客中引用了一段很有说服力的话，我认为这暗示 RLVR 的泛化性并不是那么无限强。当他解释为什么模型性能在长上下文中往往会下降时，他说：</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>有你训练的上下文长度和你服务的上下文长度。如果您以较小的上下文长度进行训练，然后尝试以较长的上下文长度进行服务，则可能会出现这些降级。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>也许我读得太多了，但他似乎是在说，短期强化学习训练并不一定能推广到长期强化学习表现。如果我们不能从短期到长期进行概括，那么代理人如何从大量的白领任务培训中进行概括，比如说，像山姆·沃尔顿一样进入现实世界并从头开始建立自己的企业？</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>即使在获得足够的背景经验后，人工智能可以成为阿尔伯特·爱因斯坦和亨利·福特，如果你不能将这些知识重新应用到权重中，那么所有这些都将是短暂的和浪费的。实验室大约 30-50% 的计算用于推理，而这些计算目前在帮助改进模型方面并没有真正发挥任何作用。多么浪费啊！这比听起来更糟糕。因为只有在部署中，您的模型可以从中学习的最有价值的信息才会被揭示（我所使用的组织中实际发生了什么？他们使用我做什么？以及我在现实世界中容易犯什么样的错误？）</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>我们有一些天才研究生，但从未被允许实习。我们不断以环境强化学习培训的形式提供越来越多的课堂案例研究。奇怪和浪费的是，我们没有针对所有这些可能积累的经验来训练人工智能，这要归功于它们在经济中的广泛部署，并针对分配给它们的数以百万计的不同任务进行练习，并了解如此多的隐性组织和特定领域的知识。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-04">
+              <div class="chapter-number">04</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Getting the learning back to the weights</p>
+                <h2>让学习回到权重</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但是这种持续的学习需要回到重量。 AI不能只是不断建立 KV cache 随着你不断向越来越多的用户学习, 规模在扩大。 这也是人类如何学习的。 我们没有将参数和激活区分开来。 我们一生学到更多东西时, 并没有从我们的头骨上 逐一地挖出这些快速的表述。 当我们学东西时,显然有 某种压缩, 这实际上有助于概括和 grokking事实上,有些人类在数年后有这种自闭症的草原型召回随机数字表或无谓的音节——基本上就是模型在上下文中包含的那种信息忠实。 如此庞大的体积会削弱这些人类理解抽象和隐喻的能力。 人类的不断学习 更不在于在你的舌头尖端 拥有你的所有观察, 更在于将正确的直觉和大局的知识 带回权重。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>但当你进入权重的那一刻，你就必须放弃上下文学习的样本效率。由于梯度更新的样本效率非常低，因此所有成功发布的在线学习模型都必须在数百万用户中学习相同的内容。例如，光标选项卡模型通过预测每天超过 4 亿多个请求的相同确切目标（该目标是哪些编辑被接受）来在线学习。至少到目前为止，我们还没有看到在线模型可以为不同的用户学习不同类型的东西，因为虽然单个会话可能会生成足够多的数据供人类学习，但不足以训练能力更强的人工智能。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>目前的在线学习只能适用于非常有限的用例。但持续学习的要点在于，世界非常复杂，每个工作、公司和问题都是不同的，你需要你的智慧才能学习与特定部署相关的特定信息，而这些信息根本无法塞进共享训练运行中。例如组织中的所有内容如何工作和配合、如何与基础设施和周围的其他人合作以在某个较大的项目上取得进展、常见的故障模式是什么等等。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这就是样本效率和持续学习实际上密切相关的问题。 “在职”模型的数据相对较少。 要从这些数据中吸取教训,需要提高抽样效率。 模型在上下文中可以做到这一点,但“快速权重”通过注意而建立在苍蝇上[3],这使得这种样本的效率尺度在记忆方面非常差。 因此,我们需要建筑创新 允许某种中间代表。 我之前说过,对于这种事情, 已经有很多不同的工作想法了, 从很少的注意力和 KV cache 紧凑. 建筑是持续学习的瓶颈。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>也许瓶颈是损失函数。如何根据从某一特定会话中学到的信息来更新权重（也称为改进模型本身）？即使天真地在这里，似乎也有很多想法应该可行。最近很多人都在谈论按政策自我蒸馏。如果您想了解更多有关其工作原理的信息，请查看 Sasha Rush 几周前给我做的即兴黑板小讲座。但稍微总结一下解释，我们的想法是，我们鼓励基本模型在尝试解决一些现实世界问题时做出与经过长时间会话后积累的所有上下文的模型相同的预测。此过程的全部要点是将模型在会话中学到的内容提炼回权重本身。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>这比RLVR好有两个原因. 第一,OPSD不需要外部循环可核查的奖励。 我们只需要一个能从上下文窗口中学习正确事物的模型。 只要我们有这种经验,我们就可以培训这种基本模式,以配合我们老教师的模式,这种模式在会议期间积累了所有这些经验。 第二,OPSD提供比天真RL更密集的监督信号——而不是在整个轨迹中投射一个单一的奖励,你可以在每条轨迹上训练 token 师生之间的概率差异[4].</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>对于持续学习，OPSD 也优于监督微调。对于此应用程序，您可以想象的最简单的 SFT 版本是训练基本模型来预测会话期间观察到的所有标记。但这作为一个学习目标是没有意义的——你在工作中取得更好的成绩并不是通过完美地回忆每一天所发生的事情的记录。相反，它是通过整合与更好地完成工作相关的少量见解和知识来实现​​的。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>强化学习训练不会受到这种失败模式的影响，而且它非常擅长将梯度更新集中到与获得正确结果相关的内容上——这就是为什么强化学习的更新极其稀疏的原因。这是持续学习的一个非常重要的属性，因为当你在工作中学习时，你不想覆盖和忘记基础模型知道的所有其他东西。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>几个月前我写了一篇文章，认为强化学习在每个样本中学到的信息比监督学习要少得多。但这可能是一件好事而不是一件坏事——你只需改变模型达到结果所绝对必要的程度，就不会更多了。 OPSD 保留了 RL 的这一特性，而不是像监督学习那样向教师分布弹射，您只需提取在现实世界任务中实现相同结果所需的知识。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-05">
+              <div class="chapter-number">05</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Dreaming</p>
+                <h2>做梦</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>因此，OPSD 是解决样本效率问题的一种方法：您可以利用这种稀缺的现实世界经验，将所有信号压缩到一个微小的、目标明确的更新中。但还有另一个更具推测性的想法。我们称之为梦想[5]。如果人工智能可以建立一个良好的现实模拟来演练新技能，或者尝试替代策略并强化有效的策略，那么它可以在相同的挂钟时间内体验更多数量级的模拟样本。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>DeepMind 发布 AlphaZero 几年后，一组研究人员训练了一个名为 EfficientZero 的模型。如果这个模型和人类总共有 2 个小时的时间与他们以前从未见过的 Atari 游戏模拟器进行对战，那么这个模型很可能会击败人类新手。这是否意味着该模型的样本效率比人类更高？这取决于您如何衡量样本效率。因为对于真实游戏中的每一步，EfficientZero 都在脑中进行数十个模拟游戏。以类似的方式，未来的大语言模型可能能够消耗更少的现实世界数据，同时在他们为自己构建的环境中不断练习。当然，最大的区别在于构建整个世界的模拟比模拟围棋游戏要困难得多。这就是为什么我说这更具推测性。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>如果可行,它将成为第4个缩小轴,同时 预训练,RL,和 推理时计算。你可以称它为 测试时训练 或者做梦 该模型用于计算编写RL环境,在其中排练为特定用户制作时实际使用的技能. 与其在Codex或Cursor或Claude上点击/配合,它点燃了少量的计算来写一个摘要,并给了你一个持续学习的模拟,不如点击/配合,它燃烧了巨大的计算量来构建和训练一个电子游戏版的模型在世界上所看到的.</p>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="content-section conversation-section" id="section-06">
+              <div class="chapter-number">06</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">What 2027 looks like</p>
+                <h2>2027 年会是什么样子</h2>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>那么，到 2027 年底，持续学习会是什么样子？我们如何实现这一目标？所有这些 RLVR 训练都是为了培养一个智能体，该智能体在遇到不熟悉的问题时能够确定方向，尝试不同的策略，并在遇到障碍时进行迭代。这是 RLVR 为您提供的至关重要的东西：一个至少有能力开始获得一些现实世界经验的人工智能。一旦你拥有了它，你就可以将它发送到世界各地进行实际工作，甚至是在培训分发之外的项目上。</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>到此为止,有效的上下文长度可能已经扩大,以至于这个AI可以与你合作整整一周的墙钟时间. 在周末,你给它一个拇指上或拇指下。 如果你给它一个拇指, 基础模型会分泌AI在会话中学到的一切, 它可能使用OPSD, 或做梦, 或者我们甚至不知道的其他一些技术, 或上述所有技术的组合。 而AI在与它之前被明确训练的RLVR相邻的域上可以取得更好的效果. 在接下来的一轮中,它得到了更好的 与它之前在网上学到的东西相邻的东西。 人工智能技能和知识与能力的范围远远超出了该模式在部署之前所培训的可核查领域。 碞钩 预训练 创造了一个基础智能,它足够聪明,可以成为经过进一步RLVR训练的合格智能体,所以RLVR创造了一个足够胜任的智能体,可以实际部署在世界上,从而利用未来持续学习的范式.</p>
+                </div>
+                
+                <div class="content-turn">
+                  <div class="turn-meta">
+                    <strong>Dwarkesh Patel</strong>
+                    
+                  </div>
+                  <p>到目前为止，人工智能变得更好的主要方式并不是通过模型向公众发布之前接受的训练。相反，这些经验是他们在世界各地广泛部署并参与如此多不同类型的任务中积累的。每次与人工智能互动，它都会变得更聪明。不仅因为它从您之前的所有会话中学习，而且还因为它与世界上所有其他用户的所有互动中学习。这既可怕又令人兴奋，与目前人工智能改进的方式非常不同。</p>
+                </div>
+                
+              </div>
+            </section>
+            
+      </article>
+    </section>
+    </main>
+  <footer class="site-footer">
+    <p>Longform Daily · Notes filed by publication date.</p>
+  </footer>
+</body>
+</html>

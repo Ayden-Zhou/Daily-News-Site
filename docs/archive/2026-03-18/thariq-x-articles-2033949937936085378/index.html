@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lessons from Building Claude Code: How We Use Skills 的中文全文与内容摘要。">
+  <title>Lessons from Building Claude Code: How We Use Skills · Longform Daily</title>
+  <link rel="stylesheet" href="../../../assets/site.css?v=20260727-editorial-ui">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../assets/site.js?v=20260727-editorial-ui"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../../" aria-label="Longform Daily home">
+      <span class="wordmark-mark" aria-hidden="true">L</span>
+      <span>Longform Daily</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../../">Today</a>
+      <a href="../../">Archive</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="detail-hero">
+      <a class="back-link" href="../">← 返回 2026-03-18</a>
+      <div class="detail-hero-grid">
+        <div>
+          <p class="eyebrow">中文文章 · Thariq · X Articles</p>
+          <h1>Lessons from Building Claude Code: How We Use Skills</h1>
+        </div>
+        <dl class="detail-stats">
+          <div><dt>章节</dt><dd>27</dd></div>
+          <div><dt>段落</dt><dd>093</dd></div>
+          <div><dt>阅读</dt><dd>11 分钟</dd></div>
+        </dl>
+      </div>
+      <div class="detail-source-row">
+        <span class="source-pill source-thariq-x-articles"><span class="source-dot" aria-hidden="true"></span>Thariq · X Articles</span>
+        <span class="content-byline">作者：Thariq</span>
+        <a href="https://x.com/trq212/status/2033949937936085378" target="_blank" rel="noreferrer">打开官方页面 ↗</a>
+      </div>
+    </section>
+    <section class="content-abstract" id="abstract" lang="zh-CN" aria-labelledby="abstract-title">
+      <div>
+        <p class="eyebrow">Abstract</p>
+        <h2 id="abstract-title">内容摘要</h2>
+      </div>
+      <div class="abstract-copy"><p>技能已经成为Claude Code中最常用的扩展点之一。它们灵活、易于制作且易于分发。</p><p>但这种灵活性也使得我们很难知道什么最有效。哪些类型的技能值得培养？写出一手好技能的秘诀是什么？你什么时候与他人分享？</p><p>本文围绕“什么是技能？”、“技能类型”、“1. 库和 API 参考”、“2. 产品验证”、“3. 数据获取与分析”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p><p>后半程进一步讨论“4. 业务流程和团队自动化”、“5. 代码scaffolding和模板”、“6. 代码质量和审查”、“7. CI/CD 和部署”、“8. 操作手册”，并把前面的具体问题连接到更广泛的方法、制度与现实影响。</p></div>
+    </section>
+    <section class="reading-layout" lang="zh-CN">
+      <nav class="content-toc" aria-label="内容目录">
+        <p class="eyebrow">Contents</p>
+        <ol>
+            <li>
+              <a href="#section-01">
+                <span>01</span>
+                <strong>概述</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-02">
+                <span>02</span>
+                <strong>什么是技能？</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-03">
+                <span>03</span>
+                <strong>技能类型</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-04">
+                <span>04</span>
+                <strong>1. 库和 API 参考</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-05">
+                <span>05</span>
+                <strong>2. 产品验证</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-06">
+                <span>06</span>
+                <strong>3. 数据获取与分析</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-07">
+                <span>07</span>
+                <strong>4. 业务流程和团队自动化</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-08">
+                <span>08</span>
+                <strong>5. 代码scaffolding和模板</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-09">
+                <span>09</span>
+                <strong>6. 代码质量和审查</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-10">
+                <span>10</span>
+                <strong>7. CI/CD 和部署</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-11">
+                <span>11</span>
+                <strong>8. 操作手册</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-12">
+                <span>12</span>
+                <strong>9. 基础设施运营</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-13">
+                <span>13</span>
+                <strong>制作技巧技巧</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-14">
+                <span>14</span>
+                <strong>不要陈述显而易见的事情</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-15">
+                <span>15</span>
+                <strong>建立一个陷阱部分</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-16">
+                <span>16</span>
+                <strong>使用文件系统和渐进式披露</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-17">
+                <span>17</span>
+                <strong>避免铁路Claude</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-18">
+                <span>18</span>
+                <strong>仔细考虑设置</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-19">
+                <span>19</span>
+                <strong>描述字段适用于型号</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-20">
+                <span>20</span>
+                <strong>内存和存储数据</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-21">
+                <span>21</span>
+                <strong>存储脚本并生成代码</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-22">
+                <span>22</span>
+                <strong>按需挂钩</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-23">
+                <span>23</span>
+                <strong>分配技能</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-24">
+                <span>24</span>
+                <strong>管理市场</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-25">
+                <span>25</span>
+                <strong>作曲技巧</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-26">
+                <span>26</span>
+                <strong>测量技巧</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-27">
+                <span>27</span>
+                <strong>结论</strong>
+              </a>
+            </li>
+            </ol>
+      </nav>
+      <article class="content-body" aria-label="中文全文">
+        
+            <section class="content-section prose-section" id="section-01">
+              <div class="chapter-number">01</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Overview</p>
+                <h2>概述</h2>
+                <p class="prose-paragraph">技能已经成为Claude Code中最常用的扩展点之一。它们灵活、易于制作且易于分发。</p><p class="prose-paragraph">但这种灵活性也使得我们很难知道什么最有效。哪些类型的技能值得培养？写出一手好技能的秘诀是什么？你什么时候与他人分享？</p><p class="prose-paragraph">我们在 Anthropic 广泛使用了 Claude Code 中的技能，其中有数百个正在被积极使用。这些是我们在使用技能来加速发展方面学到的经验教训。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-02">
+              <div class="chapter-number">02</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">What are Skills?</p>
+                <h2>什么是技能？</h2>
+                <p class="prose-paragraph">如果您对技能不熟悉，我建议您阅读我们的文档或观看我们关于代理技能的新 Skilljar 的最新课程，本文假设您已经对技能有一定的了解。</p><p class="prose-paragraph">我们听到的关于技能的一个常见误解是它们“只是 Markdown 文件”，但技能最有趣的部分是它们不仅仅是文本文件。它们是包含代理可以发现、探索和操作的脚本、资产、数据等的文件夹。</p><p class="prose-paragraph">在 Claude Code 中，技能还具有多种配置选项，包括注册动态钩子。</p><p class="prose-paragraph">我们发现 Claude Code 中的一些最有趣的技能创造性地使用了这些配置选项和文件夹结构。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-03">
+              <div class="chapter-number">03</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Types of Skills</p>
+                <h2>技能类型</h2>
+                <p class="prose-paragraph">在对我们所有的技能进行分类后，我们注意到它们分为几个重复出现的类别。最好的技能可以完美地融入其中；更令人困惑的是跨越几个。这不是一个明确的列表，但它是一个很好的方式来思考您是否遗漏了组织内部的任何内容。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HDlvMmubEAIzF-N.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2033949937936085378/x-2033778969078861826.jpg" alt="" loading="lazy" decoding="async" width="1440" height="800"></a></div></div></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-04">
+              <div class="chapter-number">04</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">1. Library &amp; API Reference</p>
+                <h2>1. 库和 API 参考</h2>
+                <p class="prose-paragraph">解释如何正确使用库、CLI 或 SDK 的技能。这些可能是Claude Code有时遇到问题的内部库或公共库。这些技能通常包括一个参考代码片段文件夹和Claude在编写脚本时要避免的陷阱列表。</p><p class="prose-paragraph">示例：</p><ul class="content-list"><li>billing-lib — 您的内部计费库：边缘情况、footgun 等。</li><li>Internal-platform-cli — 内部 CLI 包装器的每个子命令以及有关何时使用它们的示例</li><li>前端设计 — 让 Claude 更擅长你的设计系统</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-05">
+              <div class="chapter-number">05</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">2. Product Verification</p>
+                <h2>2. 产品验证</h2>
+                <p class="prose-paragraph">描述如何测试或验证代码是否正常工作的技能。它们通常与 playwright、tmux 等外部工具配合使用来进行验证。</p><p class="prose-paragraph">验证技能对于确保Claude的输出正确非常有用。让工程师花一周的时间来提高您的验证技能是值得的。</p><p class="prose-paragraph">考虑一些技术，例如让 Claude 录制其输出的视频，以便您可以准确地看到它测试的内容，或者在每个步骤中对状态强制执行编程断言。这些通常是通过在技能中包含各种脚本来完成的。</p><p class="prose-paragraph">示例：</p><ul class="content-list"><li>signup-flow-driver — 在无头浏览器中通过注册 → 电子邮件验证 → 登录运行，并带有用于在每个步骤断言状态的钩子</li><li>checkout-verifier — 使用 Stripe 测试卡驱动结帐 UI，验证发票实际上处于正确状态</li><li>tmux-cli-driver — 用于交互式 CLI 测试，您要验证的内容需要 TTY</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-06">
+              <div class="chapter-number">06</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">3. Data Fetching &amp; Analysis</p>
+                <h2>3. 数据获取与分析</h2>
+                <p class="prose-paragraph">连接到数据和监控堆栈的技能。这些技能可能包括使用凭据、特定仪表板 ID 等获取数据的库，以及有关常见工作流程或获取数据的方法的说明。</p><p class="prose-paragraph">示例：</p><ul class="content-list"><li>funnel-query —“我要加入哪些活动才能看到注册 → 激活 → 付费”加上实际具有规范 user_id 的表</li><li>队列比较 — 比较两个队列的保留或转化，标记统计上显着的增量，链接到细分定义</li><li>grafana — 数据源 UID、集群名称、问题 → 仪表板查找表</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-07">
+              <div class="chapter-number">07</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">4. Business Process &amp; Team Automation</p>
+                <h2>4. 业务流程和团队自动化</h2>
+                <p class="prose-paragraph">将重复工作流程自动化为一个命令的技能。这些技能通常是相当简单的指令，但可能对其他技能或 MCP 有更复杂的依赖关系。对于这些技能，将以前的结果保存在日志文件中可以帮助模型保持一致并反映以前的工作流执行情况。</p><p class="prose-paragraph">示例：</p><ul class="content-list"><li>Standup-post — 聚合您的票务跟踪器、GitHub 活动和之前的 Slack → 格式的 Standup，仅增量</li><li>create-&lt;ticket-system&gt;-ticket — 强制实施架构（有效枚举值、必填字段）以及创建后工作流程（ping 审阅者、Slack 中的链接）</li><li>week-recap — 合并 PR + 已关闭票证 + 部署 → 格式的回顾帖子</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-08">
+              <div class="chapter-number">08</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">5. Code Scaffolding &amp; Templates</p>
+                <h2>5. 代码scaffolding和模板</h2>
+                <p class="prose-paragraph">为代码库中的特定功能生成框架样板的技能。您可以将这些技能与可编写的脚本结合起来。当您的 scaffolding 具有无法完全通过代码满足的自然语言要求时，它们特别有用。</p><p class="prose-paragraph">示例：</p><ul class="content-list"><li>new-&lt;framework&gt;-workflow — 使用您的注释构建新的服务/工作流程/处理程序</li><li>new-migration — 您的迁移文件模板以及常见问题</li><li>create-app — 新的内部应用程序，带有您的身份验证、日志记录和预连接的部署配置</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-09">
+              <div class="chapter-number">09</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">6. Code Quality &amp; Review</p>
+                <h2>6. 代码质量和审查</h2>
+                <p class="prose-paragraph">加强组织内部代码质量并帮助审查代码的技能。这些可以包括确定性脚本或工具以实现最大的稳健性。您可能希望作为挂钩的一部分或在 GitHub Action 内部自动运行这些技能。</p><ul class="content-list"><li>对抗性审查——产生一个新视角的子代理来进行批评、实施修复、迭代，直到发现结果变得挑剔</li><li>code-style — 强制执行代码风格，特别是 Claude 默认情况下做得不好的风格。</li><li>测试实践——关于如何编写测试和测试内容的说明。</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-10">
+              <div class="chapter-number">10</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">7. CI/CD &amp; Deployment</p>
+                <h2>7. CI/CD 和部署</h2>
+                <p class="prose-paragraph">帮助您在代码库中获取、推送和部署代码的技能。这些技能可能会参考其他技能来收集数据。</p><p class="prose-paragraph">示例：</p><ul class="content-list"><li>babysit-pr — 监控 PR → 重试片状 CI → 解决合并冲突 → 启用自动合并</li><li>deploy-&lt;service&gt; — 构建 → 烟雾测试 → 渐进流量 rollout 与错误率比较 → 回归自动回滚</li><li>cherry-pick-prod — 独立的工作树 →cherry-pick → 冲突解决 → PR 与模板</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-11">
+              <div class="chapter-number">11</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">8. Runbooks</p>
+                <h2>8. 操作手册</h2>
+                <p class="prose-paragraph">获取症状（例如 Slack 线程、警报或错误签名）、进行多工具调查并生成结构化报告的技能。</p><p class="prose-paragraph">示例：</p><ul class="content-list"><li>&lt;service&gt;-debugging — 映射最高流量服务的症状 → 工具 → 查询模式</li><li>oncall-runner — 获取警报 → 检查常见嫌疑点 → 格式化结果</li><li>log-correlator — 给定请求 ID，从可能接触过它的每个系统中提取匹配的日志</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-12">
+              <div class="chapter-number">12</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">9. Infrastructure Operations</p>
+                <h2>9. 基础设施运营</h2>
+                <p class="prose-paragraph">执行日常维护和操作程序的技能——其中一些涉及受益于护栏的破坏性行为。这些使工程师能够更轻松地遵循关键操作中的最佳实践。</p><p class="prose-paragraph">示例：</p><ul class="content-list"><li>&lt;resource&gt;-orphans — 查找孤立的 pod/卷 → 发布到 Slack → 浸泡期 → 用户确认 → 级联清理</li><li>依赖管理 — 您组织的依赖批准工作流程</li><li>成本调查——“为什么我们的存储/出口账单会因特定存储桶和查询模式而激增”</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-13">
+              <div class="chapter-number">13</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Tips for Making Skills</p>
+                <h2>制作技巧技巧</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HDoKg58bEAAL1bw.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2033949937936085378/x-2033949742137544704.jpg" alt="" loading="lazy" decoding="async" width="1440" height="560"></a></div></div></figure><p class="prose-paragraph">一旦你决定了制作的技巧，你该如何写呢？这些是我们发现的一些最佳实践、提示和技巧。</p><p class="prose-paragraph">我们最近还发布了 Skill Creator，以便更轻松地在 Claude Code 中创建技能。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-14">
+              <div class="chapter-number">14</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Don’t State the Obvious</p>
+                <h2>不要陈述显而易见的事情</h2>
+                <p class="prose-paragraph">Claude Code 对你的代码库了解很多，Claude 对编码也了解很多，包括很多默认意见。如果您要发布的技能主要与知识有关，请尝试重点关注使Claude摆脱正常思维方式的信息。</p><p class="prose-paragraph">前端设计技巧就是一个很好的例子——它是由 Anthropic 的一位工程师通过与客户迭代改进 Claude 的设计品味而构建的，避免了 Inter 字体和紫色渐变等经典图案。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-15">
+              <div class="chapter-number">15</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Build a Gotchas Section</p>
+                <h2>建立一个陷阱部分</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HDlwEG1bEAUdmcV.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2033949937936085378/x-2033779922590961669.jpg" alt="" loading="lazy" decoding="async" width="1640" height="720"></a></div></div></figure><p class="prose-paragraph">任何技能中最重要的内容就是“陷阱”部分。这些部分应该根据Claude在使用你的技能时遇到的常见故障点构建。理想情况下，您将随着时间的推移更新您的技能以捕获这些陷阱。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-16">
+              <div class="chapter-number">16</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Use the File System &amp; Progressive Disclosure</p>
+                <h2>使用文件系统和渐进式披露</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HDlwhSjbEAIJSc9.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2033949937936085378/x-2033780423952896002.jpg" alt="" loading="lazy" decoding="async" width="1640" height="760"></a></div></div></figure><p class="prose-paragraph">正如我们之前所说，技能是一个文件夹，而不仅仅是一个 Markdown 文件。您应该将整个文件系统视为一种 上下文工程 和渐进公开的形式。告诉Claude你的技能有哪些文件，它会在适当的时候读取它们。</p><p class="prose-paragraph">渐进式披露的最简单形式是指向其他 Markdown 文件供 Claude 使用。例如，您可以将详细的函数签名和使用示例拆分到references/api.md中。</p><p class="prose-paragraph">另一个例子：如果您的最终输出是一个 markdown 文件，您可能会在 asset/ 中包含一个模板文件以供复制和使用。</p><p class="prose-paragraph">您可以拥有参考资料、脚本、示例等的文件夹，这有助于 Claude 更有效地工作。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-17">
+              <div class="chapter-number">17</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Avoid Railroading Claude</p>
+                <h2>避免铁路Claude</h2>
+                <p class="prose-paragraph">Claude通常会尝试遵守您的指示，并且由于技能可以重复使用，因此您需要小心不要在指示中过于具体。为Claude提供其所需的信息，但赋予其适应情况的灵活性。例如：</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HDlwurvbEAM5ZNu.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2033949937936085378/x-2033780654052413443.jpg" alt="" loading="lazy" decoding="async" width="1440" height="660"></a></div></div></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-18">
+              <div class="chapter-number">18</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Think through the Setup</p>
+                <h2>仔细考虑设置</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HDlw1mYbEAY-Bul.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2033949937936085378/x-2033780772872851462.jpg" alt="" loading="lazy" decoding="async" width="1440" height="840"></a></div></div></figure><p class="prose-paragraph">某些技能可能需要根据用户的上下文进行设置。例如，如果您正在制作一项技能，将您的站立演讲发布到 Slack，您可能希望 Claude 询问将其发布到哪个 Slack 频道。</p><p class="prose-paragraph">执行此操作的一个好模式是将这些设置信息存储在技能目录中的 config.json 文件中，如上面的示例。如果未设置配置，代理可以向用户询问信息。</p><p class="prose-paragraph">如果您希望代理提出结构化的多项选择问题，您可以指示 Claude 使用 AskUserQuestion 工具。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-19">
+              <div class="chapter-number">19</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">The Description Field Is For the Model</p>
+                <h2>描述字段适用于型号</h2>
+                <p class="prose-paragraph">当 Claude Code 开始会话时，它会构建每个可用技能及其描述的列表。Claude扫描此列表来决定“是否有适合此请求的技能？”这意味着描述字段不是摘要 - 它是对何时触发此 PR 的描述。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HDlw5ULbEAQOqtJ.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2033949937936085378/x-2033780836705964036.jpg" alt="" loading="lazy" decoding="async" width="1640" height="460"></a></div></div></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-20">
+              <div class="chapter-number">20</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Memory &amp; Storing Data</p>
+                <h2>内存和存储数据</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HDoImh1bEAU-mMI.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2033949937936085378/x-2033947639721693189.jpg" alt="" loading="lazy" decoding="async" width="1440" height="580"></a></div></div></figure><p class="prose-paragraph">有些技能可以通过在其中存储数据来包括某种形式的记忆。您可以将数据存储在任何简单的数据中，例如仅附加文本日志文件或 JSON 文件，或者复杂的 SQLite 数据库。</p><p class="prose-paragraph">例如，站立帖子技能可能会在其编写的每一篇帖子中保留一个站立日志，这意味着下次运行它时，Claude会读取其自己的历史记录，并可以说出自昨天以来发生了什么变化。</p><p class="prose-paragraph">当您升级技能时，存储在技能目录中的数据可能会被删除，因此您应该将其存储在稳定的文件夹中，从今天开始，我们为每个插件提供“${CLAUDE_PLUGIN_DATA}”作为存储数据的稳定文件夹。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-21">
+              <div class="chapter-number">21</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Store Scripts &amp; Generate Code</p>
+                <h2>存储脚本并生成代码</h2>
+                <p class="prose-paragraph">代码是Claude可以提供的最强大的工具之一。给 Claude 脚本和库让 Claude 轮流进行组合，决定下一步做什么，而不是重建样板。</p><p class="prose-paragraph">例如，在您的数据科学技能中，您可能有一个函数库来从事件源获取数据。为了让 Claude 进行复杂的分析，您可以为其提供一组辅助函数，如下所示：</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HDlxbtkbkAAOse7.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2033949937936085378/x-2033781427637293056.jpg" alt="" loading="lazy" decoding="async" width="1440" height="760"></a></div></div></figure><p class="prose-paragraph">然后，Claude 可以动态生成脚本来编写此功能，以便对“星期二发生了什么？”等提示进行更高级的分析。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HDlxfEIb0AA2E7l.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2033949937936085378/x-2033781485233491968.jpg" alt="" loading="lazy" decoding="async" width="1440" height="540"></a></div></div></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-22">
+              <div class="chapter-number">22</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">On Demand Hooks</p>
+                <h2>按需挂钩</h2>
+                <p class="prose-paragraph">技能可以包括仅在调用技能时激活的挂钩，并在会话期间持续有效。将其用于您不想一直运行但有时非常有用的更固执己见的挂钩。</p><p class="prose-paragraph">例如：</p><ul class="content-list"><li>/careful — 通过 Bash 上的 PreToolUse 匹配器阻止 rm -rf、DROP TABLE、force-push、kubectl 删除。只有当你知道你正在触摸产品时你才需要这个——让它一直开着会让你发疯</li><li>/freeze — 阻止任何不在特定目录中的编辑/写入。有用的</li><li>调试时：“我想添加日志，但我总是不小心‘修复’不相关的日志</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-23">
+              <div class="chapter-number">23</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Distributing Skills</p>
+                <h2>分配技能</h2>
+                <p class="prose-paragraph">技能的最大好处之一是您可以与团队的其他成员分享它们。</p><p class="prose-paragraph">您可以通过两种方式与他人分享技能：</p><ul class="content-list"><li>将您的技能检查到您的存储库中（在 ./.claude/skills 下）</li><li>制作一个插件并拥有一个Claude Code插件市场，用户可以在其中上传和安装插件（在此处阅读更多文档）</li></ul><p class="prose-paragraph">对于在相对较少的存储库中工作的较小团队，将您的技能检查到存储库中效果很好。但签入的每项技能也会为模型的上下文添加一点内容。随着规模的扩大，内部插件市场允许您分发技能并让您的团队决定安装哪些技能。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-24">
+              <div class="chapter-number">24</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Managing a Marketplace</p>
+                <h2>管理市场</h2>
+                <p class="prose-paragraph">您如何决定哪些技能进入市场？人们如何提交它们？</p><p class="prose-paragraph">我们没有一个集中的团队来做决定；相反，我们尝试有机地找到最有用的技能。如果您希望人们尝试一项技能，您可以将其上传到 GitHub 中的沙箱文件夹，并在 Slack 或其他论坛中向人们推荐它。</p><p class="prose-paragraph">一旦一项技能受到关注（这由技能所有者决定），他们就可以发布 PR 将其推向市场。</p><p class="prose-paragraph">需要注意的是，很容易创造出糟糕或多余的技能，因此确保在发布之前有某种管理方法很重要。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-25">
+              <div class="chapter-number">25</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Composing Skills</p>
+                <h2>作曲技巧</h2>
+                <p class="prose-paragraph">您可能想要拥有相互依赖的技能。例如，您可能拥有用于上传文件的文件上传技能，以及用于生成 CSV 并上传的 CSV 生成技能。这种依赖关系管理尚未原生内置到市场或技能中，但您可以仅按名称引用其他技能，并且如果安装了它们，模型将调用它们。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-26">
+              <div class="chapter-number">26</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Measuring Skills</p>
+                <h2>测量技巧</h2>
+                <p class="prose-paragraph">为了了解技能的使用情况，我们使用 PreToolUse 挂钩来记录公司内的技能使用情况（此处为示例代码）。这意味着我们可以找到受欢迎的技能或与我们的预期相比不太触发的技能。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-27">
+              <div class="chapter-number">27</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Conclusion</p>
+                <h2>结论</h2>
+                <p class="prose-paragraph">对于客服人员来说，技能是非常强大、灵活的工具，但现在还为时过早，我们都在研究如何最好地使用它们。</p><p class="prose-paragraph">将此更多地视为我们已经看到的有用技巧的一个抓包，而不是一个明确的指南。了解技能的最好方法是开始、尝试并看看什么对你有用。我们的大部分内容都是从几行代码和一个陷阱开始的，随着Claude遇到新的边缘情况，人们不断添加它们，所以变得更好。</p><p class="prose-paragraph">我希望这对您有所帮助，如果您有任何疑问，请告诉我。</p>
+              </div>
+            </section>
+            
+      </article>
+    </section>
+    </main>
+  <footer class="site-footer">
+    <p>Longform Daily · Notes filed by publication date.</p>
+  </footer>
+</body>
+</html>

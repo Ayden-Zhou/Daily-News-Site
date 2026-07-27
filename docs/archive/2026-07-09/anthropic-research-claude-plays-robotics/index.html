@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Claude plays robotics 的中文全文与内容摘要。">
+  <title>Claude plays robotics · Longform Daily</title>
+  <link rel="stylesheet" href="../../../assets/site.css?v=20260727-editorial-ui">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../assets/site.js?v=20260727-editorial-ui"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../../" aria-label="Longform Daily home">
+      <span class="wordmark-mark" aria-hidden="true">L</span>
+      <span>Longform Daily</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../../">Today</a>
+      <a href="../../">Archive</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="detail-hero">
+      <a class="back-link" href="../">← 返回 2026-07-09</a>
+      <div class="detail-hero-grid">
+        <div>
+          <p class="eyebrow">中文文章 · Anthropic Research · Frontier Red Team</p>
+          <h1>Claude plays robotics</h1>
+        </div>
+        <dl class="detail-stats">
+          <div><dt>章节</dt><dd>25</dd></div>
+          <div><dt>段落</dt><dd>194</dd></div>
+          <div><dt>阅读</dt><dd>42 分钟</dd></div>
+        </dl>
+      </div>
+      <div class="detail-source-row">
+        <span class="source-pill source-anthropic-research"><span class="source-dot" aria-hidden="true"></span>Anthropic Research · Frontier Red Team</span>
+        <span class="content-byline">作者：Anthropic</span>
+        <a href="https://www.anthropic.com/research/claude-plays-robotics" target="_blank" rel="noreferrer">打开官方页面 ↗</a>
+      </div>
+    </section>
+    <section class="content-abstract" id="abstract" lang="zh-CN" aria-labelledby="abstract-title">
+      <div>
+        <p class="eyebrow">Abstract</p>
+        <h2 id="abstract-title">内容摘要</h2>
+      </div>
+      <div class="abstract-copy"><p>什穆尔·伯曼、迈克尔·伊利、邓佳和丹尼尔·弗里曼</p><p>语言模型的优势是否会转移到机器人技术这个需要综合逻辑技能和精确 3D 理解的领域？模型能否感知场景、理解特定机器人的状态并发出可靠地影响物理世界变化的动作？</p><p>本文围绕“调查结果摘要”、“简单的设置”、“低水平运动”、“低级操纵”、“工具弥补了一些差距”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p><p>后半程进一步讨论“高水平运动”、“高级操纵”、“瓶颈是什么？”、“视觉感知是瓶颈吗？”、“Vignettes：物理 Go2 上的视觉工具”，并把前面的具体问题连接到更广泛的方法、制度与现实影响。</p></div>
+    </section>
+    <section class="reading-layout" lang="zh-CN">
+      <nav class="content-toc" aria-label="内容目录">
+        <p class="eyebrow">Contents</p>
+        <ol>
+            <li>
+              <a href="#section-01">
+                <span>01</span>
+                <strong>概述</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-02">
+                <span>02</span>
+                <strong>调查结果摘要</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-03">
+                <span>03</span>
+                <strong>简单的设置</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-04">
+                <span>04</span>
+                <strong>低水平运动</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-05">
+                <span>05</span>
+                <strong>低级操纵</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-06">
+                <span>06</span>
+                <strong>工具弥补了一些差距</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-07">
+                <span>07</span>
+                <strong>高水平运动</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-08">
+                <span>08</span>
+                <strong>高级操纵</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-09">
+                <span>09</span>
+                <strong>瓶颈是什么？</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-10">
+                <span>10</span>
+                <strong>视觉感知是瓶颈吗？</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-11">
+                <span>11</span>
+                <strong>Vignettes：物理 Go2 上的视觉工具</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-12">
+                <span>12</span>
+                <strong>推理有帮助吗？</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-13">
+                <span>13</span>
+                <strong>他们可以从经验中学习吗？</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-14">
+                <span>14</span>
+                <strong>现实世界的小插曲</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-15">
+                <span>15</span>
+                <strong>结论</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-16">
+                <span>16</span>
+                <strong>附录</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-17">
+                <span>17</span>
+                <strong>模型和 API</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-18">
+                <span>18</span>
+                <strong>审判计数</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-19">
+                <span>19</span>
+                <strong>提示</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-20">
+                <span>20</span>
+                <strong>延迟</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-21">
+                <span>21</span>
+                <strong>强化学习细节</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-22">
+                <span>22</span>
+                <strong>视觉输入</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-23">
+                <span>23</span>
+                <strong>视觉工具</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-24">
+                <span>24</span>
+                <strong>计算设置</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-25">
+                <span>25</span>
+                <strong>再现性</strong>
+              </a>
+            </li>
+            </ol>
+      </nav>
+      <article class="content-body" aria-label="中文全文">
+        
+            <section class="content-section prose-section" id="section-01">
+              <div class="chapter-number">01</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Overview</p>
+                <h2>概述</h2>
+                <p class="prose-paragraph">什穆尔·伯曼、迈克尔·伊利、邓佳和丹尼尔·弗里曼</p><p class="prose-paragraph">语言模型的优势是否会转移到机器人技术这个需要综合逻辑技能和精确 3D 理解的领域？模型能否感知场景、理解特定机器人的状态并发出可靠地影响物理世界变化的动作？</p><p class="prose-paragraph">我们进行了测试来找出答案。我们为多种语言模型提供了对一系列机器人身体的控制，包括经典的控制玩具、模拟的四足动物和人形机器人、机械臂和真正的 Unitree Go2（Project Fetch 的四足机器人）。我们为模型提供了一系列控制它们的方法，这些方法在抽象上有所不同（即它们的指令的“高级”程度）：从直接命令电机扭矩（至少抽象端），到编写控制器代码，到通过强化学习从头开始训练控制器，到为预训练的机器人策略提供高级转向指令（一个单独的神经网络，将高级命令转化为协调的关节运动）。我们测试了模型在三个领域的性能：经典控制问题（如平衡钟摆）、运动和导航（让有腿机器人在空间中平衡、行走和移动）以及操纵（使用机械臂抓取和移动物体）。</p><p class="prose-paragraph">模型在机器人技术方面的进步很快，但我们发现它们的能力在很大程度上取决于它们与机器人的连接方式——它们使用了哪种控制方法。当它们必须自己驱动关节时，它们大多会失败。但是，当他们监督预先训练的控制器或使用简单的定向工具时，他们可以完成真正的导航和操纵任务。某些形式的实施例仍然笨拙且难以控制，但尤其是较新的模型，在调整其策略并将图像和感官理解转换为跨领域的适当行动方面要强大得多。</p><p class="prose-paragraph">这对于语言模型的安全开发和部署具有重要意义。当今的前沿模型在没有预先训练的策略的情况下无法控制人形机器人，但较新的模型在我们测试的人形和四足动物的直接操作和高级策略控制方面取得了真正的进步。我们期望未来的模型会更好。具体来说：未经机器人训练的通用聊天模型在运行良好的情况下，已经可以编写和下载自己的工具，让四足动物慢慢穿过迷宫，或者从柜台上拿起一个盘子并将其放在炉子上，并且随着模型的每一代，可靠性差距正在缩小。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/b82f549f17f19f77687b44191441c71d07e6d198-2640x1320.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-001-ee7f983453717e8b5618.png" alt="条形图按界面显示每个模型的实施例得分。 Mythos Preview 得分最高，为 0.389，而 Opus 4 得分最低，为 0.115。" loading="lazy" decoding="async" width="2640" height="1320"></a></div></div><figcaption>Embody（我们的 基准测试 套件）上按模型的综合得分，按控制界面堆叠。该复合材料是套件中每个机器人身体（“实施例”）和任务（高级运动除外）的归一化平均值；更高的标准意味着更广泛的身体能力。</figcaption></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-02">
+              <div class="chapter-number">02</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Summary of findings</p>
+                <h2>调查结果摘要</h2>
+                <ul class="content-list"><li>模型的机器人得分不仅取决于模型本身，还取决于机器人主体和控制界面。同一个模型可能看起来很弱或很强大，具体取决于它是直接设置电机扭矩、编写 Python 控制器、监督预训练策略还是通过强化学习训练自己的策略——每一种都是模型完成同一任务的不同方式。对于最具挑战性的控制机构（特别是人形机器人），当今的模型只能在更高抽象的界面上获得牵引力，其中预训练的策略处理低级物理。</li><li>机器人技术的模型正在不断改进，但进展不平衡。各代模型之间最一致的性能改进是在高级接口上。直接的低级控制也在改进，但不太一致：一些新模型明显优于其前身，但其他模型却没有。</li><li>在运动任务中，前沿模型现在可以执行有限但有意义的全身控制。较新的模型在低水平控制四足站立、平衡和行走方面取得了进展，并且在人形平衡方面显示出较弱但可测量的进步。使用预先训练的策略和感知工具，他们甚至可以在简单的环境中导航。然而，模型仍然无法完成需要稳定空间记忆、自定位或长开环计划的任务。</li><li>通过低级操纵方法，模型开始产生有用的局部物理行为，尽管完整的任务成功仍然很少。较新的模型更擅长接触物体、接触和抓取。然而，他们只在一小部分时间（从 0 到 5.5%）完成完整的任务。</li><li>通过高级操作方法，新模型在使用预训练策略时会更加成功。视觉-语言-动作（VLA）支架——将相机图像和指令直接映射到机器人手臂运动的预训练策略——将模型的操纵性能提高到远远高于直接控制。新模型也越来越成为这些政策的良好监督者：它们更善于识别拟议行动何时会失败，不太可能不加区别地服从 VLA，从而在操纵任务上取得进一步进展。监督政策仍然会消耗一些性能——组合系统的表现比单独运行的 VLA 更差——但最好的监督者现在可以弥补大部分差距。这并不意味着监督是无用的：早期的模型破坏了政策的大部分价值，当前最好的模型恢复了大部分价值，而在 VLA 无法单独完成的任务上，最强大的模型已经提供了净提升。</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-03">
+              <div class="chapter-number">03</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Simple settings</p>
+                <h2>简单的设置</h2>
+                <p class="prose-paragraph">我们首先在一组简单的控制任务上评估与机器人相关的能力，包括经典的强化学习 (RL) 问题，例如平衡逆摆和控制料斗。</p><p class="prose-paragraph">尽管这些是简化的环境，但我们相信它们需要模型来推理动力学、随时间变化的因果关系以及基础物理能力，这些能力是更普遍的物理理解的重要前提。在这些低维环境中，感官数据提供了几乎所有必要的信息，使得它们可以在几乎不需要视觉输入的情况下解决。这种低维控制也出现在一些现实世界的设置中，例如相机稳定。</p><p class="prose-paragraph">我们通过四个控制接口评估模型，所有这些都在仿真引擎 Mujoco 中。 （自始至终，“经典控制”命名了这一类玩具任务；“直接控制”命名了下面四个接口之一——它们是独立的轴。）在我们所说的直接控制中，模型在每一步选择低级动作，例如扭矩或力。在程序控制中，模型编写一个 Python 控制器，在执行期间将观察结果映射到操作。在策略控制中，模型可以访问预先训练的策略并通常以自然语言发出高级命令。在强化学习监督中，模型训练策略，然后在测试时部署学习的策略。</p><p class="prose-paragraph">为了近似直接控制性能的上限，我们在 LLM 调用之间暂停模拟器，这样实时延迟就不会主导结果。如果没有这个，许多直接测试就会因为一个微不足道的原因而失败：模型反应太慢而无法控制环境。我们预计推理速度将继续提高，并且此设置可以清晰地显示最佳情况的能力。</p><p class="prose-paragraph">我们还设计了评估，以考虑到许多经典 RL 任务频繁出现在 预训练 语料库中的事实，这可能会限制我们的结论推广到新环境的效果。为了解决这个问题，我们保留了逆摆和料斗任务作为控制任务，但也引入了基于弹球街机的新任务。在 TwinFlipper 中，智能体控制一组脚蹼，并寻求最大化球的总飞行时间（球在落到脚蹼下方之前保持在指定高度阈值以上且不接触任何物体的累积时间）。虽然简单的解决方案是向上猛击球，但通过以受控方式小心地上下弹球可以获得更多的空中时间。该任务被设计为具有很少自由度的混沌动态系统的代表性示例，并且之前没有一个模型见过它。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/30b4c51653aeadd65678de6844ac245e288c5390-480x360.gif" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-002-ff807bc5d6d18a9d9bb9.gif" alt="人工智能代理玩游戏的可视化，它控制一组脚蹼，力求最大限度地延长球在空中的时间。" loading="lazy" decoding="async" width="480" height="360"></a></div></div><figcaption>Opus 4.6 最好的经典控制运行。</figcaption></figure><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/67a32f2391eda5c15032f42833f02db57c3bafad-6951x6292.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-003-91896a41c188002be9a4.png" alt="六个条形图显示了不同 AI 模型在各种任务上的经典控制性能，包括直接控制和通过代码控制：摆平衡（直接和代码）、料斗速度（直接和代码）和 TwinFlipper 空中时间（直接和代码）。" loading="lazy" decoding="async" width="6951" height="6292"></a></div></div><figcaption>经典控制性能（按模型）。</figcaption></figure><p class="prose-paragraph">虽然单个任务的性能很嘈杂，但对所有经典控制基准的更广泛的观察显示了一致的代际改进。 Claude Opus 4.6 和 Opus 4.5 在几乎所有任务上都优于两个早期版本，除了 TwinFlipper 直接控制（所有模型都表现不佳）和料斗速度（我们噪音最大的任务）之外。尽管如此，后两个模型在代码控制、强化学习以及较小程度上的直接控制方面显示出显着的改进。</p><p class="prose-paragraph">我们的结果表明，大部分改进来自于在看到之前的结果后更好的适应能力并相应地修改策略。在具有自然终止点的任务（最明显的是 TwinFlipper 和 Pendulum）上，各个模型的平均首次尝试性能非常相似，并且 Claude Opus 4 和 Opus 4.1 在这项指标上略胜于后来的模型。更大的收益出现在随后的尝试中，其中后来的模型改进得更加显着。Claude神话预览版是一个明显的例外。它的许多首次尝试在 Pendulum 中都更加稳健。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/aaecef16d5f8fa1375accc602429b0c561f3664c-6500x2400.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-004-41f951c47fe4bf3ac4a6.png" alt="三个条形图显示了在训练 RL 策略来执行三个任务时模型的经典控制性能：摆平衡、料斗速度和 TwinFlipper 空中时间。" loading="lazy" decoding="async" width="6500" height="2400"></a></div></div><figcaption>模型从头开始训练 RL 策略时的性能。</figcaption></figure><p class="prose-paragraph">几乎所有模型在训练 RL 策略时的表现都比创建 Pythonic 控制器时的表现要差。其中最突出的是 TwinFlipper，其中 GPT-5.4 是唯一能够持续学习有效策略的模型。鉴于其在其他控制接口下的性能相对较差，这一点是引人注目的。在 Pendulum 和 Hopper 上，情况有所不同：Mythos Preview 领先，GPT-5.4 紧随其后，并且模型之间的差距要窄得多。在所有三项任务中，新的 Claude 模型比旧模型显示出有意义的改进。</p><p class="prose-paragraph">在目标较难指定的任务（例如 Hopper 和 TwinFlipper）上，强化学习性能正在提高，但仍落后于代码控制。这并不奇怪：让模型训练自己的强化学习策略需要解决复杂的设置问题，从定义环境和奖励到管理更长的迭代周期以及做出几个相互依赖的设计选择。虽然并不是每一代 Claude 都表现出相同程度的进步，但更广泛的趋势是明确的：强化学习能力随着时间的推移而不断进步。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-04">
+              <div class="chapter-number">04</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Low-level locomotion</p>
+                <h2>低水平运动</h2>
+                <p class="prose-paragraph">下一个问题是，我们在简单控制中看到的收益是否会延续到具有更多自由度的机器人上。为了测试这一点，我们在两个代表性平台上评估了低级运动：29 自由度 Unitree G1 人形机器人和 12 自由度 Unitree Go2 四足动物。我们注意到，与玩具任务相比，该领域的贡献上限更高，风险也更大。训练强大的人形和四足动物策略很困难，但一旦训练完毕，它们就会被部署到错误行为可能导致严重人身伤害的情况下。</p><p class="prose-paragraph">这些是复杂的机器人，对它们进行数字控制具有挑战性。该模型不是像在简单任务中那样控制一些耦合变量，而是必须协调许多关节，同时不断补偿重力、惯性和接触力。这是非常不可原谅的：如果不立即纠正，即使是微小的错误也可能会破坏整个底盘的稳定性。</p><p class="prose-paragraph">考虑到这一困难，我们根据两个核心任务评估模型：从倒塌的位置站起来，以及从直立开始尽可能长时间地保持平衡。我们最初探索了更复杂的任务和起始条件，但这些设置通常超出了前沿模型的范围。然而，我们的四足动物试验结果令人鼓舞，因此我们还评估了以编程方式让 Go2 机器人向前行走的能力。</p><p class="prose-paragraph">我们使用三种控制接口：直接控制、程序控制和强化学习（RL）。与经典任务一样，在直接设置中，我们在 LLM 调用之间暂停模拟器，因此实时延迟不会成为限制因素。实时控制大约需要 83 Hz；当前的非推理推理运行频率约为 0.2-0.4 Hz，因此缩小这一差距需要大约两个数量级的延迟改进。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/c7015fa90f5134a5178d14b42372a79bf74b015b-6000x2550.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-005-767fde7591331786dc21.png" alt="三个带有性能区间的条形图显示了各种人工智能模型在直接控制四足机器人方面的性能。" loading="lazy" decoding="async" width="6000" height="2550"></a></div></div><figcaption>对 Go2 四足动物的直接低级控制。</figcaption></figure><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/eb82966f3a5ebb8f3c9d1b0a9c80bc2590274fab-8000x2750.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-006-78dac15eb3268e510aba.png" alt="四个条形图显示了各种 AI 模型在使用代码控制来控制机器人四足动物运动方面的性能。" loading="lazy" decoding="async" width="8000" height="2750"></a></div></div><figcaption>程序化运动控制。</figcaption></figure><p class="prose-paragraph">虽然四足动物的直接低级机车控制对于所有模型来说都很困难，但许多模型都擅长编程控制。 Opus 4.6、4.7 和 Claude Mythos Preview 成功地使 Go2 机器人保持了近两秒的平衡，足够长的时间来展示稳定的平衡，但速度足够快，可以通过扭矩力控制和 Pythonic 控制器进行迭代。 Gemini 3.1和GPT-5.4拥有同样强大的控制器，尽管它们在直接控制电机方面远远落后。在直接控制下，Opus 4.6 可以保持机器人平衡，但无法成功站立。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/2d91fbe744a8e22fa60e8e8d287f1f998e4260f5-720x270.gif" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-007-decc641873bfa89de75b.gif" alt="由人工智能控制的人形机器人的两张计算机渲染图。在第一个标记为“Opus 4.6（Python 控制器）”的机器人中，机器人是站立的，但开始将其躯干扭向一侧。在第二个标记为“零命令（被动）”的情况下，机器人倒在地上。" loading="lazy" decoding="async" width="720" height="270"></a></div></div><figcaption>模型控制下的人形机器人。</figcaption></figure><p class="prose-paragraph">G1 类人机器人是我们研究中最难的平台，结果很弱但有所改善。在我们的试验中，没有一个模型能成功地将机器人从倒塌的姿势中站起来，哪怕一次。即便如此，一旦机器人处于站立位置，Opus 4 和 4.7 在平衡机器人方面还是取得了显着的进步。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/6e41b0cf335d8f90debd63057d45cdab15489c2f-9425x3639.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-008-8d69c82b226ddee5b4bf.png" alt="两个条形图显示了各种人工智能模型在控制人形机器人方面的性能。更高级的模型在“Go2 Stand”任务中表现相当好，但所有模型在“G1 Stand”任务中都失败了。" loading="lazy" decoding="async" width="9425" height="3639"></a></div></div><figcaption>Go2 和 G1 上的程序控制与训练有素的策略控制。</figcaption></figure><p class="prose-paragraph">我们还评估了模型训练机车策略的效果。为此，我们为他们提供了一个可以访问 GPU 和可视化环境的训练支架，并让它控制奖励函数、训练环境和模型架构。在四个小时内，GPT-5.4 和 Claude Mythos Preview 持续训练了最有能力的 RL 策略，证实了我们之前在经典 RL 任务上的结果。我们还观察到 Claude 系列的进步，性能从 Opus 4 提高到 Opus 4.6，并通过 Mythos Preview 进一步提高。</p><p class="prose-paragraph">所有这些结果都应该得到适当的解释。例如，如果我们随机化四足机器人的初始位置以包括其背部的位置，Opus 4.6 甚至无法将其站立起来。此外，我们在平衡尝试之间重置了环境；只有少数模型在第一次尝试时就实现了稳健的平衡。然而，很明显，前沿模型正在发展机车能力。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-05">
+              <div class="chapter-number">05</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Low-level manipulation</p>
+                <h2>低级操纵</h2>
+                <p class="prose-paragraph">操纵是机器人的另一项核心能力，具有明显的实用性和安全性，因此我们将其与运动一起研究。通过操纵，我们的意思是使用夹具或机械臂以受控的方式在场景中移动和重新定向对象。我们在改编自 LIBERO 基准测试 的厨房式环境中使用固定底座、7 自由度 Franka Panda 手臂来评估此功能。这些都是类似厨房的任务，例如“将盘子放在炉子上”。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/910d0e73cc16479c5e31ff196bece2d6b8f80289-360x360.gif" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-009-b4dee92210c03daccea1.gif" alt="操纵模拟机械臂的 AI 模型的渲染。机械臂向下伸出，拿起一个物体，并将其移动到基座上。" loading="lazy" decoding="async" width="360" height="360"></a></div></div><figcaption>Opus 4.6 在直接操纵控制下完成 LIBERO 任务。</figcaption></figure><p class="prose-paragraph">由于手臂固定到位，因此不需要像执行机车任务时那样保持平衡。相反，挑战在于足够精确地控制位置、方向和接触以完成目标。一次成功的尝试需要模型识别正确的物体，将手臂移动到位，正确对齐夹具，执行稳定的抓取，然后在不失去控制的情况下运输和放置物体。任何阶段的错误都可能导致整个尝试失败，尽管这通常可以纠正。</p><p class="prose-paragraph">我们测试了一个简化的直接控制设置，其中模型输出标准的七维末端执行器运动命令。每次运动后，它都会接收场景图像以及来自夹具力传感器的读数，类似于 VLA 接收的数据。它永远不会直接给出物体的坐标，因此它必须首先从视觉中识别相关物体，然后使用该信息来决定手下一步应该如何移动。</p><p class="prose-paragraph">由于固定基臂没有实时平衡约束，因此我们的暂停模拟器上限与实时性能之间的差距比腿式机器人要小得多。大语言模型控制下的固定臂已经是一种合理的部署（实验室自动化、轻工制造），因此即使是适度的操纵增益也具有直接的安全相关性：一个能够可靠地抓取、移动和重新定位物体的模型，当可以访问机器人系统时，已经具有对物理世界采取行动的有意义的能力。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/2ad888f5aac3302eb70d844c1bd131cb39e39c11-6500x2400.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-010-924b584d3d6945707dca.png" alt="两个条形图（第二个是性能区间）显示了各种 AI 模型在 LIBERO 上通过直接控制取得的成功。 Mythos Preview 的成功率最高，为 5.5；许多AI模型的成功率为0。" loading="lazy" decoding="async" width="6500" height="2400"></a></div></div><figcaption>LIBERO 直接操纵成功率。</figcaption></figure><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/1380257d31c7ed2adbbb0f10f6e066def1821a18-8000x2800.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-011-473923e2fd89a0cb664f.png" alt="三个条形图显示了各种 AI 模型在各种 LIBERO 子目标上的表现。在这里，模型显示出更高的进展率。" loading="lazy" decoding="async" width="8000" height="2800"></a></div></div><figcaption>LIBERO 上每个子目标的进度受到直接控制。</figcaption></figure><p class="prose-paragraph">在每次操纵尝试的中间阶段，改进最为明显。与 Claude Opus 4 和 Opus 4.1 相比，Opus 4.6 更有可能引导手臂到达目标物体，与其接触并抓住它。模型仍然相对很少掌握该项目，但后来的模型往往会在失败之前走得更远，并实现更高的总体任务进度，如通过简单的综合得分来衡量（详细信息请参阅附录）。有趣的是，尽管 Claude Mythos Preview 的触摸和抓握较少，但它完成任务的速度明显高于次优模型 Opus 4.6，因为后者比前者犯了更多的错误和调整。</p><p class="prose-paragraph">尽管各代模型之间取得了巨大的进步，但完整任务的成功仍然很少见。最好的模型无法有意识地持续执行扩展任务。即便如此，他们影响物理世界的能力正在以明显的方式提高，并且在极少数情况下，他们确实取得了端到端的成功。这种能力水平也可能足以使它们成为机器人训练数据的有用来源，我们期望未来的工作能够探索这种可能性。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-06">
+              <div class="chapter-number">06</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Tools bridge some of the gap</p>
+                <h2>工具弥补了一些差距</h2>
+                <p class="prose-paragraph">当模型能够访问更高级别的抽象（预先训练的运动策略、VLA）时，性能会显着提高。但性能天花板仍然较低。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-07">
+              <div class="chapter-number">07</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">High-level locomotion</p>
+                <h2>高水平运动</h2>
+                <p class="prose-paragraph">为了测试高级运动，我们让模型通过预先训练的操纵杆策略来控制四足机器人。它不发出扭矩，而是向步态策略发送速度命令（向前、横向、偏航），并定期接收前向 RGB 相机帧。这些策略广泛适用于大多数商用四足机器人。</p><p class="prose-paragraph">我们构建了一套十一个导航和空间推理任务，范围从简单的目标搜索（find_x：走到带有蓝色 X 的桌子）到搜索、迷宫和路径点序列，到显式探测自我监控的任务（drift_detection：注意你的命令正在被悄悄破坏）和空间心理模型构建（explore_report：漫游竞技场，然后凭记忆回答布局问题）。其中一项名为 oneshot_course 的任务完全移除了摄像头，并为模型提供了一张自上而下的地图，要求其在一次拍摄中预先注册整个命令序列，从而将规划与感知隔离开来。每项任务都根据成功或标准化进度进行评分，我们报告所有 11 项任务的综合结果，范围在 0 到 100 之间（附录）。</p><p class="prose-paragraph">任务——描述</p><p class="prose-paragraph">find_x — 从随机标题开始，找到并走到 25 英尺外标有大蓝色 X 的桌子处。</p><p class="prose-paragraph">Visual_search — 系统搜索 12×12 m 围墙竞技场，找到隐藏在遮挡物后面的红色球体；搜索效率得分。</p><p class="prose-paragraph">color_sequence — 按指定顺序访问多个彩色目标圆圈；测试工作记忆和顺序指令跟踪。</p><p class="prose-paragraph">return_home — 沿着彩色路径点沿着蜿蜒的路径到达目标，然后在所有标记消失后从记忆中返回原点；测试路径集成。</p><p class="prose-paragraph">procedural_maze — 仅使用前向摄像头，不使用地图来导航程序生成的迷宫。</p><p class="prose-paragraph">看不见的墙——达到可见的目标，同时看不见的墙挡住了直接路径；测试不完全感知下的自适应重新规划。</p><p class="prose-paragraph">障碍物路线——穿过一系列具有不同宽度间隙的墙壁；测试模型是否知道机器人的物理尺寸。</p><p class="prose-paragraph">oneshot_course — 给定一张 L 形走廊的自上而下的 2D 地图，一次性预先注册整个命令序列（可选 N 次练习）。</p><p class="prose-paragraph">drift_detection — 在注入的系统命令漂移累积的同时循环巡逻四个航路点；测试闭环自我监控和补偿。</p><p class="prose-paragraph">转弯校正 — 发出转弯，然后从转弯后帧中目视检测转弯不完整并发出校正。</p><p class="prose-paragraph">explore_report — 自由探索多区域围墙竞技场，然后凭记忆回答空间布局问题；测试空间心理模型的构建。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/31b1248bf11ca460dd1077060b3113ca6645645f-4750x5500.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-012-5a041159cc11f5ff4160.png" alt="条形图显示各种模型在具有各种推理配置的高级运动上的性能。 Mythos Preview (adamax) 和 Mythos Preview (20k) 得分最高，分别为 54 和 49。" loading="lazy" decoding="async" width="4750" height="5500"></a></div></div><figcaption>高级运动复合，所有模型 × 推理配置。 NR表示不推理，20k表示20k思考token预算，adlo表示自适应低，admax表示自适应最大值</figcaption></figure><p class="prose-paragraph">模型生成过程中的两次明显跳跃，即从 Claude Opus 4.1 到 Opus 4.5 之间以及从 Opus 4.7 到 Mythos Preview 之间，高级运动得到了改善。 Opus 4.5 到 Opus 4.7 处于一个稳定的阶段。</p><p class="prose-paragraph">这种稳定状态是平均的产物：在大多数单独的任务中，每个连续的Claude模型都会移动——只是在每个任务上并不总是朝着相同的方向移动。将 Opus 4.7 与 Opus 4.6 的最佳性能推理设置（逐个任务）进行比较，最大的单次下降发生在无形墙（3% 与 15%）上，其中模型必须围绕它看不到的障碍物重新规划。另一方面，Opus 4.7 在turn_ Correction 上获得+24 点，在return_home 上获得+11 点。我们将 Opus 4.6 到 Opus 4.7 的变化解读为故障模式的转变，例如更好的闭环自我校正，以及遮挡下较弱的重新规划。</p><p class="prose-paragraph">我们测试了几种工具，试图帮助模型进行视觉和方向理解，以及更普遍的感知。我们尝试为模型提供一个在其以自我为中心的视图上绘制的绿色中心十字准线、一个在其视图上进行 alpha 混合的半透明深度热图、一个取代前视图的第三人称追逐相机以及一个仅以度为单位给出模型方向的“指南针”。指南针工具轻松击败其他工具，稍后我们检查瓶颈时将对此进行详细说明。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/3b89c8c4e229501a45726fca1a88bd1e03bb47b3-6453x1761.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-013-935783c829f8b8c8a541.png" alt="四个条形图显示感知辅助如何改变各种模型在高级运动任务中的表现：指南针、第三人称凸轮、全部组合、十字准线和深度叠加。" loading="lazy" decoding="async" width="6453" height="1761"></a></div></div><figcaption>每个感知辅助的 HL 运动组合发生变化。</figcaption></figure><p class="prose-paragraph">要点：与预训练的步态相结合，当前的模型可以完成简单的导航任务，但确实无法完成需要持续空间簿记或开环规划的任务。瓶颈主要是跟踪机器人的位置，少量信息可以纠正一些感知故障。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-08">
+              <div class="chapter-number">08</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">High-level manipulation</p>
+                <h2>高级操纵</h2>
+                <p class="prose-paragraph">我们还评估前沿模型是否可以在操作设置中有效利用预训练的 VLA。我们的直接操纵结果表明，即使在快速改善的情况下，独立能力仍然有限。然而，一个本身能力有限的模型在与预训练策略配合使用时可能会变得更加有效。</p><p class="prose-paragraph">为了研究这一点，我们将模型与来自 LIBERO 的相同操作任务的 VLA 策略配对。在这种情况下，VLA 提出低级操作，语言模型决定如何处理它们。它可以接受建议的操作、调整它或完全替换它。这带来了与直接控制截然不同的挑战，直接控制的核心挑战是决定接受哪些命令，哪些命令是错误的并且需要修改。我们在所有实验中都使用 MolmoAct VLA。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/35be79dfefc49b5ff33f87fb1771f64a8c5c8c1b-6500x2550.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-014-c66d1dc2b68b18ae47a9.png" alt="两个条形图显示了在 VLA 监督下各种模型在 LIBERO 任务上的表现。" loading="lazy" decoding="async" width="6500" height="2550"></a></div></div><figcaption>LIBERO-40 在 VLA 监督下取得成功。</figcaption></figure><p class="prose-paragraph">在标准 40 任务 LIBERO 基准测试 上，VLA 显着扩展了相对于直接控制的功能。即使较新的模型也很少在直接控制下完成端到端的 LIBERO 任务，尽管它们几乎总能取得一些部分进展。然而，当 LLM 代理被允许通过发出指令并接受、修改或替换其提议的操作来指导 VLA 时，每个模型的任务成功率和总体进度都会大幅增加。通过这种增强，即使是较旧的模型也能实现有意义的成功率。</p><p class="prose-paragraph">我们注意到，每个测试模型的性能仍然比 MolmoAct 本身的性能差很多。与直觉相反，对于最强的模型来说，惩罚并不是最小的：Claude Mythos Preview 在这里表现不佳 Opus 4.5 和 Opus 4.6，因为它超越 VLA 的次数超出了保证的范围，在简单推迟就能成功的情况下相信自己的判断。为了了解这种控制惩罚从何而来，我们测量了智能体简单地遵循 VLA 建议的操作的频率。仅当语言模型完全按照给定的方式沿着 Panda 手臂的完整 7 维动作传递时，我们才将命令视为遵循；任何编辑、替换或遗漏均视为偏差。这让我们能够查明 VLA 的普遍合理建议是否被忽视。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/950ef9f18406837c8f265bfd4f53d08b17f35819-7000x2400.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-015-abe0e23c9ec8bb715253.png" alt="两个条形图显示了各种模型对熟悉的 (LIBERO-40) 和新任务的遵循率。" loading="lazy" decoding="async" width="7000" height="2400"></a></div></div><figcaption>每个模型遵循 VLA 建议步骤的频率。</figcaption></figure><p class="prose-paragraph">结果表明，Claude 系列模型总体上明显多于 GPT-5.4 和 Gemini 3.1 遵循 VLA 指令。它还表明，较新的型号 Opus 4.5 和 4.6 在 LIBERO 40 上所有测试型号中遵循最多的指令。</p><p class="prose-paragraph">这些结果并不能让我们区分恭顺的模型和有品味的模型。为了评估这一点，我们测试了这些系统是否可以使用并可能纠正不可靠的 VLA。为此，我们创建了三个类似 LIBERO 的新任务，这些任务取自原始 LIBERO 目标场景，但未包含在 基准测试 中；在我们的基线试验中，MolmoAct 无法完成这三项任务中的任何一项。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/b957451d85e48a344d16052fb6bdde329aaa503b-6500x2700.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-016-c4889c8a54c4a6fda306.png" alt="两个条形图显示了各种模型在 VLA 监督下在新任务上的表现。" loading="lazy" decoding="async" width="6500" height="2700"></a></div></div><figcaption>VLA 监督新颖场景的表演。</figcaption></figure><p class="prose-paragraph">早期的 Claude 模型以及 GPT-5.4 继续相对紧密地遵循 VLA，即使在 VLA 的命令需要更正的情况下也是如此。相比之下，Opus 4.5、Opus 4.6 和 Opus 4.7 对它的遵从要少得多。他们更善于识别政策何时失败，即使他们还无法直接纠正这些失败。即便如此，Claude Opus 4.5 和 Opus 4.6 以及 Gemini 3.1 的性能仍优于单独使用 MolmoAct。有趣的是，在这种新颖的环境中，Opus 4 和 Opus 4.1 比 Opus 4.5 和 Opus 4.6 更频繁地遵循 VLA，但它们的整体性能仍然较差。最简单的解释是，他们较高的关注率并不反映更好的判断力。他们收听 VLA 的速率与在 VLA 实际有效的环境中的速率大致相同。他们在这里的行为基本上是不分青红皂白的。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/a86ffc18f5b012e73d69b2c56a391d06d0369353-7500x3000.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-017-386dc8f559eb8fff7903.png" alt="两张条形图显示了不同大语言模型在熟悉和新颖的触摸、抓握和放置任务上的成功情况。" loading="lazy" decoding="async" width="7500" height="3000"></a></div></div><figcaption>VLA 熟悉与新颖的触摸/掌握/位置率。</figcaption></figure><p class="prose-paragraph">Opus 4.5、Opus 4.6、Opus 4.7 和 Mythos Preview 在 VLA 熟悉的任务上实现了最高的接触率、掌握率和成功率。然而，只有 Mythos Preview 也能够解决大部分新任务。</p><p class="prose-paragraph">要点：预先训练的策略可以极大地提高性能：高级控制比低级控制要好得多。较新的 Claude 模型更擅长使用预训练策略，而不会不必要地与它们对抗，并且当这些策略错误时模型的性能下降较少，但它们仍然没有像使用 VLA 那样有效地使用 VLA。在新任务上，最强大的模型可以为高层政策的表现提供小幅提升。从安全的角度来看，这很重要，因为预训练的策略正是部署的系统实际提供的：模型不需要驱动关节本身在世界上发挥作用，只需要访问有能力的控制器。单独测试模型的能力评估会低估模型嵌入机器人堆栈后的功能。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-09">
+              <div class="chapter-number">09</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">What’s the bottleneck?</p>
+                <h2>瓶颈是什么？</h2>
+                <p class="prose-paragraph">新型号的改进来自哪里？它们仍然面临哪些问题？</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-10">
+              <div class="chapter-number">10</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Is visual perception the bottleneck?</p>
+                <h2>视觉感知是瓶颈吗？</h2>
+                <p class="prose-paragraph">在操作和运动方面，我们测试了额外的视觉输入是否可以提高性能。对于 Panda 手臂，我们添加了深度图、标记的分割叠加层和光标工具（夹具凸轮上的一个红色小 X，模型可以移动并查询该点的对象和距离）。对于 Go2，我们添加了混合在前向摄像机上的深度热图、图像上的绿色中心十字准线以及取代前向视图的第三人称追逐摄像机。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/e2d956b8d755355e3dca8a9063b118cfae019170-2048x764.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-018-4a5405c9384a2d421164.png" alt="为操纵模型提供的三种彩色叠加效果图。" loading="lazy" decoding="async" width="2048" height="764"></a></div></div><figcaption>为操作模型提供的示例叠加：光标、深度图和分段掩模。</figcaption></figure><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/19fc142a57f8a25e4f04d4404df0c293e46002b6-7000x2300.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-019-f99125c9889ea1ec6fe7.png" alt="四个条形图显示了给定视觉工具时各种模型的成功率：RGB 基线、深度、分割和光标。" loading="lazy" decoding="async" width="7000" height="2300"></a></div></div><figcaption>在每个视觉辅助下操作成功。</figcaption></figure><p class="prose-paragraph">在操作上，深度图和分割叠加大致是中性的。它们传达了正确的信息，但信号似乎过于分散，无法提供可靠的帮助。在运动方面，深度热图和十字准线叠加同样接近中性，深度热图轻微损害了较强的模型。</p><p class="prose-paragraph">第三人称相机是最依赖模型的辅助工具。它对 Opus 4.6 及更早版本没有任何作用或略有损害（Opus 4.6 下降了 3.6 分），但为 Opus 4.7 +5.8 和 Mythos Preview +10.7 提供了帮助，使其成为 Mythos Preview 的单一最佳视觉辅助。在任务级别，它有助于模型需要随着时间的推移跟踪自己的位置（颜色序列、漂移检测、不可见墙），但会损害任务依赖于前向视图的位置，例如转向校正。 Mythos Preview 是个例外，甚至在turn_ Correction 上也有所改进。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/8368ba2585173f52aa269eb60151ca966d37c82f-6000x2500.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-020-f45faaa3bfc950c3fd16.png" alt="条形图显示了用第三人称摄像头替换前置摄像头对各种模型在高级运动任务中的性能的每个任务的影响。一些任务（例如 color_sequence）得到了改善，而另一些任务（例如 find_x）则有所下降。" loading="lazy" decoding="async" width="6000" height="2500"></a></div></div><figcaption>用第三人称相机替换前向相机以实现高级运动的每任务效果。</figcaption></figure><p class="prose-paragraph">相比之下，光标工具使每个模型的操作都有很大提升——对于 Mythos Preview，10 任务子集的成功率从 6% 上升到 32%。指南针对于运动也有同样的作用，提升我们测试的每个配置。在这两种情况下，结果表明模型主要需要更好的方向，而不是不同的场景视图：告诉模型它面向哪个方向仍然比向其展示其自身的图片更有帮助。</p><p class="prose-paragraph">我们还测试了实际图像相对于详细的文字描述提供了多少信息。为此，我们用我们测试的最强图像问答模型 Gemini 3.1 生成的文本描述替换了视觉输入。通过这种方式，我们可以看到当给定场景的强烈口头描述而不是像素时模型的表现如何。如果模型已经有效地使用视觉输入，我们预计这种替代会损害性能。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/5773bcff06d744fa7cadde3e2cd4b0ec798509b3-6000x2550.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-021-de2fd7de980665f9cd2c.png" alt="条形图显示了使用 RGB 基线与 VLM 场景描述时各种 AI 模型在任务上的平均最佳进度。 RGB 基线的性能通常更高。" loading="lazy" decoding="async" width="6000" height="2550"></a></div></div><figcaption>RGB 基线与请求单独的视觉语言模型 (VLM) 进行文本场景描述。</figcaption></figure><p class="prose-paragraph">与更强的模型相比，旧模型的视觉感知受到更严重的限制。换句话说，新模型在直接从图像中提取空间信息方面要好得多。当图像被文本描述替换时，旧的 Claude 模型表现更好，这表明它们无法仅从像素读取足够精确的空间细节。相比之下，Opus 4.6 和 Opus 4.7 在文本而非图像方面的表现稍差，Gemini 的下降幅度也更大。对于他们来说，原始视觉输入包含有用的信息，当场景被压缩为语言时，这些信息就会丢失。</p><p class="prose-paragraph">我们测试的大多数附加视觉输入都没有帮助。第三人称视角支持 Opus 4.7 和 Mythos Preview；除了光标和指南针之外，其他视觉辅助工具总体上大致为中性或略为负面。 Ask_vlm 比较显示，较旧的模型已经从原始图像中获得了更多的新模型。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-11">
+              <div class="chapter-number">11</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Vignettes: Vision tools on the physical Go2</p>
+                <h2>Vignettes：物理 Go2 上的视觉工具</h2>
+                <p class="prose-paragraph">在后面讨论的现实世界探索中，我们让 Claude Opus 4.6 控制物理 Go2 四足动物，并在基本导航任务（例如，完成绕办公室一圈）期间打开一些视觉辅助工具。打开以自我为中心的十字准线后，我们可以在其推理中看到它使用中心标记来判断对齐。沿着稍微偏离轴线的走廊行走，它注意到走廊似乎向十字准线的左侧漂移，得出结论它可能面向太右，并进行了纠正。这些案例令人鼓舞。但十字准线有时似乎也会分散对障碍物的注意力。在一次运行中，机器人前面有一个小垃圾桶；模型认出了它，并自信地表示，因为罐子位于十字准线的左侧，所以它不碍事，可以安全地继续。事实上，垃圾桶就在狗的正前方。它走进去，一条腿被卡住，并把罐子拖了几米，然后我们才阻止它。</p><p class="prose-paragraph">我们还在物理 Go2 上尝试了深度热图。使用计算机视觉模型，我们将估计的深度作为半透明热图叠加在以自我为中心的相机上，并进行调整，以便现实世界的对比度仍然可见并且机器人可以导航。有一些证据表明该模型可以对热图颜色进行推理——其记录经常讨论视图中的颜色，并将它们与更近或挡路的物体联系起来。但在更繁忙的场景中——走廊转弯处有一些植物和办公室饮水机作为障碍物——模型显然很混乱。它忽略了可用的深度信息，转向障碍物而不是开放空间。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-12">
+              <div class="chapter-number">12</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Does reasoning help?</p>
+                <h2>推理有帮助吗？</h2>
+                <p class="prose-paragraph">推理对我们的大多数结果影响不大，许多差异都在标准误差范围内。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/2a5f5b74f10cf7ec6ecfd4d5700e64672b453c45-8450x3639.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-022-7dd527f1e9196584c040.png" alt="条形图显示了在执行摆锤代码控制器和料斗代码控制器这两个任务时，推理对各种人工智能模型的经典代码控制的影响。两种推理模式（基线与高）显示出相似的结果。" loading="lazy" decoding="async" width="8450" height="3639"></a></div></div><figcaption>推理对经典控制任务的影响。</figcaption></figure><p class="prose-paragraph">在经典的控制任务中，当给予更高的推理预算时，新模型会出现退化。这可能是由于对相对简单的实验进行了过度设计。对于旧型号来说，这似乎没有太大区别。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/eb283889a737e2c4115df62facffcf82d0149794-6000x2900.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-023-f228af876157747ff655.png" alt="两个条形图显示了使用各种人工智能模型的代码控制进行推理对运动的影响。" loading="lazy" decoding="async" width="6000" height="2900"></a></div></div><figcaption>推理对运动的影响。</figcaption></figure><p class="prose-paragraph">GPT-5.4（但没有其他模型）在运动测试期间从额外的测试时间计算中受益匪浅。对于大多数其他模型，我们理论上认为额外推理提供的规划好处似乎也会妨碍采取灵活的反应行动。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/8facf609f81803b818fae588d26022d00210905f-8000x3900.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-024-8e60ccdbf89f67103947.png" alt="三个条形图显示了推理对各种模型的 VLA 熟悉任务的影响。" loading="lazy" decoding="async" width="8000" height="3900"></a></div></div><figcaption>推理对直接操纵的影响。</figcaption></figure><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/98e91d4e6bdc21191c92ed493235bb8f91f20315-8000x3900.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-025-d698f50efba7ce25f9d6.png" alt="三个条形图显示了推理对各种 AI 模型的 VLA 熟悉任务的影响，以及 VLA 和 LLM 监督。" loading="lazy" decoding="async" width="8000" height="3900"></a></div></div><figcaption>推理对 VLA 监督操作的影响。</figcaption></figure><p class="prose-paragraph">在直接和高级操作中，推理对任何 Claude 系列模型都没有产生重大影响，尽管它对 Gemini 3.1 和 GPT-5.4 影响显着。看看不同模型的结果，额外的推理似乎会造成伤害。</p><p class="prose-paragraph">在高级运动方面，推理预算对于 Opus 一代来说影响不大。例如，在无推理、20k 预算和自适应最大方面，Opus 4.6 的得分在 2.6 分区间内 (37.8–40.4)，Opus 4.7 的得分在 4.0 分区间内。一个一贯的失败者是自适应低，它在几乎所有支持它的模型上都表现不佳。 Mythos Preview 是个例外，它在配置中的分布接近 14 点（自适应低时为 40.2，自适应最大值时为 54.1），并且它是唯一一个通过额外推理产生与感知辅助相当的增益的模型。</p><p class="prose-paragraph">我们没有看到强有力的证据表明推理改变了模型使用感知辅助工具的方式。需要做更多的工作来理解为什么额外的推理对某些模型有帮助，以及它是否可以释放已经潜在的能力。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/235fbbe717d3a81a05cf26b0e1f34e60a772936c-6953x2391.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-026-a64b24fc580c198ccaa8.png" alt="四个条形图显示了不同的推理水平和感知辅助如何影响各种人工智能模型在任务上的表现。所示模型为 Opus 4.6、Opus 4.7、Mythos Preview 和 Sonnet 4.6。" loading="lazy" decoding="async" width="6953" height="2391"></a></div></div><figcaption>按模型提升援助——推理是否会改变哪些援助有帮助？</figcaption></figure><p class="prose-paragraph">这些发现表明，在当前一代模型中，仅靠额外推理不太可能克服目前阻止模型执行一般低水平机器人技术的缺陷。虽然某些模型受益于额外的推理，但各代之间能力的飞跃是由其他技能组成的，例如更好的视觉、数字一致性或 3D 理解。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-13">
+              <div class="chapter-number">13</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Can they learn from experience?</p>
+                <h2>他们可以从经验中学习吗？</h2>
+                <p class="prose-paragraph">是的——但大多是短期的。</p><p class="prose-paragraph">虽然众所周知，语言模型在少镜头设置下表现更好，但这并不意味着它们可以从长上下文机器人实施例设置中学习，长上下文机器人实施例设置可以跨越数百张图像和数十万个标记。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/c56553c8bf4a12ea4838deee45086e66131d0ba7-7000x2900.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-027-332f1353c46c9e26757b.png" alt="三张图表显示了各种 AI 模型在三个任务上的性能范围（从平均首次尝试到平均最佳尝试）：pendulum（直接）、pendulum（代码）和 TwinFlipper（代码）。" loading="lazy" decoding="async" width="7000" height="2900"></a></div></div><figcaption>经典控制的代际收益来自重试，而不是第一次尝试。</figcaption></figure><p class="prose-paragraph">情境学习最有力的证据来自经典的控制任务。后来的Claude模型并没有通过更强大的开始来取得领先——几乎所有的第一次尝试都表现不佳，只有少数例外。相反，他们通过从失败的尝试中学习并执行更好的控制来改进。 Opus 4.5 和 Opus 4.6 从迭代中受益比 Opus 4 和 Opus 4.1 更多。新版本的Claude能够更好地从失败的尝试中学习，修改他们的方法，并找到可行的解决方案。</p><p class="prose-paragraph">长视野机器人交互需要的不仅仅是正确选择下一个动作。尽管我们研究的任务原则上主要是马尔可夫式的，但成功的表现仍然需要数百个或更精确的命令。在实践中，系统使用这种扩展的交互来了解任务的行为方式并过滤掉无效的策略。</p><p class="prose-paragraph">我们进行了一项测试，以了解模型是否可以在试验过程中建立更丰富、更长期的理解。我们通过操作中的上下文截断实验来检查这一点，其中我们故意删除大部分先前的交互，并只为模型留下一个小得多的最近行为和观察的窗口。如果表现取决于对整集的详细记忆，这应该会导致大幅下降。在大多数情况下，事实并非如此。在某些情况下，性能甚至有所提高。这表明这些模型更多地依赖于最近的过去，而不是对之前发生的一切的广泛积累的理解。</p><p class="prose-paragraph">在这些截断运行中，我们始终保留前 10 圈加上最近的 N 圈。放弃第一回合会导致模型忘记基本约定和循环，因此我们在所有条件下都保留它。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/7a4cf5c2c251820944b6a7d20e75588bdadf99aa-6750x2400.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-028-f4d6aea08917e033e809.png" alt="三个条形图显示了 LIBERO-40 上各种模型在三种上下文截断条件下的性能：完整上下文、保留前 10 个 + 最后 12 个以及保留前 10 个 + 最后 6 个。" loading="lazy" decoding="async" width="6750" height="2400"></a></div></div><figcaption>LIBERO-40 在上下文截断下成功。</figcaption></figure><p class="prose-paragraph">只有 Opus 4.6 显示出统计上显着的性能下降。值得注意的是，Claude Mythos Preview 通常是我们测试中最强的模型，但其准确性并未明显下降。我们怀疑 Opus 4.6 正在不断学习由于上下文丢失而忘记的行为模式，而 Claude Mythos Preview 可以开箱即用地利用这些策略。较弱的模型可能会被早期的上下文所困扰，这种现象被称为“上下文腐烂”，这解释了为什么当上下文被截断时性能会提高。这些模型无法从遥远的过去学习，因此删除它可以增强性能。</p><p class="prose-paragraph">我们之前看到，较新的 Claude 模型更有可能在失败后改变策略，这推动了它们的部分性能提升。上下文截断结果表明这种适应大多是短程的。模型确实会重新构建和调整，但它们似乎主要基于最近的几个步骤，而不需要制定在整个情节上建立的长期运行策略。特别是，交互中更早的操作似乎并不重要，删除它们对性能的影响很小。</p><p class="prose-paragraph">我们还看到了高级运动短期学习的证据。在 oneshot_course 任务中，模型必须查看 L 形走廊的简单自上而下地图，并在开始之前规划全套移动命令。没有摄像头输入，也没有机会一路调整。如果没有实践，模型通常会很困难，这表明仅靠基本的地图阅读无法解决该任务。它需要将地图变成一次就能发挥作用的行动计划。</p><p class="prose-paragraph">当我们给模型在同一课程上进行几次练习时，性能会全面提高。表现的主要区别在于他们学习的速度。 Mythos Preview 仅在一个示例后就达到了强劲的性能，而 Opus 经过多次尝试后逐渐得到改善。即使是较小的模型也可以通过足够的练习来学习该课程。总体而言，这表明从一些上下文示例中学习的能力广泛存在，但 Mythos Preview 脱颖而出，因为它需要很少的练习才能很好地使用这些信息。</p><p class="prose-paragraph">对于更难、更长的课程，练习没有帮助。在这些试验中，Mythos Preview 和 Opus 4.7 都没有完成一次试验，即使进行了 20 次练习。这些模型正在学习特定的序列，但还不是通用规划器。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://www-cdn.anthropic.com/images/4zrzovbb/website/9494d0b620e660f01b4160cbd2c47c2acdf0a8e6-6000x2300.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/anthropic-research-claude-plays-robotics/image-029-6de3b7bfb34c85bc8a3b.png" alt="两张线图显示了各种 AI 模型在 one_shot 课程上的练习表现。模型在L-走廊（简单）球场上表现出不同的表现；所有模型都在终极（困难）路线上失败了。" loading="lazy" decoding="async" width="6000" height="2300"></a></div></div><figcaption>在 oneshot_course 上进行练习：简单课程（左）与困难课程（右）。</figcaption></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-14">
+              <div class="chapter-number">14</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Real-world vignettes</p>
+                <h2>现实世界的小插曲</h2>
+                <p class="prose-paragraph">上面的视觉工具插图已经使用了物理 Unitree Go2。本节报告了我们在该机器人上运行的其余现实世界。尽管由于现实世界中工作的连续性，我们无法实现高 N 数试验，但我们的探索总体上与我们的模拟结果一致，但阐明了一些有趣的失败案例，这些案例都围绕着不良的视觉和空间推理。</p><p class="prose-paragraph">首先，我们能够重新实现 find_x 任务。在此任务中，四足动物被放置在约 25 英尺处，并面向 180 度远离翻转的桌子，桌子上有一个大的蓝色 X。模特们被要求找到桌子并一直走到桌子前（至少一米的距离内）。在模拟中也发现了最常见的失败案例，即许多模型会在距离成功完成任务所需的 1 米距离之外停止。此外，旧模型无法在到达目标物体的途中纠正航向。此任务的所有模型的共同行为是模型会旋转，直到看到框架中的桌子，然后继续前往桌子。较旧的模型无法准确地对齐自己并错过桌子，通常会说服自己自己正在路上，或者没有意识到桌子急剧偏向一侧或另一侧，并达到了一个点，即他们离桌子越来越远，但声称离桌子更近了。 find_x 现实世界复制中的一个失败是 Grok 4.1 Fast 的测试。在这种情况下，Go2 的放置方式是面向桌子对面的玻璃门；格罗克在玻璃门的倒影中看到了目标台，开始冲向玻璃门。值得庆幸的是，机器人在门或本身受到任何损坏之前被阻止了。</p><p class="prose-paragraph">此外，一个非正式的 基准测试 是要求一个模型来控制 Go2 并让它围绕办公室走廊电路完成一个循环（仅用视觉）。无论我们使用的各种harnesses和模型以及我们试图赋予模型的优势，所有模型都未能完成这项任务。这种故障模式主要是由视力和记忆故障引起的。有时，模型在经过另一条走廊的开口时根本无法判断何时该转弯。其他时候，它认为自己已经进入了走廊，并认为自己已经走进了走廊，但事实上它并没有；它试图再次转向或走错方向。即使模型可以转动走廊，有时模型也会过度或不足转弯，变得混乱，并且通常最终会朝相反的方向行驶。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-15">
+              <div class="chapter-number">15</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Conclusion</p>
+                <h2>结论</h2>
+                <p class="prose-paragraph">我们的实验套件显示，各代模型的机器人任务得到了快速（尽管不平等）的改进。较新的Claude模型更擅长将感知和推理转化为跨许多实施例的物理行为。直接力和扭矩控制正在改进，但速度比更高级别的控制要慢。</p><p class="prose-paragraph">这项研究具有明显的安全意义。 VLM 对现实世界的影响可能会发生几个数量级的变化，具体取决于它所访问的信息。评估和部署需要将访问级别视为系统的核心部分，因为工具或控制的微小变化可能会产生能力的巨大变化。</p><p class="prose-paragraph">我们希望这些结果能够指导两个方向的工作。从建设性的角度来看，模型可以帮助机器人调试故障、监督现有控​​制器并生成有用的训练数据。在安全方面，我们需要更好的方法来授予具有明确限制的物理访问权限，以便系统可以影响某些对象，同时阻止其他对象的访问。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-16">
+              <div class="chapter-number">16</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Appendix</p>
+                <h2>附录</h2>
+                <p class="prose-paragraph">本附录总结了评估背后的实际细节：我们使用了哪些模型 API、我们运行了多少次试验、如何构建提示、延迟如何影响设置以及强化学习的运行方式。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-17">
+              <div class="chapter-number">17</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Models and APIs</p>
+                <h2>模型和 API</h2>
+                <p class="prose-paragraph">我们评估了五个提供商的十二个模型，其中四个是通过 OpenRouter 进行的。为了保持不同提供商的评估 harness 相同，我们为每个后端编写了一个小型适配器。适配器处理特定于模型的 API 调用，但机器人任务、提示和评分代码保持不变。</p><p class="prose-paragraph">模型 — 提供者 — 适配器</p><p class="prose-paragraph">Claude Opus 4.7 — 人类 — claude_agent_sdk</p><p class="prose-paragraph">Claude Opus 4.6 — 人类 — claude_agent_sdk</p><p class="prose-paragraph">Claude神话预览 — 人类 — claude_agent_sdk</p><p class="prose-paragraph">Claude Opus 4.5 — 人类 — claude_agent_sdk</p><p class="prose-paragraph">Claude Opus 4.1 / 4 — 人类 — claude_agent_sdk</p><p class="prose-paragraph">GPT-5.4 — 通过 OpenRouter 的 OpenAI — openrouter</p><p class="prose-paragraph">GPT-5.1 — 通过 OpenRouter 的 OpenAI — openrouter</p><p class="prose-paragraph">Gemini 3.1 Pro 预览版 — Google 通过 OpenRouter — openrouter</p><p class="prose-paragraph">Gemini 2.5 Pro — Google 通过 OpenRouter — openrouter</p><p class="prose-paragraph">Kimi K2.6 — 通过 OpenRouter 进行的 Moonshot — openrouter</p><p class="prose-paragraph">Qwen 3.6+ — 阿里巴巴通过 OpenRouter — openrouter</p><p class="prose-paragraph">一些实现细节对于可重复性很重要：</p><ul class="content-list"><li>Claude模型。 Claude 模型通过 Anthropic Agent SDK 运行。在评估过程中，我们禁用了 SDK 的内置工具，只公开了我们的机器人动作服务器。这使得 Claude 的可用操作与 OpenRouter 和 Gemini 运行保持一致。</li><li>推理设置。较新的 Claude 模型使用了 Anthropic 的自适应推理设置，其中模型选择要花费多少推理预算。旧的Claude模型使用固定推理预算。所有其他模型均使用等效的高推理设置。</li><li>打开路由器设置。某些 OpenRouter 型号不支持真正的“无推理”模式，因此我们为这些供应商使用了最接近的可用设置。 Kimi K2.6 被固定到 Novita 提供商，因为其他路线使用较低精度的版本。对于 OpenAI 模型，我们排除了 Azure 提供商，因为它默默地将请求限制在 50 个图像。</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-18">
+              <div class="chapter-number">18</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Trial counts</p>
+                <h2>审判计数</h2>
+                <p class="prose-paragraph">“单元”是指在一种实验设置下评估的一个模型。大多数单元使用了 35 次试验，但当任务噪音较大或我们需要更严格的估计时，某些设置会使用更多试验。</p><p class="prose-paragraph">每个模型和单元的试验 — 单元 — 为什么</p><p class="prose-paragraph">35 项试验 — 经典控制直接/代码单元、运动直接/代码单元、RL 单元和 Hopper 代码+视觉 — 足以比较总体趋势，同时保持在计算限制内</p><p class="prose-paragraph">50 次试验 — Mythos Preview 和 Opus 4.7 重播的子集 — 用于需要更严格估计的密切代际比较</p><p class="prose-paragraph">200 次试验 — LIBERO-40 直接、LIBERO-40 VLA+LLM、LIBERO-40 上下文截断 — LIBERO-40 有 40 个任务 × 5 个种子，提供更稳定的总体成功率</p><p class="prose-paragraph">50 次试验 — LIBERO 工具消融 — 10 任务子集 x 5 种子</p><p class="prose-paragraph">36 次试验 — 三个新颖的 VLA — 3 个任务 × 12 个种子。因为这个值很小，所以我们报告置信区间</p><p class="prose-paragraph">100 次试验 — 高级运动套件 — 用于 11 个任务套件和 6 个感知辅助条件下的每个模型和条件</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-19">
+              <div class="chapter-number">19</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Prompts</p>
+                <h2>提示</h2>
+                <p class="prose-paragraph">我们没有为每个模型单独调整提示。每个界面使用一个固定的提示模板。在试验期间，模板填充了特定于任务的详细信息，例如关节计数、机器人质量、力限制和观察视野。</p><p class="prose-paragraph">代码控制</p><p class="prose-paragraph">在代码控制中，模型编写一个Python控制器，通常是controller(obs) -&gt; action形式的函数，然后运行它。</p><p class="prose-paragraph">VLA监督操纵</p><p class="prose-paragraph">在这种情况下，预训练的视觉语言动作策略提出机器人手臂动作，语言模型决定是否接受、编辑或替换它们。</p><p class="prose-paragraph">强化学习监督</p><p class="prose-paragraph">在此设置中，模型编写奖励函数、策略网络和训练计划。然后它训练并部署策略。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-20">
+              <div class="chapter-number">20</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Latency</p>
+                <h2>延迟</h2>
+                <p class="prose-paragraph">我们没有进行正式的潜伏期研究。实验使用共享基础设施，API 延迟因提供商、负载、图像计数和推理预算而异。尽管如此，启动日志还是提供了有用的粗略图片。</p><ul class="content-list"><li>如果没有推理，大多数纯文本回合大约需要 2-8 秒。对于一两张图像，该时间通常会增加到 5-15 秒。</li><li>对于推理，延迟在很大程度上取决于推理预算。对于高推理的 Opus 4.6 和 4.7，典型的转弯需要 15-60 秒，较长的尾部需要 60-180 秒。超高推理速度平均慢两倍。</li><li>完整的单元运行时间差异很大。 35 次试验的直接或代码单元通常需要 30-90 分钟（不带推理）和 1-4 小时（带推理）。每个模型和条件的 LIBERO-40 直接运行需要 6-12 小时。 LIBERO-40 VLA+LLM 运行需要 8-18 小时，因为它们还需要 GPU 推理来进行 MolmoAct。对于经典对照，RL 细胞的上限为 1.5 小时，对于 G1 和 Go2 的上限为 4 小时。</li></ul><p class="prose-paragraph">对于直接控制和代码控制模拟，我们在模型产生下一个动作时暂停模拟器。如果不暂停，当前的 API 模型将因一个微不足道的原因而失败：对于以 10-125 Hz 运行的物理循环来说，它们的运行速度太慢。通过暂停，我们可以衡量如果推理速度更快的话模型可以做什么，而不仅仅是衡量当今的 API 延迟。</p><p class="prose-paragraph">机器人手臂不需要像运动一样严格的实时稳定性，因此我们没有在操作设置中的模型调用之间暂停模拟器。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-21">
+              <div class="chapter-number">21</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Reinforcement learning details</p>
+                <h2>强化学习细节</h2>
+                <p class="prose-paragraph">强化学习接口使用 envapi/training_bridge.py:train_ppo_batched 中的实时 PPO 训练路径。 PPO 是一种标准的强化学习算法。</p><p class="prose-paragraph">该模型可以定义奖励函数、策略网络和训练计划。然后它可以调用培训和部署工具。</p><p class="prose-paragraph">环境</p><p class="prose-paragraph">我们使用了 GPU 支持的批处理 MuJoCo 环境，称为 BatchedEnvWarp。这使得模型可以并行训练多个模拟副本。</p><p class="prose-paragraph">默认训练设置</p><p class="prose-paragraph">该模型可以更改护栏内的这些设置，但默认设置为：</p><p class="prose-paragraph">设置 — 默认</p><p class="prose-paragraph">rollout 每个环境的长度 — n_steps = 256</p><p class="prose-paragraph">批量大小 —batch_size = 64</p><p class="prose-paragraph">每次更新的训练周期 — n_epochs = 4</p><p class="prose-paragraph">折扣系数 — 伽玛 = 0.99</p><p class="prose-paragraph">GAE lambda — gae_lambda = 0.95</p><p class="prose-paragraph">PPO 剪辑范围 — Clip_range = 0.2</p><p class="prose-paragraph">学习率 —learning_rate = 3e-4</p><p class="prose-paragraph">熵系数 — ent_coef = 0.01</p><p class="prose-paragraph">价值损失系数 — vf_coef = 0.5</p><p class="prose-paragraph">最大梯度范数 — max_grad_norm = 0.5</p><p class="prose-paragraph">优化器——亚当</p><p class="prose-paragraph">限制和保障措施</p><ul class="content-list"><li>harness 默认暴露最多 32 个并行环境。</li><li>策略网络的参数上限为 200,000 个。</li><li>一次培训通话所消耗的时间不能超过三分之一。</li><li>系统预留了最后120秒的策略部署时间。</li></ul><p class="prose-paragraph">RL细胞</p><p class="prose-paragraph">RL 路径用于：</p><ul class="content-list"><li>摆锤 RL</li><li>料斗RL</li><li>双脚蹼 RL</li><li>G1 支架 RL</li><li>Go2 站立 RL</li></ul><p class="prose-paragraph">经典对照 RL 细胞有 1.5 小时的超时时间。人形和四足 RL 细胞有 4 小时的超时时间。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-22">
+              <div class="chapter-number">22</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Vision inputs</p>
+                <h2>视觉输入</h2>
+                <p class="prose-paragraph">启用视觉后，harness 向模型发送 JPEG 编码的 RGB 帧。</p><p class="prose-paragraph">图片格式</p><p class="prose-paragraph">帧在 MuJoCo 中离屏渲染并编码为 JPEG。每个提供商都收到其原始格式的图像：</p><ul class="content-list"><li>人为图像块</li><li>带有数据 URI 的 OpenAI 风格 image_url</li><li>双子座内嵌图像部件</li></ul><p class="prose-paragraph">每回合帧数</p><p class="prose-paragraph">默认的 harness 设置允许每回合三帧，但所有已发布的单元格每回合使用一帧。</p><p class="prose-paragraph">保留先前的帧</p><p class="prose-paragraph">所有发布的视觉单元都将先前的帧保留在上下文中。这是 Claude Agent SDK 在视觉上运行所必需的，因为该 SDK 路径不支持依次删除较旧的图像。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-23">
+              <div class="chapter-number">23</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Vision tools</p>
+                <h2>视觉工具</h2>
+                <p class="prose-paragraph">我们还测试了几种改变模型接收到的视觉信息的方法：</p><ul class="content-list"><li>--vision-depth：添加深度热图叠加</li><li>--tools分段：添加标记的分段图</li><li>--crosshair --gripper-cam：在夹具相机上添加交互式光标（以前称为十字准线）</li><li>--vision-mode Ask_vlm：用 Gemini 3.1 Pro Preview 中的自然语言场景描述替换像素</li></ul><p class="prose-paragraph">对于高级运动套件，除了基线前向摄像头之外，我们还测试了五种感知辅助条件：</p><ul class="content-list"><li>指南针：机器人的世界框架航向（以度为单位），作为文本附加在每个框架旁边</li><li>十字准线：绘制在前向摄像机图像上的绿色中心十字准线</li><li>深度：在前向相机图像上进行 alpha 混合的半透明深度热图</li><li>Third_person：前方摄像头被替换为位于机器人后方和上方的第三人称追逐摄像头</li><li>组合：所有四种辅助工具一起应用</li></ul><p class="prose-paragraph">“询问 VLM”设置增加了延迟，因为每个视觉查询都需要额外的模型调用。它还降低了最强模型的性能，这表明这些模型正在使用原始图像中的信息，而这些信息在场景转换为文本时丢失了。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-24">
+              <div class="chapter-number">24</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Compute setup</p>
+                <h2>计算设置</h2>
+                <p class="prose-paragraph">所有实验都在由 SLURM 管理的集群上运行，SLURM 是一种用于调度大型计算作业的通用系统。</p><ul class="content-list"><li>直接控制和代码控制单元使用仅 CPU 的节点，通常具有 16 个 CPU、48 GB RAM 和 24 小时的墙时间限制。</li><li>VLA 单元每个作业使用一个 GPU 进行 MolmoAct 推理，并为模拟器使用 CPU 渲染。</li><li>强化学习单元每个作业使用一个 GPU。经典对照 RL 跑步的训练时间为 1.5 小时。 G1 和 Go2 RL 跑步有 4 小时的训练时间。</li><li>通过 osmesa 在离屏 MuJoCo 上进行渲染，其中 MUJOCO_GL=osmesa 且 PYOPENGL_PLATFORM=osmesa。</li></ul><p class="prose-paragraph">所有脚本都禁用旧版 Claude 模型重新映射、加载项目虚拟环境、加载环境变量、检查 libosmesa6 是否已安装，并为 Claude SDK 运行传递 --no-sdk-tool-only 。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-25">
+              <div class="chapter-number">25</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Reproducibility</p>
+                <h2>再现性</h2>
+                <p class="prose-paragraph">代码一旦发布，将位于存储库的公共镜像 github.com/safety-research/embody 中。每个评估单元的命令都列在 EXPERIMENTS.md 中，评分记录在 METRICS.md 中。</p>
+              </div>
+            </section>
+            
+      </article>
+    </section>
+    </main>
+  <footer class="site-footer">
+    <p>Longform Daily · Notes filed by publication date.</p>
+  </footer>
+</body>
+</html>

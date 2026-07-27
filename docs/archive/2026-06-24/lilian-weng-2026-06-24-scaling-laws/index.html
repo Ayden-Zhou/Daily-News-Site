@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Scaling Laws, Carefully 的中文全文与内容摘要。">
+  <title>Scaling Laws, Carefully · Longform Daily</title>
+  <link rel="stylesheet" href="../../../assets/site.css?v=20260727-editorial-ui">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../assets/site.js?v=20260727-editorial-ui"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../../" aria-label="Longform Daily home">
+      <span class="wordmark-mark" aria-hidden="true">L</span>
+      <span>Longform Daily</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../../">Today</a>
+      <a href="../../">Archive</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="detail-hero">
+      <a class="back-link" href="../">← 返回 2026-06-24</a>
+      <div class="detail-hero-grid">
+        <div>
+          <p class="eyebrow">中文文章 · Lilian Weng · Lil&#x27;Log</p>
+          <h1>Scaling Laws, Carefully</h1>
+        </div>
+        <dl class="detail-stats">
+          <div><dt>章节</dt><dd>09</dd></div>
+          <div><dt>段落</dt><dd>139</dd></div>
+          <div><dt>阅读</dt><dd>33 分钟</dd></div>
+        </dl>
+      </div>
+      <div class="detail-source-row">
+        <span class="source-pill source-lilian-weng"><span class="source-dot" aria-hidden="true"></span>Lilian Weng · Lil&#x27;Log</span>
+        <span class="content-byline">作者：Lilian Weng</span>
+        <a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/" target="_blank" rel="noreferrer">打开官方页面 ↗</a>
+      </div>
+    </section>
+    <section class="content-abstract" id="abstract" lang="zh-CN" aria-labelledby="abstract-title">
+      <div>
+        <p class="eyebrow">Abstract</p>
+        <h2 id="abstract-title">内容摘要</h2>
+      </div>
+      <div class="abstract-copy"><p>Scaling Laws 是深入学习中最关键的实证发现之一。 观察形式很简单:培训损失 <span class="math-inline" data-math data-display="false">L</span> 随着模型规模的扩大,预计会减少 <span class="math-inline" data-math data-display="false">N</span>,数据集大小 <span class="math-inline" data-math data-display="false">D</span>计算 <span class="math-inline" data-math data-display="false">C</span>,沿着动力法曲线, 它在日志图上显示为直线。 我们可以看 Scaling Laws 作为描述计算、损失、模型大小和数据之间关系的框架;其核心是如何在计算、模型大小和数据之间最佳分配珍贵计算。 <span class="math-inline" data-math data-display="false">N</span> 和 <span class="math-inline" data-math data-display="false">D</span>.</p><p>这种可预测性使得 Scaling Laws 在实践中非常宝贵。 一个共同的工作流程是适应 Scaling Laws 然后推算出 token 并计算大型模型的要求。</p><p>本文围绕“卡普兰等人 Scaling Laws”、“钦奇拉 Scaling Laws”、“方法1: 修复模型大小,改变 token 预算”、“方法2:IsoFLOP简介”、“方法3:参数适配”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p><p>后半程进一步讨论“协调卡普兰和钦奇利亚”、“为什么是权力法?”、“玩具模拟”，并把前面的具体问题连接到更广泛的方法、制度与现实影响。</p></div>
+    </section>
+    <section class="reading-layout" lang="zh-CN">
+      <nav class="content-toc" aria-label="内容目录">
+        <p class="eyebrow">Contents</p>
+        <ol>
+            <li>
+              <a href="#section-01">
+                <span>01</span>
+                <strong>概览</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-02">
+                <span>02</span>
+                <strong>卡普兰等人 Scaling Laws</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-03">
+                <span>03</span>
+                <strong>钦奇拉 Scaling Laws</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-04">
+                <span>04</span>
+                <strong>方法1: 修复模型大小,改变 token 预算</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-05">
+                <span>05</span>
+                <strong>方法2:IsoFLOP简介</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-06">
+                <span>06</span>
+                <strong>方法3:参数适配</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-07">
+                <span>07</span>
+                <strong>协调卡普兰和钦奇利亚</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-08">
+                <span>08</span>
+                <strong>为什么是权力法?</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-09">
+                <span>09</span>
+                <strong>玩具模拟</strong>
+              </a>
+            </li>
+            </ol>
+      </nav>
+      <article class="content-body" aria-label="中文全文">
+        
+            <section class="content-section prose-section" id="section-01">
+              <div class="chapter-number">01</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Overview</p>
+                <h2>概览</h2>
+                <p class="prose-paragraph">Scaling Laws 是深入学习中最关键的实证发现之一。 观察形式很简单:培训损失 <span class="math-inline" data-math data-display="false">L</span> 随着模型规模的扩大,预计会减少 <span class="math-inline" data-math data-display="false">N</span>,数据集大小 <span class="math-inline" data-math data-display="false">D</span>计算 <span class="math-inline" data-math data-display="false">C</span>,沿着动力法曲线, 它在日志图上显示为直线。 我们可以看 Scaling Laws 作为描述计算、损失、模型大小和数据之间关系的框架;其核心是如何在计算、模型大小和数据之间最佳分配珍贵计算。 <span class="math-inline" data-math data-display="false">N</span> 和 <span class="math-inline" data-math data-display="false">D</span>.</p><p class="prose-paragraph">这种可预测性使得 Scaling Laws 在实践中非常宝贵。 一个共同的工作流程是适应 Scaling Laws 然后推算出 token 并计算大型模型的要求。</p><p class="prose-paragraph">——符号——注</p><p class="prose-paragraph">— <span class="math-inline" data-math data-display="false">N</span> ——模型大小,以参数计数计量.</p><p class="prose-paragraph">— <span class="math-inline" data-math data-display="false">D</span> —— 培训数据集大小,通常以下列方法计量: token 计数。</p><p class="prose-paragraph">— <span class="math-inline" data-math data-display="false">C</span> - 计算FLOP的培训。 作为一个有用的近似, <span class="math-inline" data-math data-display="false">C \approx 6ND</span> (Kaplan等人,2020年),其中 <span class="math-inline" data-math data-display="false">2ND</span> 未来出入证明和 <span class="math-inline" data-math data-display="false">4ND</span> 用于反扩散。</p><p class="prose-paragraph">— <span class="math-inline" data-math data-display="false">E</span> - 不可减少的损失</p><p class="prose-paragraph">— <span class="math-inline" data-math data-display="false">L, \hat{L}(.)</span> ——测试损失/测试损失预测功能;也可以指培训损失,因为它们密切相关.</p><p class="prose-paragraph">— <span class="math-inline" data-math data-display="false">\epsilon</span> ——概括错误.</p><p class="prose-paragraph">此前已经调查了规模一般化错误的可预测性 Scaling Laws 成为主流概念.</p><p class="prose-paragraph">Amari等人(1992年)使用巴伊西亚法和肛门近似法衍生出四种学习曲线.</p><ol class="content-list"><li>决定性学习算法 无噪声数据 一个独特的解决方案: <span class="math-inline" data-math data-display="false">\epsilon \sim c \cdot D^{-1}</span>时, <span class="math-inline" data-math data-display="false">c</span> 是个常数</li><li>决定性的学习算法,无噪声数据,多个等效解决方案: <span class="math-inline" data-math data-display="false">\epsilon \sim c \cdot D^{-2}</span>;每个新数据点的学习速度更快,因为模型只学习参数的最佳倍数,而不是找到单一的解点.</li><li>决定性学习算法, 噪音数据 : <span class="math-inline" data-math data-display="false">\epsilon \sim c \cdot D^{-1/2}</span>;数据中的噪音使得学习更加困难.</li><li>Stochastic 学习算法, 噪音数据 : <span class="math-inline" data-math data-display="false">\epsilon \sim c \cdot D^{-1} + E</span>;这里是不可减少的损失 <span class="math-inline" data-math data-display="false">E</span> 是一种遗留的错误,一个有条理的学习者无法进一步减少,例如当模型在大数据上耗尽能力时。 所有四种学习曲线都遵循权力定律:</li></ol><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\epsilon \sim c \cdot D^\alpha + E</span></p><p class="prose-paragraph">地点 <span class="math-inline" data-math data-display="false">E</span> 可以是 0 并且 <span class="math-inline" data-math data-display="false">\alpha = -2, -1, -1/2</span>虽然他们的理论设置是基于简化的二进制分类任务,但它指明了建立经验性ML损失预测模型的有益方向.</p><p class="prose-paragraph">Hestness等人(2017年)最早的实证研究之一解释了归纳误差,模型大小和数据之间的关系. 对于特定培训数据大小,他们通过网格搜索确定了最合适的模型大小,然后对照培训数据集大小规划损失。 在深入学习的四个不同领域(神经机器翻译、图像分类、语言建模和语音识别),观察到一种反复出现的模式:</p><ul class="content-list"><li>泛化误差尺度作为权力定律跨越一组因素(如数据大小).</li><li>模型改进会改变误差曲线,但似乎不会影响动力法促进者。</li><li>有趣的是,建筑会改变偏移(<span class="math-inline" data-math data-display="false">E</span>权力法中适合但并不改变责任人(<span class="math-inline" data-math data-display="false">\alpha</span>) (中文(简体) ). 权力法的坡度似乎是问题域的属性而不是模型架构.</li><li>模型参数数量 <span class="math-inline" data-math data-display="false">N</span> 需要安装大小数据集 <span class="math-inline" data-math data-display="false">D</span> 亦为权法.</li></ul><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/hestness-1.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-06-24-scaling-laws/image-001-ef31cf69a403afd9079d.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>学习曲线用于(左)Deep-Speech-2(DS2)和关注语音模型,以及(右)不同大小的DS2模型. 当培训数据变得庞大时,小模型高原的损失。 (图像来源:Hestness等人,2017年).</figcaption></figure><p class="prose-paragraph">一个概念说明将学习曲线分为三个阶段。 在小数据区,当学习信号不足时,模型的性能仅略优于随机猜测. 在中间(“权力法区”),我们看到损失、数据和模型大小之间的权力法关系。 最终的不可减少-过激区域可以归因于数据中的噪声等因素.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/hestness-2.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-06-24-scaling-laws/image-002-9a3c93f300ff915d218e.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>电力法学习曲线阶段图解. (图像来源:Hestness等人,2017年).</figcaption></figure><p class="prose-paragraph">Rosenfeld等人(2020年)试图将错误模型作为两个模型大小的共同功能,从而进一步推动了这项工作。 <span class="math-inline" data-math data-display="false">N</span> 和数据大小 <span class="math-inline" data-math data-display="false">D</span>,跨多个不同的架构(ResNet, WRN, LSTM, Transformer)和优化器(Adam, SGD 变体). 他们从经验上观察到,在固定一个轴时,错误在另一个轴时衰变为权力定律:</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\hat{L}(D,N) \approx \frac{A}{N^{\alpha}} + E_N,\quad 
+\hat{L}(D,N) \approx \frac{B}{D^{\beta}} + E_D</span></p><p class="prose-paragraph">可合并为联合形式:</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\hat{L}(D, N) \approx \frac{A}{N^{\alpha}} + \frac{B}{D^{\beta}} + E</span></p><p class="prose-paragraph">地点 <span class="math-inline" data-math data-display="false">A &gt; 0, B &gt; 0, \alpha \geq 0, \beta \geq 0</span> 以斜率常数和 <span class="math-inline" data-math data-display="false">E</span> 两者均不依赖 <span class="math-inline" data-math data-display="false">N</span> 或 <span class="math-inline" data-math data-display="false">D</span>.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/rosenfeld-1.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-06-24-scaling-laws/image-003-5e501f48f5ea0cce925b.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>在log-log-log-scale中数据大小,模型大小和概括化错误的3D轮廓图. 蓝点来自经验实验,表面是蓝点之间的线性插值. (图像来源:Rosenfeld等人,2020年)</figcaption></figure><p class="prose-paragraph">因此,它们可以建立一种预测模型,其形式是简单的参数函数。 <span class="math-inline" data-math data-display="false">\boldsymbol{\theta} = \langle A, B, E, \alpha, \beta \rangle</span> 预测预计损失 <span class="math-inline" data-math data-display="false">(D, N)</span> &gt; 某些阈值,只通过一系列较小的培训配置培训, <span class="math-inline" data-math data-display="false">(D, N)</span> &lt; 某些阈值。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/rosenfeld-2.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-06-24-scaling-laws/image-004-d134e7f270e4cbed8de2.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>将参数化的误差模型放在小规模配置上,并推导到更大的模型/数据系统中:(a) 实验设置图解;关于(b) ImageNet,(c) WikiText-103和(d) CIFAR100的实验结果,用三个架构(WRN,VGG,DenseNet)和两个优化器(SGD,Adam)进行误差估计. (图像来源:Rosenfeld等人,2020年)</figcaption></figure><p class="prose-paragraph">侧面注释:这些早期的作品依赖于经典的学习理论直觉,如VC维度(一个模型可以打破的最大的一组点的本质)作为能力的代名词,但在现代的深度学习工作中,VC维度往往过于粗糙,无法解释行为,经验力定律被证明比理论提供的最糟糕的界限更清洁,更实用.</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-02">
+              <div class="chapter-number">02</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Kaplan et al.’s Scaling Laws</p>
+                <h2>卡普兰等人 Scaling Laws</h2>
+                <p class="prose-paragraph">卡普兰等人(2020年)普及了 &quot; 人类 &quot; 概念。 Scaling Laws 在语言模特社区。 他们发现交叉性测试损失 <span class="math-inline" data-math data-display="false">L</span> 作为每个模型大小的动力定律 <span class="math-inline" data-math data-display="false">N</span> (不包括嵌入层),数据集大小 <span class="math-inline" data-math data-display="false">D</span>计算 <span class="math-inline" data-math data-display="false">C</span> 在许多数量级上。 研究结果与上一节的早期工作一致,但Kaplan等人将这一概念正式化,其重点是变形器语言模型和规模更大的经验实验,模型大小从768M到1.5B非嵌入参数,数据集大小从22M到23B令牌. 论文中的所有训练都采用了学习速率表,采用3000步的线性热身,之后的余弦衰变为0.</p><p class="prose-paragraph">主要调查结果清单:</p><ul class="content-list"><li>损失 <span class="math-inline" data-math data-display="false">L</span> 作为权力法 <span class="math-inline" data-math data-display="false">N</span>, <span class="math-inline" data-math data-display="false">D</span>,以及 <span class="math-inline" data-math data-display="false">C</span> 为了取得最佳业绩,所有这三者必须齐头并进。</li><li>训练曲线遵循可预测的动力定律,其参数大致独立于模型大小.</li><li>较大的模型比小型模型更具有样本效率,这意味着它们达到给定的损失,其优化步骤更少,数据点更少.</li><li>建筑细节(宽度,宽度比等)的重要性小于纯度.</li><li>火车损失和测试损失是正相关联的。 (听起来微不足道,但这是基础) 预训练 工作时 另一方面,是否 预训练 向培训后评价转移损失需要单独研究。 )</li><li>由于有固定的计算预算,培训一个非常大的模型和在汇合之前停下来比训练一个小的模型一直到汇合更有效率. 这个发现是钦奇拉的 Scaling Laws (下一节)有不同意见:Kaplan等人高估了最佳模型的尺寸,因为其适合的代号更大。</li></ul><p class="prose-paragraph">它们总结了联合依赖 <span class="math-inline" data-math data-display="false">N</span> 和 <span class="math-inline" data-math data-display="false">D</span> 在一个公式中:</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\hat{L}(N,D) = \left[ \left(\frac{a}{N}\right)^{\frac{\alpha}{\beta}} + \frac{b}{D} \right]^{\beta}</span></p><p class="prose-paragraph">这种形式的一个很好的后果是,过度适应的程度(即模型复杂或数据小)主要取决于比例。 <span class="math-inline" data-math data-display="false">N^{\alpha / \beta} / D</span>,这表明数据需要按照模型大小增长的特定比例增长,以避免培训受数据限制。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/kaplan-1.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-06-24-scaling-laws/image-005-c5836bd938576ef86279.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>在计算、数据集大小和参数中测试损失作为动力定律,跨越许多数量级。 (图像来源:Kaplan等人,2020年)</figcaption></figure><p class="prose-paragraph">事后看来,最有影响力和最有争议的结论是计算-最佳分配。 发现Kaplan等人 <span class="math-inline" data-math data-display="false">N_\text{opt} \propto C^{0.73}</span> 并得出结论,模型大小的增长速度应快于数据集大小。 具体来说,对于10x的计算增加,他们建议将模型大小缩放~5.5x,但训练符号只缩放~1.8x. Chinchilla文件后来会推翻这项建议,认为它使大型型号训练严重不足。</p><p class="prose-paragraph">在Kaplan等人案中的另一项有用的分析估计了需要培训的FLOP数量。 <span class="math-inline" data-math data-display="false">D</span> 和 <span class="math-inline" data-math data-display="false">N</span>。每个乘法加法被计算为~2 FLOP。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/kaplan-2.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-06-24-scaling-laws/image-006-f5f536c77e2120bb586c.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>参数和计算不同变形器建筑构件的估计,考虑到层数 <span class="math-inline" data-math data-display="false">n_\text{layer}</span>,模型宽度 <span class="math-inline" data-math data-display="false">d_\text{model}</span> (= <span class="math-inline" data-math data-display="false">d_\text{embed}</span>; 原始表格中的标记不一致),向导层的维度 <span class="math-inline" data-math data-display="false">d_\text{ff}</span> (通常相当于 <span class="math-inline" data-math data-display="false">4 d_\text{model}</span>,注意层面 <span class="math-inline" data-math data-display="false">d_\text{attn}</span> (通常相当于 <span class="math-inline" data-math data-display="false">d_\text{model}</span>),上下文长度 <span class="math-inline" data-math data-display="false">n_\text{ctx}</span> 和词汇大小 <span class="math-inline" data-math data-display="false">n_\text{vocab}</span>. (图像来源:Kaplan等人,2020年)</figcaption></figure><p class="prose-paragraph">鉴于标准配置 <span class="math-inline" data-math data-display="false">d_\text{attn} = d_\text{model} = d_\text{ff}/4</span>,不包括嵌入层 <span class="math-inline" data-math data-display="false">N</span> 和每个...token 转发计算 :</p><p class="prose-paragraph">然后我们把后传的FLOP数算为前传的FLOP的两倍,因为反传播运行了两个矩阵乘法,分别用于输入激活和权重的梯度. 因此,总共培训了FLOPs/ token 大约 <span class="math-inline" data-math data-display="false">6N</span>,以及用于培训的FLOP总数 <span class="math-inline" data-math data-display="false">D</span> 符号是 <span class="math-inline" data-math data-display="false">C \approx 6ND</span>.</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-03">
+              <div class="chapter-number">03</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Chinchilla Scaling Laws</p>
+                <h2>钦奇拉 Scaling Laws</h2>
+                <p class="prose-paragraph">Chinchilla论文(Hoffmann等人,2022年)研究了最佳模型尺寸之间的关系。 <span class="math-inline" data-math data-display="false">N</span> (总参数,包括嵌入)和符数 <span class="math-inline" data-math data-display="false">D</span> 根据固定计算的预算 <span class="math-inline" data-math data-display="false">C</span> 有了更仔细的实验设计,得出了与Kaplan等人有些不同的答案.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/animal.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-06-24-scaling-laws/image-007-d2be4c9a517ddc5afebd.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>你应该知道chatchilla的外观 QQ(图像来源: ChatGPT 生成)</figcaption></figure><p class="prose-paragraph">核心问题是,在受到制约的情况下分配资源的最佳战略 <span class="math-inline" data-math data-display="false">\text{FLOPs}(N, D) = C \approx 6ND</span>,换句话说,当我们只有有限的FLOP(一定数量的GPU在一定时间内运行)时,我们应该如何选择更多的数据符和更多的模型参数?</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">N_\text{opt}(C), D_\text{opt}(C) = \operatorname*{arg\,min}_{\text{s.t. } \text{FLOPs}(N,D) = C} \hat{L}(N, D)</span></p><p class="prose-paragraph">钦奇拉文件提出了三种精心设计的方法。 Scaling Laws 合适的。</p><p class="prose-paragraph">经验实验扫描了400多个模型,尺寸从70M到16B以上参数,训练符号从5B到500B. 实验的假设是每次训练 token 是独一无二的(无限数据制度)。 所有跑步都使用余弦学习率计时器在训练视野上以10x衰减. 对模型大小的扫荡,可以追溯出计算最优化的边疆.</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-04">
+              <div class="chapter-number">04</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Method 1: Fix model sizes, vary the token budget</p>
+                <h2>方法1: 修复模型大小,改变 token 预算</h2>
+                <p class="prose-paragraph">每个参数数 <span class="math-inline" data-math data-display="false">N</span>,以不同方式进行多次运行 token 预算,并记录最低损失额 <span class="math-inline" data-math data-display="false">C</span>.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/chinchilla-1.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-06-24-scaling-laws/image-008-97d1807b67f5417ea7ce.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>Chinchilla方法1:培训损失曲线超过FLOP预算,用于搜索模型大小. (图像来源:Hoffmann等人,2022年)</figcaption></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-05">
+              <div class="chapter-number">05</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Method 2: IsoFLOP profiles</p>
+                <h2>方法2:IsoFLOP简介</h2>
+                <p class="prose-paragraph">确定计算预算 <span class="math-inline" data-math data-display="false">C</span> 并按参数计数绘制最终损失 <span class="math-inline" data-math data-display="false">N</span>。每个异位- FLOP 曲线大约是一个对数空间的抛物线,其最小标记是计算预算的最佳模型大小。 然后重复跨预算 追踪到阴谋中的一条权力法线</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/chinchilla-2.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-06-24-scaling-laws/image-009-6cbf7453bc7629c032a4.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>Chinchilla方法2:IsoFLOP parabolas;每个曲线的最小值是该预算的计算-优化模型大小. (图像来源:Hoffmann等人,2022年)</figcaption></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-06">
+              <div class="chapter-number">06</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Method 3: Parametric fit</p>
+                <h2>方法3:参数适配</h2>
+                <p class="prose-paragraph">与Rosenfeld等人(2020年)中相同的参数函数,</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\hat{L}(N, D) = \frac{A}{N^\alpha} + \frac{B}{D^\beta} + E</span></p><p class="prose-paragraph">我们实际上可以得到一个封闭的形式 近似于最佳 <span class="math-inline" data-math data-display="false">N_\text{opt}(C), D_\text{opt}(C)</span> 通过最小化 <span class="math-inline" data-math data-display="false">\hat{L}(N, D)</span> 受限制者 <span class="math-inline" data-math data-display="false">\text{FLOPs}(N,D) = C \approx 6ND</span>.</p><p class="prose-paragraph">首先,让我们把表达式缩小为只包含 <span class="math-inline" data-math data-display="false">N</span>:</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\begin{align}
+\hat{L}(N) &amp;= A N^{-\alpha} + B \Big(\frac{C}{6}\Big)^{-\beta}N^\beta + E \\
+\hat{L}&#x27;(N) &amp;= -\alpha A N^{-\alpha-1} + \beta B \Big(\frac{C}{6}\Big)^{-\beta} N^{\beta -1} = 0 &amp; \small{\text{; derivative wrt }N\text{ should be zero.}} \\
+\text{Thus}\quad &amp; \alpha A N^{-\alpha-1} = \beta B \Big(\frac{C}{6}\Big)^{-\beta} N^{\beta -1} \\
+&amp; \alpha A = \beta B \Big(\frac{C}{6}\Big)^{-\beta} N^{\alpha + \beta} \\
+&amp; N_\text{opt} = \Big(\frac{\alpha A}{\beta B}\Big)^{\frac{1}{\alpha + \beta}} \Big(\frac{C}{6}\Big)^{\frac{\beta}{\alpha+\beta}} \\
+&amp; D_\text{opt} = \frac{C}{6 N_\text{opt}} = \Big(\frac{\beta B}{\alpha A}\Big)^{\frac{1}{\alpha + \beta}} \Big(\frac{C}{6}\Big)^{\frac{\alpha}{\alpha+\beta}}
+\end{align}</span></p><p class="prose-paragraph">何时 <span class="math-inline" data-math data-display="false">\alpha \approx \beta</span>,模型大小和培训标志应当以相同的速度进行。</p><p class="prose-paragraph">寻找最佳 <span class="math-inline" data-math data-display="false">\boldsymbol{\theta} = \langle A, B, E, \alpha, \beta\rangle</span>,Chinchilla纸采用Huber损失(冲压到外围; <span class="math-inline" data-math data-display="false">\delta=10^{-3}</span>)和L-BFGS算法(适合与少量参数匹配的曲线).</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\begin{align}
+\min_{A,B,E,\alpha,\beta} \sum_{\text{runs }\{i\}} \text{Huber}_\delta (\log \hat{L}(N_i, D_i) - \log L_i) \\
+\text{ where }\text{Huber}_\delta (x) = \begin{cases}\frac{1}{2} x^2 &amp; \text{for }\vert x \vert \leq \delta \\ \delta \cdot (\vert x \vert - \frac{1}{2}\delta), &amp; \text{otherwise.}\end{cases}
+\end{align}</span></p><p class="prose-paragraph">Chinchilla通过三种相辅相成的方法得出答案,这些方法的最终结果彼此一致,这也是结果相当令人信服的原因之一。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/chinchilla-3.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-06-24-scaling-laws/image-010-a4ac82ecb5e726d585f7.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>三种方法商定一个计算最佳边界,其中: <span class="math-inline" data-math data-display="false">N_\text{opt} \propto C^{0.5}</span>但不同意Kaplan等人的意见。 请注意,方法3的结果与另外两种略有不同,我们稍后将对此作出解释。 (图像来源:Hoffmann等人,2022年)</figcaption></figure><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/chinchilla-4.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-06-24-scaling-laws/image-011-b18ec5a8faaaad11ab9d.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>钦奇拉预测的情节通过三种不同的方法,以及卡普兰等人的预测(2020年). 所有三种方法都表明,当时一些主流大语言模型课程培训不足。 (图像来源:Hoffmann等人,2022年)</figcaption></figure><p class="prose-paragraph">Chinchilla文件中关于大多数大型型号(当时为~2022)训练不足的说法得到了著名演示的支持:在与Gopher相同的计算预算下(Rae等人,2021年;280B参数计,300B年) token 他们训练了钦奇拉(70B参数数,1.4T) token 预算),一种型号4x较小,但训练了约4x更多的代币,并且它的表现全面超过了Gopher.</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-07">
+              <div class="chapter-number">07</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Reconciling Kaplan and Chinchilla</p>
+                <h2>协调卡普兰和钦奇利亚</h2>
+                <p class="prose-paragraph">钦奇拉 Scaling Laws 不同意Kaplan等人的意见如下:</p><ul class="content-list"><li>而不是“使模型比数据更快”(<span class="math-inline" data-math data-display="false">N_\text{opt} \propto C^{0.73}</span>),对于模型大小的每翻一番,你也应该将训练符数增加一倍(<span class="math-inline" data-math data-display="false">N_\text{opt} \propto C^{0.5}</span>).</li><li>与其“训练一个大模型,在聚合之前停下来”,不如在更多的数据上训练一个较小的模型。</li></ul><p class="prose-paragraph">两份文件都同意同样的基本原则, 但他们不同意哪里是最佳尺寸 -vs -token 权衡谎言。 为什么他们意见不一?</p><p class="prose-paragraph">差异1:Kaplan等人主要在小型模型上进行实验. 卡普兰等人主要在较小的模型上进行实验,而钦奇拉纸的实验则达到了超过10x更大的尺度. 当我们在log-log空间中进行推断时,适配体的微小差异会导致巨大的差异(参见玩具模拟).</p><p class="prose-paragraph">差异2:小模型嵌入参数计数事项. 在小参数制度中,嵌入参数是总参数中不可忽略的部分,因此计算是否重要。 Pearce &amp; Song (2024)对此线进行了透彻的分析. 让我们使用 <span class="math-inline" data-math data-display="false">N_{\setminus E}, C_{\setminus E}</span> 在排除和使用嵌入时表示模型大小和计算 <span class="math-inline" data-math data-display="false">N, C</span> 以计算总参数。</p><ul class="content-list"><li>卡普兰等人: <span class="math-inline" data-math data-display="false">N^*_{\setminus E} \propto C^{0.73}_{\setminus E}</span> (无嵌入)</li><li>钦奇拉: <span class="math-inline" data-math data-display="false">N^* \propto C^{0.50}</span> (共计)</li></ul><p class="prose-paragraph">为了沟通它们,它们能适应总参数之间的关系 <span class="math-inline" data-math data-display="false">N_T</span> 和未嵌入参数 <span class="math-inline" data-math data-display="false">N_{\setminus E}</span>,对于一些常数 <span class="math-inline" data-math data-display="false">\omega</span>:</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">N = N_{\setminus E} + \omega\, N_{\setminus E}^{1/3}.</span></p><p class="prose-paragraph">这种形式具有严格增加和 <span class="math-inline" data-math data-display="false">\lim_{N \to \infty} N = N_{\setminus E}</span> (因为) <span class="math-inline" data-math data-display="false">\frac{N}{N_{\setminus E}} = 1 + \omega {N_{\setminus E}}^{- \frac{2}{3}}, \lim_{N_{\setminus E} \to \infty} \frac{N}{N_{\setminus E}} = 1</span>.</p><p class="prose-paragraph">把这个塞进钦奇拉法程中</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\begin{align}
+L(N_{\setminus E}, C_{\setminus E}) &amp;= A(N_{\setminus E} + \omega\, N_{\setminus E}^{1/3})^{-\alpha} + B \Big(\frac{C_{\setminus E}}{6}\Big)^{-\beta} N_{\setminus E}^\beta + E \\
+L&#x27;(N_{\setminus E}, C_{\setminus E}) &amp;= - \alpha A (N_{\setminus E} + \omega N_{\setminus E}^{1/3})^{-\alpha -1}(1 + \frac{\omega}{3}N_{\setminus E}^{-2/3}) + \beta B \Big(\frac{C_{\setminus E}}{6}\Big)^{-\beta} N_{\setminus E}^{\beta -1} = 0 &amp; \small{\text{; derivative wrt }N_{\setminus E}\text{ should be zero.}} \\
+\text{Rearrange to get }&amp; \alpha A (N^{*}_{\setminus E} + \omega {N^{*}_{\setminus E}}^{1/3})^{-\alpha -1}(1 + \frac{\omega}{3} {N^{*}_{\setminus E}}^{-2/3}) = \beta B \Big(\frac{C_{\setminus E}}{6}\Big)^{-\beta} {N^{*}_{\setminus E}}^{\beta -1} \\
+&amp; 6^{-\beta}\frac{\alpha A}{\beta B} ({N^{*}_{\setminus E}} + \omega {N^{*}_{\setminus E}}^{1/3})^{-\alpha -1}(1 + \frac{\omega}{3}{N^{*}_{\setminus E}}^{-2/3}) {N^{*}_{\setminus E}}^{1 - \beta} = C_{\setminus E}^{-\beta} \\
+&amp; 6 \Big(\frac{\beta B}{\alpha A}\Big)^{\frac{1}{\beta}} ({N^{*}_{\setminus E}} + \omega {N^{*}_{\setminus E}}^{1/3})^{\frac{1 + \alpha}{\beta}} ({N^{*}_{\setminus E}} + \frac{\omega}{3}{N^{*}_{\setminus E}}^{1/3})^{-\frac{1}{\beta}} {N^{*}_{\setminus E}} = C_{\setminus E} \\
+\end{align}</span></p><p class="prose-paragraph">A. 国际关系 <span class="math-inline" data-math data-display="false">C_{\setminus E}</span> 和 <span class="math-inline" data-math data-display="false">N_{\setminus E}</span> 在上述方程式中,不再是干净的权力法则. 我们只能从本地看得出 <span class="math-inline" data-math data-display="false">N^*_{\setminus E} \overset{\propto}{\sim} C_{\setminus E}^g</span>时, <span class="math-inline" data-math data-display="false">g</span> 是一个基于一阶衍生物的本地函数( )<span class="math-inline" data-math data-display="false">\overset{\propto}{\sim}</span>而不是一个全球权力法的促进者,导致 <span class="math-inline" data-math data-display="false">g = \frac{\mathrm{d} \log C_{\setminus E}}{\mathrm{d} \log N_{\setminus E}}</span>。请详细了解负责者如何 <span class="math-inline" data-math data-display="false">g</span> Pearce &amp; Song(2024年)附录A.1中大致列出。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/pearce-1.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-06-24-scaling-laws/image-012-a5b13b47adcc3250cdb8.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>可视化地方权力法如何促进 <span class="math-inline" data-math data-display="false">g</span> 与成长 <span class="math-inline" data-math data-display="false">C_{\setminus E}</span>.(图像来源:Pearce &amp; Song 2024)</figcaption></figure><p class="prose-paragraph">如上文可视化所示, <span class="math-inline" data-math data-display="false">C_{\setminus E}</span> 变大了 <span class="math-inline" data-math data-display="false">g</span> 与钦奇拉估计一致. 通过利用以上方程式生成768M到1.5B(如Kaplan等人)模型大小的合成训练曲线,他们估计 <span class="math-inline" data-math data-display="false">g</span> 接近该地区0.73的卡普兰系数。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-08">
+              <div class="chapter-number">08</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Why power law?</p>
+                <h2>为什么是权力法?</h2>
+                <p class="prose-paragraph">在AI以外的许多领域,如Zipf的法律、无规模网络、城市中,权力法得到了广泛的遵守。 Scaling Laws,以及许多其他复杂的系统。 反复出现的规律是,大型事件是罕见的,小型事件是常见的,大小和频率之间的关系往往沿着日志尺度的直线.</p><p class="prose-paragraph">为什么LLM Scaling Laws 还有权力法的形状吗?</p><p class="prose-paragraph">部分灵感来自不同域显示不同指数(Hestness et al. 2017),夏尔马和卡普兰(2020年)早期的一个解释假设,语言建模可被视为在低维多维数据上进行回归. 更多的模型参数可以诱导数据多面分更细,因此一般化误差较小. 最简单的说,如果一个有效大小的模型 <span class="math-inline" data-math data-display="false">N</span> 分区 a <span class="math-inline" data-math data-display="false">d</span>- 维度多元进入 <span class="math-inline" data-math data-display="false">O(N)</span> 区域,典型的线性分辨率尺度,如 <span class="math-inline" data-math data-display="false">\sim N^{-1/d}</span>。这与 Scaling Laws 页:1 这个理论在无限数据,不匹配的体系中应用得最干净,但在现实中,估计一个数据多元的内在维度相当困难.</p><p class="prose-paragraph">后一种假设(Michaud等人,2023年,Brill,2024年)假定知识或技能是用离散块(“量化”)学习的,这些技能的频率分布遵循一种权力法. 该模型首先学习共同技能,后来学习稀有技能,导致损失中顺利的功率法衰减.</p><p class="prose-paragraph">我在这里只列出了两个假设, 但还有更多的研究来解释 通过数据的光谱尾巴,内核精华,自然语言统计 或培训动力学的相位转换。</p><p class="prose-paragraph">经典 Scaling Laws 假设有效的无限独有数据,不重复,也不进行多时代训练。 随着模型规模的大幅增长,我们没有足够优质的独特标志。 事实上,关于AI的缩放可以持续多久的一些论点集中于我们是否正在撞上“数据墙”。</p><p class="prose-paragraph">还应强调,后面的数据集是: <span class="math-inline" data-math data-display="false">D</span> 预计将被清理。 那个 预训练 数据传输经常是有效的 预训练 管道,其常见步骤有脱落(精确和模糊)、质量过滤、锅炉板清除、安全过滤、PII/复制右遮罩, 基准测试 依据语言,质量,内容类型等,对数据组合组件进行除污和仔细重新加权. 即使两个数据集包含相同的 token 计数 <span class="math-inline" data-math data-display="false">D</span>高质量的数据集和互联网斜坡数据集可以产生截然不同的计算效率。</p><p class="prose-paragraph">Hernandez等人(2022年)的研究侧重于一个控制版本:一个大多是独一无二的数据集,其中重复的数据只有一小部分. 从一个大数据集开始,数据组合保留了90%的不重复数据,但将剩余的10%替换为重复原数据中的一小部分. 通过对100B令牌的变形器模型进行训练,他们观察到一种双衰老现象,即测试损失实际上会越发严重,然后作为重复数据被强调多少的函数再次变得更好,这种效果随着重复分数的增长而变得更加明显.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/hernandez-1.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-06-24-scaling-laws/image-013-5128da67f13d54e59dbf.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>由于重复分数增加(90%在左边重复,50%在右边重复),测试损失的双重血统. (图像来源:Hernandez等人,2022年)</figcaption></figure><p class="prose-paragraph">培训中间的平稳或增长趋势可能是由于重复的数据被记起。 具有这种形状的学习曲线 Scaling Law 装得不太准确 他们还认为,重复的数据会损害一些OD评价和下游 微调然而,它们的数据组合是用一个更类似于实验室的设置构建的,在现实世界数据中的重复往往比较细微(例如不同的数据有不同的重复程度,语义重复等).</p><p class="prose-paragraph">与其说数据重复会伤害训练 我们更关心如何适应 Scaling Laws鉴于独特的高质量数据不是无限的,我们很可能必须在培训期间重复数据。</p><p class="prose-paragraph">Muennighoff等人(2023年)研究了当模型培训受数据限制时应如何优化计算分配的问题。 具体来说,他们从经验上研究了数据重复对大约400个实验的影响,10M–9B参数,数据大小高达900B令牌,以及高达1500个纪元. 完全相同的数据集在每一个纪元中重复,在纪元之间被洗涤,并在一个被搁置的测试集中进行评估.</p><p class="prose-paragraph">关键的建模调整是将总数分解 token 计数 <span class="math-inline" data-math data-display="false">D</span> 分为两部分:(一) 独有的标志的数量 <span class="math-inline" data-math data-display="false">U_D</span> (二) 重复次数 <span class="math-inline" data-math data-display="false">R_D</span> (即纪元-1). 因此,我们有 <span class="math-inline" data-math data-display="false">D = U_D(1 + R_D)</span>。带有独特的数据预算 <span class="math-inline" data-math data-display="false">D_\text{uniq}</span>定义 <span class="math-inline" data-math data-display="false">U_D = \min \{{ D_\text{uniq}, D\}}</span> 和 <span class="math-inline" data-math data-display="false">R_D = (D / U_D) - 1</span>他们使用钦奇拉 Scaling Laws 找到最佳模型大小 <span class="math-inline" data-math data-display="false">U_N</span> 装配 <span class="math-inline" data-math data-display="false">U_D</span>,并通过重复定义多余的模型大小 <span class="math-inline" data-math data-display="false">R_N = (N / U_N) - 1</span>.</p><p class="prose-paragraph">然后更新Chinchilla参数配体(方法3),以便使用有效的(贴现)数据 <span class="math-inline" data-math data-display="false">D’</span> 和模型大小 <span class="math-inline" data-math data-display="false">N’</span> 原数量:</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\hat{L}(N, D) = \frac{A}{N&#x27;^\alpha} + \frac{B}{D&#x27;^\beta} + E
+\quad\text{ where }
+D&#x27; = U_D + U_D\, r_D\left(1 - \exp\!\left(-\frac{R_D}{r_D}\right)\right).</span></p><p class="prose-paragraph">直觉是 token其价值随着重复而成指数性衰减。 在制作模型时,每次重复都要花费 token (单位:千美元) <span class="math-inline" data-math data-display="false">(1 - 1/r_D)</span> 其剩余价值的一小部分, <span class="math-inline" data-math data-display="false">r_D</span> 是一个可以学习的“半衰期”参数。 何时 <span class="math-inline" data-math data-display="false">R_D = 0</span> 或 <span class="math-inline" data-math data-display="false">R_D \ll r_D</span>,我们恢复 <span class="math-inline" data-math data-display="false">D’ \approx D</span>.</p><p class="prose-paragraph">对称的配方处理过量模型大小, <span class="math-inline" data-math data-display="false">N’ = U_N + U_N r_N(1 - \exp(-R_N / r_N))</span>,捕捉到“更大的模型比重复的数据更快地适应”和“一个模型对于其数据集可能太大。” 这个组件不太直观,我找不到一个令人满意的解释,说明为什么模型大小需要像重复的数据那样以这样对称的形式出现. 后来Lovelace等人(2026年)的作品改变了这一假设.</p><p class="prose-paragraph">他们的经验发现,超量参数在价值上的衰减比重复的数据更快, <span class="math-inline" data-math data-display="false">r_N &lt; r_D</span>因此,我们应该把更多的资源分配给更多的时代,而不是更多的模型参数。 作者也指出,这种模型的一个弱点是,它大大低估了失败模型(即其损失通过培训在中途增加的模型)的最后测试损失,例如为44个时代培训的模型.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/muennighoff-1.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-06-24-scaling-laws/image-014-ad218e669752fa2f0ddb.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>重复下的数据约束缩放比数据-unaware装配更能捕捉到实验结果;重复信号值成指数地向上限衰减。 由于高复读率导致测试损失通过训练在中途增加,而不是在剧情中描绘,因此装配随着时间的增多而恶化. (图像来源:Muennighoff等人,2023年)</figcaption></figure><p class="prose-paragraph">最近,Lovelace等人(2026年)以不同的方式再次讨论了同样的问题。 Lovelace等人将模型大小之间的相互作用作为模型大小的模型模型,而不是将超参数化作为有效模型大小的递减回报。 <span class="math-inline" data-math data-display="false">\times</span> 明确重复数据。 经验中,他们训练了大约300种模型,跨越了15M到1B参数和50M到6B的独特标志.</p><p class="prose-paragraph">当他们在一系列数据重复水平上绘制固定模型大小的适配残基时,观测是直观的:更多的纪元会造成更多的破坏,有趣的更大的模型对重复更敏感. 这暗示了损失罚则很可能是模型大小和数据大小的函数.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/lovelace-1.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-06-24-scaling-laws/image-015-e8f6992079204752f269.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>有效尺寸适配的残余物表明,过度适配的破坏随着时代数量和模型大小的增加而增加。 (图像来源:Lovelace等人,2026年)</figcaption></figure><p class="prose-paragraph">围绕能力比率引入和构建了一个明显与刑罚不符的术语 <span class="math-inline" data-math data-display="false">N / U_D</span> (相对于唯一符号的参数计数):</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\hat{L}(N, U_D, R_D) = E + \frac{A}{N^\alpha} + \frac{B}{\big(U_D (1 + R_D)\big)^\beta} + \color{red}{P \cdot R_D^\delta \cdot \left(\frac{N}{U_D}\right)^\kappa}</span></p><p class="prose-paragraph">地点:</p><ul class="content-list"><li><span class="math-inline" data-math data-display="false">R_D</span> 是重复计数;</li><li>斜线 <span class="math-inline" data-math data-display="false">P</span> 是一个可学习的参数;</li><li>责任人 <span class="math-inline" data-math data-display="false">\kappa</span> (第2个可学习参数)使惩罚尺度与容量比非线性 <span class="math-inline" data-math data-display="false">N / U_D</span>;</li><li>单独责任人 <span class="math-inline" data-math data-display="false">\delta</span> (第3个可学习参数),关于重复计数的脱钩重复非线性 <span class="math-inline" data-math data-display="false">\kappa</span>.</li></ul><p class="prose-paragraph">添加的名词(以红色表示)是一种直接的过度匹配的处罚,它随着重复数据的次数和模型的过度参数化与现有独特数据相比而增大.</p><p class="prose-paragraph">他们还对重量衰减如何影响有限数据制约下的培训进行了个案研究,发现重量衰减很强会减少数据重复造成的过度适配的处罚.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-06-24-scaling-laws/lovelace-2.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-06-24-scaling-laws/image-016-1a8cc7e8efcdbe71c86e.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>强烈的重量衰减会减少数据重复造成的过度适配的判罚. (图像来源:Lovelace等人,2026年)</figcaption></figure><p class="prose-paragraph">Muennighoff等人和Lovelace等人的两种模拟方法都是根据经验曲线设计的,因此仍不清楚为什么数据受到制约。 Scaling Laws 应该有这些表格,为什么需要每个自由参数。 对沿着这条线进行更多的理论工作感到好奇.</p><p class="prose-paragraph">尽管形式干净,实际上, Scaling Law 适合性对于看似微不足道的程序选择可能令人惊讶的敏感,比如如何计算参数,如何绕过精确度,如何总和或平均损失等.</p><p class="prose-paragraph">因为一个 Scaling Law 它只适合我们能够训练的(相对小,相对便宜的)模型,而预测的推算是规模较大的模型。 在这样的设置中,看起来像四舍五入错误的选择可能导致预测的野性差异.</p><p class="prose-paragraph">与此同时,缩放法装配假设唯一变化的因素是规模,这意味着模型架构,优化器,学习速度表,批量坡道,数据组合,标注器,以及其他设计选择应该保持不变. 另一个基本假设是,所有这些设置都应该仔细调整,因为诸如训练不足的模型等案例可能导致不同的结论.</p><p class="prose-paragraph">Kaplan等人和Chinchilla在结果上的分歧就是一个例子,可以说明: Scaling Laws 合适的。</p><p class="prose-paragraph">第二个例子是后续分析,调查为什么钦奇拉方法3与其他两种方法略有不同。 Besiroglu等人(2024年)提取的原料 <span class="math-inline" data-math data-display="false">(N, D, L)</span> 数据点来自Hoffmann等人(2022年)的图4,并重新确定方法3参数安装。 他们发现了几个具体问题:</p><ul class="content-list"><li>在L-BFGS-B最小化器中,由于平均Huber-损失值高于示例,而不是相互比对,导致优化提前终止,因此损失率很高。 早期停止在最初的装配和拖鞋期间尽量减少损失,产生了不一致的估计,而且难以置信地缩小了信任间隔。</li><li>报告 <span class="math-inline" data-math data-display="false">\alpha</span> 和 <span class="math-inline" data-math data-display="false">\beta</span> 被四舍五入到精确的2位数,从而得出 <span class="math-inline" data-math data-display="false">A, B</span> 看上去比他们真实的要好</li></ul>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-09">
+              <div class="chapter-number">09</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Toy simulation</p>
+                <h2>玩具模拟</h2>
+                <p class="prose-paragraph">以下是由ChatGPT创建的玩具模拟部件,旨在演示三种特定的故障模式.</p><p class="prose-paragraph">我们假设地面真理功能是:</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\hat{L}(N, D) = 482.01 \cdot N^{-0.3478} + 2085.43 D^{-0.3658} + 1.8172</span></p><p class="prose-paragraph">并由此而来 <span class="math-inline" data-math data-display="false">N_\text{opt} \propto C^{0.5126}, D_\text{opt} \propto C^{0.4874}</span>这是Besiroglu等人(2024年)的估计。</p><p class="prose-paragraph">模拟预测损失 <span class="math-inline" data-math data-display="false">\hat{L}</span> vs 数据集大小 <span class="math-inline" data-math data-display="false">D</span>,同时提供一组幻灯片以显示大小写 :</p><ul class="content-list"><li>损失精度:从高到低小数点的四舍五入损失可以改变匹配参数值.</li><li>损失噪声:只用毫损失(0.001)的乘数来扰动损失值,就会导致不同的吻合.</li><li>适切区域敏感性:只装小模型,只装中模型,或所有模型都显示不同 Scaling Laws.</li></ul><p class="prose-paragraph">请将这项工作列举如下:</p><blockquote class="content-quote">(原始内容存档于2018-09-26). Weng, Lilian. &quot;.Scaling Laws,要小心”。 Lil &#x27; Log(2026年6月) (英语). https://lilianweng.github.io/posts/2026-06-24-scaling-laws/ 互联网档案馆的存檔,存档日期2007-09-02.</blockquote><p class="prose-paragraph">或者使用 BibTex 引用:</p><pre class="content-code"><code>@article{weng2026scaling,
+ title = {Scaling Laws, Carefully},
+ author = {Weng, Lilian},
+ journal = {lilianweng.github.io},
+ year = {2026},
+ month = {June},
+ url = &quot;https://lilianweng.github.io/posts/2026-06-24-scaling-laws/&quot;
+}</code></pre><p class="prose-paragraph">[1] S. Amari, N. Fujita, and S. Shinomoto. “Four Types of Learning Curves. Neural Computation.” 4(4):605–618, 1992.</p><p class="prose-paragraph">[2] Hestness et al. “Deep Learning Scaling is Predictable, Empirically.” arXiv preprint arXiv:1712.00409, 2017.</p><p class="prose-paragraph">[3] Rosenfeld et al. “A Constructive Prediction of the Generalization Error Across Scales.” ICLR 2020.</p><p class="prose-paragraph">[4] Kaplan et al. “Scaling Laws for Neural Language Models.” arXiv preprint arXiv:2001.08361, 2020.</p><p class="prose-paragraph">[5] Hoffmann et al. “Training Compute-Optimal Large Language Models.” NeurIPS 2022.</p><p class="prose-paragraph">[6] Pearce and Song. “Reconciling Kaplan and Chinchilla Scaling Laws.” TMLR 2024.</p><p class="prose-paragraph">[7] Bahri et al. “Explaining Neural Scaling Laws.” arXiv preprint arXiv:2102.06701, 2021.</p><p class="prose-paragraph">[8] Sharma and Kaplan. “A Neural Scaling Law from the Dimension of the Data Manifold.” arXiv preprint arXiv:2004.10802, 2020.</p><p class="prose-paragraph">[9] Hernandez et al. “Scaling Laws and Interpretability of Learning from Repeated Data.” arXiv preprint arXiv:2205.10487, 2022.</p><p class="prose-paragraph">[10] Muennighoff et al. “Scaling Data-Constrained Language Models.” NeurIPS 2023.</p><p class="prose-paragraph">[11] Lovelace et al. “Prescriptive Scaling Laws for Data Constrained Training.” arXiv preprint arXiv:2605.01640, 2026.</p><p class="prose-paragraph">[12] Besiroglu et al. “Chinchilla Scaling: A Replication Attempt.” arXiv preprint arXiv:2404.10102, 2024.</p><p class="prose-paragraph">[13] Michaud et al. “The Quantization Model of Neural Scaling” NeurIPS 2023.</p><p class="prose-paragraph">[14] Brill. “Neural Scaling Laws Rooted in the Data Distribution.” arXiv preprint arXiv:2412.07942, 2024.</p><p class="prose-paragraph">[15] Rae et al. “Scaling Language Models: Methods, Analysis &amp; Insights from Training Gopher.” arXiv preprint arXiv:2112.11446, 2021.</p>
+              </div>
+            </section>
+            
+      </article>
+    </section>
+    </main>
+  <footer class="site-footer">
+    <p>Longform Daily · Notes filed by publication date.</p>
+  </footer>
+</body>
+</html>

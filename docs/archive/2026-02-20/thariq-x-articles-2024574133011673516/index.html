@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lessons from Building Claude Code: Prompt Caching Is Everything 的中文全文与内容摘要。">
+  <title>Lessons from Building Claude Code: Prompt Caching Is Everything · Longform Daily</title>
+  <link rel="stylesheet" href="../../../assets/site.css?v=20260727-editorial-ui">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../assets/site.js?v=20260727-editorial-ui"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../../" aria-label="Longform Daily home">
+      <span class="wordmark-mark" aria-hidden="true">L</span>
+      <span>Longform Daily</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../../">Today</a>
+      <a href="../../">Archive</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="detail-hero">
+      <a class="back-link" href="../">← 返回 2026-02-20</a>
+      <div class="detail-hero-grid">
+        <div>
+          <p class="eyebrow">中文文章 · Thariq · X Articles</p>
+          <h1>Lessons from Building Claude Code: Prompt Caching Is Everything</h1>
+        </div>
+        <dl class="detail-stats">
+          <div><dt>章节</dt><dd>07</dd></div>
+          <div><dt>段落</dt><dd>041</dd></div>
+          <div><dt>阅读</dt><dd>6 分钟</dd></div>
+        </dl>
+      </div>
+      <div class="detail-source-row">
+        <span class="source-pill source-thariq-x-articles"><span class="source-dot" aria-hidden="true"></span>Thariq · X Articles</span>
+        <span class="content-byline">作者：Thariq</span>
+        <a href="https://x.com/trq212/status/2024574133011673516" target="_blank" rel="noreferrer">打开官方页面 ↗</a>
+      </div>
+    </section>
+    <section class="content-abstract" id="abstract" lang="zh-CN" aria-labelledby="abstract-title">
+      <div>
+        <p class="eyebrow">Abstract</p>
+        <h2 id="abstract-title">内容摘要</h2>
+      </div>
+      <div class="abstract-copy"><p>在工程领域人们常说“缓存统治着我周围的一切”，同样的规则也适用于代理。</p><p>像 Claude Code 这样的长时间运行的 agentic 产品通过即时缓存变得可行，这使我们能够重用之前往返的计算，并显着减少延迟和成本。</p><p>本文围绕“布置您的缓存提示”、“使用消息进行更新”、“不要在训练中更改模型”、“切勿在会话中添加或删除工具”、“分叉上下文——压缩”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p><p>后半程进一步讨论“经验教训”，并把前面的具体问题连接到更广泛的方法、制度与现实影响。</p></div>
+    </section>
+    <section class="reading-layout" lang="zh-CN">
+      <nav class="content-toc" aria-label="内容目录">
+        <p class="eyebrow">Contents</p>
+        <ol>
+            <li>
+              <a href="#section-01">
+                <span>01</span>
+                <strong>概述</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-02">
+                <span>02</span>
+                <strong>布置您的缓存提示</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-03">
+                <span>03</span>
+                <strong>使用消息进行更新</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-04">
+                <span>04</span>
+                <strong>不要在训练中更改模型</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-05">
+                <span>05</span>
+                <strong>切勿在会话中添加或删除工具</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-06">
+                <span>06</span>
+                <strong>分叉上下文——压缩</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-07">
+                <span>07</span>
+                <strong>经验教训</strong>
+              </a>
+            </li>
+            </ol>
+      </nav>
+      <article class="content-body" aria-label="中文全文">
+        
+            <section class="content-section prose-section" id="section-01">
+              <div class="chapter-number">01</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Overview</p>
+                <h2>概述</h2>
+                <p class="prose-paragraph">在工程领域人们常说“缓存统治着我周围的一切”，同样的规则也适用于代理。</p><p class="prose-paragraph">像 Claude Code 这样的长时间运行的 agentic 产品通过即时缓存变得可行，这使我们能够重用之前往返的计算，并显着减少延迟和成本。</p><p class="prose-paragraph">什么是即时缓存，它是如何工作的以及如何从技术上实现它？阅读 @RLanceMartin 关于提示缓存和我们新推出的自动缓存的文章，了解更多内容。</p><p class="prose-paragraph">在 Claude Code，我们围绕提示缓存构建了整个 harness。高提示缓存命中率可以降低成本，并帮助我们为订阅计划创建更宽松的速率限制，因此我们会针对提示缓存命中率运行警报，并在命中率太低时声明 SEV。</p><p class="prose-paragraph">这些是我们从大规模优化提示缓存中学到的（通常是不直观的）经验教训。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-02">
+              <div class="chapter-number">02</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Lay Out Your Prompt for Caching</p>
+                <h2>布置您的缓存提示</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HBipHa1boAAXD_A.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2024574133011673516/x-2024553977430646784.jpg" alt="" loading="lazy" decoding="async" width="2210" height="1218"></a></div></div></figure><p class="prose-paragraph">提示缓存通过前缀匹配来工作——API 缓存从请求开始到每个cache_control 断点的所有内容。这意味着您放置内容的顺序非常重要，您希望尽可能多的请求共享一个前缀。</p><p class="prose-paragraph">最好的方法是先静态内容，最后动态内容。对于Claude Code来说，这看起来像：</p><ol class="content-list"><li>静态 系统提示词 和工具（全局缓存）</li><li>Claude.MD（缓存在项目中）</li><li>会话上下文（缓存在会话中）</li><li>对话消息</li></ol><p class="prose-paragraph">通过这种方式，我们可以最大化共享缓存命中的会话数量。</p><p class="prose-paragraph">但这可能非常脆弱！我们之前打破这种顺序的原因示例包括：在静态 系统提示词 中放置深度时间戳、非确定性地打乱工具顺序定义、更新工具参数（例如 AgentTool 可以调用哪些代理）等。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-03">
+              <div class="chapter-number">03</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Use Messages for Updates</p>
+                <h2>使用消息进行更新</h2>
+                <p class="prose-paragraph">有时，您在提示中输入的信息可能会过时，例如，如果您有时间或用户更改了文件。更新提示可能很诱人，但这会导致缓存未命中，并且最终可能对用户来说代价高昂。</p><p class="prose-paragraph">考虑是否可以在下一轮通过消息传递此信息。在 Claude Code 中，我们在下一条用户消息或工具结果中添加 &lt;system-reminder&gt; 标记，其中包含模型的更新信息（例如现在是星期三），这有助于保留缓存。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-04">
+              <div class="chapter-number">04</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Don&#x27;t change Models Mid-Session</p>
+                <h2>不要在训练中更改模型</h2>
+                <p class="prose-paragraph">提示缓存是模型所特有的，这可能会使提示缓存的数学计算变得非常不直观。</p><p class="prose-paragraph">如果您花费 100k 令牌与 Opus 进行对话，并且想问一个相当容易回答的问题，那么切换到 Haiku 实际上比让 Opus 回答更昂贵，因为我们需要重建 Haiku 的提示缓存。</p><p class="prose-paragraph">如果您需要切换模型，最好的方法是使用子代理，Opus 会在需要完成的任务上准备一条“移交”消息给另一个模型。我们经常使用 Claude Code 中使用 Haiku 的 Explore 代理来执行此操作。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-05">
+              <div class="chapter-number">05</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Never Add or Remove Tools Mid-Session</p>
+                <h2>切勿在会话中添加或删除工具</h2>
+                <p class="prose-paragraph">在对话过程中更改工具集是人们破坏提示缓存的最常见方法之一。这看起来很直观——你应该只为模型提供你认为它现在需要的工具。但由于工具是缓存前缀的一部分，因此添加或删除工具会使整个对话的缓存失效。</p><p class="prose-paragraph">计划模式——围绕缓存进行设计</p><p class="prose-paragraph">计划模式是围绕缓存约束设计功能的一个很好的例子。直观的方法是：当用户进入计划模式时，将工具集换成仅包含只读工具。但这会破坏缓存。</p><p class="prose-paragraph">相反，我们始终将所有工具保留在请求中，并将 EnterPlanMode 和 ExitPlanMode 用作工具本身。当用户打开计划模式时，代理会收到一条系统消息，解释它处于计划模式以及说明是什么 - 探索代码库，不要编辑文件，计划完成时调用 ExitPlanMode。工具定义永远不会改变。</p><p class="prose-paragraph">这样做有一个额外的好处：因为 EnterPlanMode 是模型可以调用自身的工具，所以当它检测到硬问题时，它可以自主进入计划模式，而不会中断任何缓存。</p><p class="prose-paragraph">工具搜索——推迟而不是删除</p><p class="prose-paragraph">同样的原则也适用于我们的工具搜索功能。 Claude Code 可以加载数十个 MCP 工具，并且在每个请求中都包含所有这些工具将是昂贵的。但在对话中删除它们会破坏缓存。</p><p class="prose-paragraph">我们的解决方案：defer_loading。我们没有删除工具，而是发送轻量级存根（只是工具名称，带有 defer_loading: true），模型可以在需要时通过 ToolSearch 工具“发现”。仅当模型选择完整的工具架构时才会加载它们。这使缓存的前缀保持稳定：相同的存根始终以相同的顺序出现。</p><p class="prose-paragraph">幸运的是，您可以通过我们的 API 使用工具搜索工具来简化此过程。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-06">
+              <div class="chapter-number">06</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Forking Context — Compaction</p>
+                <h2>分叉上下文——压缩</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HBitEdRbUAMVSnM.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2024574133011673516/x-2024558324591841283.jpg" alt="" loading="lazy" decoding="async" width="2384" height="1212"></a></div></div></figure><p class="prose-paragraph">压缩是当你跑出上下文窗口时发生的事情。我们总结了迄今为止的对话，并根据该总结继续举行新的会议。</p><p class="prose-paragraph">令人惊讶的是，压缩有许多边缘情况，这些边缘情况可能会不直观。</p><p class="prose-paragraph">特别是，当我们压缩时，我们需要将整个对话发送到模型以生成摘要。如果这是一个单独的 API 调用，具有不同的 系统提示词 并且没有工具（这是简单的实现），则主对话中的缓存前缀根本不匹配。您为所有这些输入令牌支付全价，这大大增加了用户的成本。</p><p class="prose-paragraph">解决方案——缓存安全分叉</p><p class="prose-paragraph">当我们运行压缩时，我们使用与父会话完全相同的 系统提示词、用户上下文、系统上下文和工具定义。我们在父级的对话消息前面添加，然后将压缩提示作为新的用户消息附加在末尾。</p><p class="prose-paragraph">从 API 的角度来看，此请求看起来与父级的最后一个请求几乎相同 - 相同的前缀、相同的工具、相同的历史记录 - 因此缓存的前缀被重用。唯一的新标记是压缩提示本身。</p><p class="prose-paragraph">然而，这确实意味着我们需要保存一个“压缩缓冲区”，以便我们在上下文窗口中有足够的空间来包含压缩消息和摘要输出标记。</p><p class="prose-paragraph">压缩很棘手，但幸运的是，您不需要自己学习这些课程 - 根据我们从 Claude Code 中学到的知识，我们将压缩直接构建到 API 中，因此您可以在自己的应用程序中应用这些模式。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-07">
+              <div class="chapter-number">07</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Lessons Learned</p>
+                <h2>经验教训</h2>
+                <ol class="content-list"><li>提示缓存是前缀匹配。前缀中任何位置的任何更改都会使其后面的所有内容无效。围绕这个约束设计整个系统。如果排序正确，大部分缓存都是免费的。</li><li>使用消息而不是 系统提示词 更改。您可能会想编辑 系统提示词 来执行诸如进入计划模式、更改日期等操作，但实际上最好在对话期间将这些插入到消息中。</li><li>不要在对话中更改工具或模型。使用工具对状态转换进行建模（如计划模式），而不是更改工具集。推迟工具加载而不是删除工具。</li><li>像监控正常运行时间一样监控缓存命中率。我们会对缓存中断发出警报并将其视为事件。缓存未命中率几个百分点就会极大地影响成本和延迟。</li><li>Fork 操作需要共享父级的前缀。如果您需要运行辅助计算（压缩、汇总、技能执行），请使用相同的缓存安全参数，以便在父级前缀上获得缓存命中。</li></ol><p class="prose-paragraph">Claude Code 从第一天起就围绕提示缓存构建，如果您正在构建代理，您也应该这样做。</p>
+              </div>
+            </section>
+            
+      </article>
+    </section>
+    </main>
+  <footer class="site-footer">
+    <p>Longform Daily · Notes filed by publication date.</p>
+  </footer>
+</body>
+</html>

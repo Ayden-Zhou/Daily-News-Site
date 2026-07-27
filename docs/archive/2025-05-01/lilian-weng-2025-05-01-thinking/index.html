@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Why We Think 的中文全文与内容摘要。">
+  <title>Why We Think · Longform Daily</title>
+  <link rel="stylesheet" href="../../../assets/site.css?v=20260727-editorial-ui">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../assets/site.js?v=20260727-editorial-ui"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../../" aria-label="Longform Daily home">
+      <span class="wordmark-mark" aria-hidden="true">L</span>
+      <span>Longform Daily</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../../">Today</a>
+      <a href="../../">Archive</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="detail-hero">
+      <a class="back-link" href="../">← 返回 2025-05-01</a>
+      <div class="detail-hero-grid">
+        <div>
+          <p class="eyebrow">中文文章 · Lilian Weng · Lil&#x27;Log</p>
+          <h1>Why We Think</h1>
+        </div>
+        <dl class="detail-stats">
+          <div><dt>章节</dt><dd>15</dd></div>
+          <div><dt>段落</dt><dd>156</dd></div>
+          <div><dt>阅读</dt><dd>47 分钟</dd></div>
+        </dl>
+      </div>
+      <div class="detail-source-row">
+        <span class="source-pill source-lilian-weng"><span class="source-dot" aria-hidden="true"></span>Lilian Weng · Lil&#x27;Log</span>
+        <span class="content-byline">作者：Lilian Weng</span>
+        <a href="https://lilianweng.github.io/posts/2025-05-01-thinking/" target="_blank" rel="noreferrer">打开官方页面 ↗</a>
+      </div>
+    </section>
+    <section class="content-abstract" id="abstract" lang="zh-CN" aria-labelledby="abstract-title">
+      <div>
+        <p class="eyebrow">Abstract</p>
+        <h2 id="abstract-title">内容摘要</h2>
+      </div>
+      <div class="abstract-copy"><p>特别感谢约翰·舒尔曼（John Schulman）对这篇文章提供了许多非常有价值的反馈和直接编辑。</p><p>测试时间计算（Graves 等人，2016 年；Ling 等人，2017 年；Cobbe 等人，2021 年）和 思维链（CoT）（Wei 等人，2022 年；Nye 等人，2021 年）显着改进了模型性能，同时提出了许多研究问题。这篇文章旨在回顾如何有效使用测试时计算（即“思考时间”）的最新进展以及它为何有帮助。</p><p>本文围绕“与心理学的类比”、“计算作为资源”、“潜变量建模”、“分支和编辑”、“并行采样”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p><p>后半程进一步讨论“顺序修订”、“强化学习促进更好的推理”、“外部工具的使用”、“忠实地思考”、“模型是否忠实地讲述了它的想法”，并把前面的具体问题连接到更广泛的方法、制度与现实影响。</p></div>
+    </section>
+    <section class="reading-layout" lang="zh-CN">
+      <nav class="content-toc" aria-label="内容目录">
+        <p class="eyebrow">Contents</p>
+        <ol>
+            <li>
+              <a href="#section-01">
+                <span>01</span>
+                <strong>概述</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-02">
+                <span>02</span>
+                <strong>与心理学的类比</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-03">
+                <span>03</span>
+                <strong>计算作为资源</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-04">
+                <span>04</span>
+                <strong>潜变量建模</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-05">
+                <span>05</span>
+                <strong>分支和编辑</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-06">
+                <span>06</span>
+                <strong>并行采样</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-07">
+                <span>07</span>
+                <strong>顺序修订</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-08">
+                <span>08</span>
+                <strong>强化学习促进更好的推理</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-09">
+                <span>09</span>
+                <strong>外部工具的使用</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-10">
+                <span>10</span>
+                <strong>忠实地思考</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-11">
+                <span>11</span>
+                <strong>模型是否忠实地讲述了它的想法</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-12">
+                <span>12</span>
+                <strong>循环架构</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-13">
+                <span>13</span>
+                <strong>思考令牌</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-14">
+                <span>14</span>
+                <strong>期望最大化</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-15">
+                <span>15</span>
+                <strong>迭代学习</strong>
+              </a>
+            </li>
+            </ol>
+      </nav>
+      <article class="content-body" aria-label="中文全文">
+        
+            <section class="content-section prose-section" id="section-01">
+              <div class="chapter-number">01</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Overview</p>
+                <h2>概述</h2>
+                <p class="prose-paragraph">特别感谢约翰·舒尔曼（John Schulman）对这篇文章提供了许多非常有价值的反馈和直接编辑。</p><p class="prose-paragraph">测试时间计算（Graves 等人，2016 年；Ling 等人，2017 年；Cobbe 等人，2021 年）和 思维链（CoT）（Wei 等人，2022 年；Nye 等人，2021 年）显着改进了模型性能，同时提出了许多研究问题。这篇文章旨在回顾如何有效使用测试时计算（即“思考时间”）的最新进展以及它为何有帮助。</p><p class="prose-paragraph">可以通过几种不同的方式来激励模型思考更长时间。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-02">
+              <div class="chapter-number">02</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Analogy to Psychology</p>
+                <h2>与心理学的类比</h2>
+                <p class="prose-paragraph">其核心思想与人类的思维方式密切相关。我们人类无法立即回答“12345 乘以 56789 是多少？”。相反，在得出结果之前花时间思考和分析是很自然的，尤其是对于复杂的问题。在《思考，快与慢》（Thinking, Fast and Slow）（卡尼曼，2013）中，丹尼尔·卡尼曼通过双过程理论的视角，将人类思维分为两种模式：</p><ul class="content-list"><li>快速思维（系统 1）在直觉和情感的驱动下快速、自动地运行，几乎不需要任何努力。</li><li>缓慢的思维（系统2）需要深思熟虑的逻辑思维和显着的认知努力。这种思维方式消耗更多的精神能量，需要刻意投入。</li></ul><p class="prose-paragraph">由于系统 1 思维快速而简单，因此它通常最终成为主要决策驱动因素，但代价是准确性和逻辑性。它自然依赖于我们大脑的思维捷径（即启发式），并可能导致错误和偏见。通过有意识地放慢脚步，花更多时间反思、改进和分析，我们可以进行系统2思维，挑战我们的直觉，做出更理性的选择。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-03">
+              <div class="chapter-number">03</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Computation as a Resource</p>
+                <h2>计算作为资源</h2>
+                <p class="prose-paragraph">深度学习的一种观点是，神经网络的特征是它们在前向传递中可以访问的计算和存储量，如果我们优化它们以使用梯度下降来解决问题，优化过程将弄清楚如何使用这些资源——它们将弄清楚如何将这些资源组织成电路以进行计算和信息存储。从这个角度来看，如果我们设计一个可以在测试时进行更多计算的架构或系统，并训练它有效地使用这些资源，那么它会工作得更好。</p><p class="prose-paragraph">在 Transformer 模型中，模型为每个生成的 token 执行的计算量（触发器）大约是参数数量的 2 倍。对于专家混合 (MoE) 等稀疏模型，每次前向传递中仅使用一小部分参数，因此计算量 = 2 * 参数 / 稀疏度，其中稀疏度是活跃专家的比例。</p><p class="prose-paragraph">另一方面，CoT 使模型能够对其尝试计算的答案的每个 token 执行更多的计算次数。事实上，CoT 有一个很好的特性，它允许模型根据问题的难度使用可变的计算量。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-04">
+              <div class="chapter-number">04</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Latent Variable Modeling</p>
+                <h2>潜变量建模</h2>
+                <p class="prose-paragraph">机器学习的一个经典想法是定义一个带有潜在（隐藏）变量的概率模型 <span class="math-inline" data-math data-display="false">z</span> 和一个可见变量 <span class="math-inline" data-math data-display="false">y</span>, 其中 <span class="math-inline" data-math data-display="false">y</span> 被赋予我们的学习算法。对潜在变量的可能值进行边际化（求和）使我们能够表达可见变量的丰富分布， <span class="math-inline" data-math data-display="false">P(y) = \sum_{z \sim P(z)} P(y \mid z)</span>。例如，我们可以通过让数学问题和解决方案的分布建模 <span class="math-inline" data-math data-display="false">x</span> 表示问题陈述， <span class="math-inline" data-math data-display="false">y</span> 是真实答案或证据，并且 <span class="math-inline" data-math data-display="false">z</span> 作为导致证明的自由形式的思维过程。要优化的边际概率分布是 <span class="math-inline" data-math data-display="false">P(y \mid x) = \sum_{z \sim p(z\mid x)} P(y \mid x, z)</span></p><p class="prose-paragraph">潜变量视角对于理解涉及收集多个并行 CoT 或在 CoT 上搜索的方法特别有用 - 这些算法可以看作是从后验中采样 <span class="math-inline" data-math data-display="false">P(z \mid x, y)</span>。这个观点还表明了使用对数损失的好处 <span class="math-inline" data-math data-display="false">\log P(y \mid x)</span> 作为优化的目标，因为对数损失目标在预训练中非常有效。</p><p class="prose-paragraph">Ling 等人探索了在生成简短答案之前生成中间步骤的策略，特别是对于数学问题。 2017年，他引入了AQUA-RAT数据集，然后由Cobbe等人扩展。 2021 年，他引入了小学数学 (GSM) 数据集。科布等人。使用人工编写的解决方案和验证器来训练具有监督学习的生成器，以预测候选解决方案的正确性；然后他们可以搜索这些解决方案。奈等人。 Wei 等人 (2021) 尝试使用中间思维标记作为“便签本”。 (2022) 创造了现在的标准术语 思维链 (CoT)。</p><p class="prose-paragraph">改进 CoT 推理的早期工作涉及对人类编写的推理轨迹或模型编写的轨迹进行监督学习，并过滤答案的正确性，后者可以被视为强化学习 (RL) 的基本形式。其他一些研究发现，通过适当提示，通过“一步一步思考”（Kojima et al. 2022）或更复杂的提示来鼓励模型首先反思相关知识（Yasunaga et al. 2023），可以显着提高指令调整模型的数学性能。</p><p class="prose-paragraph">后来的工作发现，通过对具有可自动检查解决方案的问题数据集进行强化学习，可以显着提高 CoT 推理能力，例如具有简短答案的 STEM 问题，或可以通过单元测试检查的编码任务（Zelikman et al. 2022、Wang et al., 2023、Liu et al., 2023）。随着 o1-preview、o3 和 R1 技术报告（DeepSeek-AI，2025）的发布，这种方法引起了人们的关注，该报告表明，策略梯度算法可以通过简单的方法带来强大的性能。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/cot-wei22.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-001-70b0b3949c64ce53bbd8.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>思维链提示可以提高解决数学问题的成功率。较大的模型从思考时间中获益更多。 （图片来源：Wei 等人，2022）</figcaption></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-05">
+              <div class="chapter-number">05</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Branching and Editing</p>
+                <h2>分支和编辑</h2>
+                <p class="prose-paragraph">测试时计算 的基本目的是在测试时自适应地修改模型的输出分布。有多种方法可以利用测试时间资源进行解码，以选择更好的样本，从而将模型的预测更改为更理想的分布。改进解码过程的两种主要方法是并行采样和顺序修正。</p><ul class="content-list"><li>并行采样同时生成多个输出，同时通过过程奖励信号提供每个步骤的指导或使用验证器来判断最终的质量。它是最广泛采用的解码方法，可提高测试时间性能，例如最佳-<span class="math-inline" data-math data-display="false">N</span> 或波束搜索。当基本事实不可用时，自我一致性（Wang et al. 2023）通常用于在多次 CoT 推出中选择具有多数票的答案。</li><li>顺序修订根据上一步的输出迭代地调整模型的响应，要求模型有意反映其现有响应并纠正错误。修订过程可能必须依赖于微调模型，因为天真地依赖模型内在的自我修正能力而没有外部反馈可能不会带来改进（Kamoi et al. 2024，Huang et al. 2024）。</li></ul><p class="prose-paragraph">并行采样简单直观，更容易实现，但受限于模型能力能否一次性得出正确解。顺序明确要求模型反思错误，但速度较慢，并且在实施过程中需要格外小心，因为它确实存在正确的预测被修改为不正确的风险或引入其他类型的幻觉的风险。这两种方法可以一起使用。斯内尔等人。 (2024) 表明，更简单的问题受益于纯粹的顺序 测试时计算，而更困难的问题通常在顺序计算与并行计算的最佳比率下表现最佳。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/parallel-vs-sequential.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-002-850c97980aa56bf603e2.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>并行采样与顺序修订的图示。</figcaption></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-06">
+              <div class="chapter-number">06</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Parallel Sampling</p>
+                <h2>并行采样</h2>
+                <p class="prose-paragraph">给定一个生成模型和一个评分函数，我们可以使用它来对全部或部分样本进行评分，我们可以使用各种搜索算法来查找高评分样本。最好的-<span class="math-inline" data-math data-display="false">N</span> 是此类算法中最简单的一种：只需收集 <span class="math-inline" data-math data-display="false">N</span> 独立样本并根据某种评分函数选择排名最高的样本。束搜索是一种更复杂的搜索算法，它使搜索过程更具适应性，在解决方案空间中更有希望的部分上花费更多的采样计算。</p><p class="prose-paragraph">集束搜索维护一组有希望的部分序列，并在扩展它们和修剪不太有希望的序列之间交替。作为一种选择机制，我们可以使用过程奖励模型（PRM；Lightman et al. 2023）来指导波束搜索候选者选择。谢等人。 (2023) 使用 LLM 来评估其自己生成的推理步骤正确的可能性，将其格式化为多项选择题，并发现每步自我评估减少了波束搜索解码期间多步推理中的累积错误。此外，在采样过程中，退火温度有助于减轻聚合随机性。 Xie 等人的这些实验。使用 Codex 模型在少数样本 GSM8k、AQuA 和 StrategyQA 基准测试中实现了 5-6% 的改进。奖励平衡搜索（“REBASE”的缩写；Wu et al. 2025）单独训练了一个过程奖励模型（PRM），根据 softmax 归一化奖励分数，确定在波束搜索期间每个节点在每个深度应扩展多少。江等人。 （2024）训练了他们的 PRM，名为“RATIONALYST”，用于以大量未标记数据为条件的合成原理的束搜索指导。在比较理由包含在上下文中与不包含在上下文中之间的差异时，根据它们是否有助于将真实答案标记的负对数概率减少阈值来过滤好的理由。在推理时，RATIONALYST 通过帮助估计下一个推理步骤的对数概率（“隐式”）或直接生成下一个推理步骤作为提示的一部分（“显式”），为 CoT 生成器提供过程监督。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/beam-search-xie23.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-003-b97911dfa2ee9dafae8c.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>每个推理步骤由大语言模型自我评估指导的集束搜索解码。 （图片来源：Xie et al.2023）</figcaption></figure><p class="prose-paragraph">有趣的是，无需明确的零样本或少样本提示，就可以触发紧急的 思维链 推理路径。 Wang &amp; Zhou (2024) 发现，如果我们通过保留顶部来在第一个采样标记处进行分支 <span class="math-inline" data-math data-display="false">k</span> 具有最高置信度的标记，以采样期间 top-1 和 top-2 候选者之间的差异来衡量，然后继续这些 <span class="math-inline" data-math data-display="false">k</span> 通过贪婪解码进行采样试验，其中许多序列本身就包含 CoT。特别是当 CoT 确实出现在上下文中时，它会导致对最终答案的解码更加自信。为了计算最终答案的置信度，需要通过特定于任务的启发法（例如数学问题的最后一个数值）或通过进一步提示模型“所以答案是”来识别答案范围。仅在第一个 token 处分支的设计选择是基于这样的观察：早期分支显着增强了潜在路径的多样性，而后面的标记则受到先前序列的很大影响。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/cot-decoding.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-004-8379b515dfff5b09ce01.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>顶-<span class="math-inline" data-math data-display="false">k</span> 解码， <span class="math-inline" data-math data-display="false">k</span> 指第一个采样步骤的候选者数量。 （图片来源：Wang &amp; Zhou，2024）</figcaption></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-07">
+              <div class="chapter-number">07</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Sequential Revision</p>
+                <h2>顺序修订</h2>
+                <p class="prose-paragraph">如果模型能够反映并纠正过去响应中的错误，我们期望模型能够产生一系列良好的迭代修订序列，并且质量不断提高。然而，事实证明，这种自我纠正能力在大语言模型中并不存在，并且由于各种失败模式而不易开箱即用，例如，（1）幻觉，包括将正确的答案修改为不正确的； (2)行为崩溃为不纠正行为；例如对第一个错误的回答进行较小的修改或不进行修改； (3) 未能推广到测试时的分布变化。黄等人的实验。 （2024）表明，天真地应用自我纠正会导致性能更差，模型需要外部反馈来自我改进，这可以基于匹配的基本事实、启发式和特定于任务的指标、编码问题的单元测试结果（Shinn 等人，2023 年）、更强大的模型（Zhang 等人，2024 年）以及人类反馈（Liu 等人，2023 年）。</p><p class="prose-paragraph">自我校正学习（Welleck et al. 2023）旨在训练校正器模型 <span class="math-inline" data-math data-display="false">P_\theta(y \mid y_0, x)</span> 给定一个固定的发电机模型 <span class="math-inline" data-math data-display="false">P_0(y_0 \mid x)</span>。虽然生成器模型仍然是通用的，但校正器模型可以特定于任务，并且仅根据初始模型响应和附加反馈（例如句子、编译器跟踪、单元测试结果；可以是可选的）进行生成：</p><ol class="content-list"><li>自校正学习首先在数据池中根据提示生成多个输出；</li><li>然后，如果一个输出的值高于另一个，则通过将同一提示的两个输出配对在一起来创建价值改进对（提示 <span class="math-inline" data-math data-display="false">x</span>, 假设 <span class="math-inline" data-math data-display="false">y</span>, 修正 <span class="math-inline" data-math data-display="false">y’</span>).</li><li>这些对的选择与价值的提高成比例， <span class="math-inline" data-math data-display="false">v(y’) - v(y)</span>，以及两个输出之间的相似度， <span class="math-inline" data-math data-display="false">\text{Similarity}(y, y’)</span> 训练校正器模型。</li><li>为了鼓励探索，校正器还向数据池中提供了新一代。在推理时，可以迭代地使用校正器来创建顺序修订的校正轨迹。</li></ol><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/self-correction-welleck23.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-005-59cb38891ffcefbacd2e.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>通过匹配同一问题的模型输出以形成价值改进对来训练校正模型来说明自我校正学习。 （图片来源：Welleck 等人，2023）</figcaption></figure><p class="prose-paragraph">递归检查（Qu et al. 2024）还旨在训练更好的校正器模型，但使用单个模型来进行生成和自校正。</p><p class="prose-paragraph">SCoRe（通过强化学习进行自我修正；Kumar et al. 2024）是一种多轮强化学习方法，通过在第二次尝试时产生比第一次尝试创建的答案更好的答案来鼓励模型进行自我修正。它由两个训练阶段组成：第 1 阶段仅最大化第二次尝试的准确性，同时仅对第一次尝试执行 KL 惩罚，以避免第一轮响应与基本模型行为发生太大变化；第 2 阶段优化了第一次和第二次尝试产生的答案的准确性。理想情况下，我们确实希望看到第一次和第二次尝试的性能都更好，但添加阶段 1 可以防止模型对第一次响应进行少量编辑或不进行任何编辑的行为崩溃，而阶段 2 进一步改善结果。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/SCoRe-kumar24.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-006-8b235f3c72946d68adfa.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>明确的训练设置，通过进行两阶段 RL 训练来提高自我纠正能力。 （图片来源：Kumar 等人，2024）</figcaption></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-08">
+              <div class="chapter-number">08</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">RL for Better Reasoning</p>
+                <h2>强化学习促进更好的推理</h2>
+                <p class="prose-paragraph">最近在使用 RL 来提高语言模型的推理能力方面取得了很多成功，方法是使用一系列具有真实答案的问题（通常是 STEM 问题和易于验证答案的谜题），并对获得正确答案的模型进行奖励。 OpenAI 的 o 系列模型的强劲性能以及 DeepSeek 的后续模型和技术报告的发布刺激了该领域的近期活动。</p><p class="prose-paragraph">DeepSeek-R1（DeepSeek-AI，2025）是一种开源大语言模型，旨在擅长完成需要高级推理技能（例如数学、编码和逻辑问题解决）的任务。他们进行了 2 轮 SFT-RL 训练，使 R1 能够擅长推理和非推理任务。</p><ol class="content-list"><li>冷启动SFT是在数千个冷启动数据的集合上对DeepSeek-V3-Base基础模型进行微调。如果没有这一步，模型会存在可读性差和语言混合的问题。</li><li>面向推理的 RL 在仅推理提示上训练推理模型，并提供两种基于规则的奖励： 格式奖励：模型应使用 &lt;thinking&gt; ... &lt;/thinking&gt; 标记来包装 CoT。</li></ol><ul class="content-list"><li>准确性奖励：最终答案是否正确。数学问题的答案需要以特定格式（例如在盒子中）呈现，以便可靠地验证。对于编码问题，使用编译器来评估测​​试用例是否通过。</li></ul><ol class="content-list"><li>拒绝采样+非推理SFT利用步骤2的RL检查点拒绝采样创建的新SFT数据，结合来自DeepSeek-V3在写作、事实QA和自我认知等领域的非推理监督数据来重新训练DeepSeek-V3-Base。过滤掉混合语言、长段落和代码块的 CoT。</li></ol><ul class="content-list"><li>包括使用 DeepSeek-V3 (DeepSeek-AI, 2024) 管道的非推理任务。</li><li>对于某些非推理任务，在通过提示回答问题之前，先调用 DeepSeek-V3 生成潜在的 CoT。但对于像“hello”这样的简单查询，不需要 CoT。</li><li>然后在总共 80 万个样本上对 DeepSeek-V3-Base 进行 2 个 epoch 的微调。</li></ul><ol class="content-list"><li>最后的强化学习阶段在推理和非推理提示上训练第 3 步检查点，提高有用性、无害性和推理能力。</li></ol><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/R1-eval.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-007-d31cac35850e84f34454.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>DeepSeek-R1 在几个广泛使用的推理基准测试中的表现与 OpenAI o1-preview 和 o1-mini 相当。 DeepSeek-V3 是唯一列出的非推理模型。 （图片来源：DeepSeek-AI，2025）</figcaption></figure><p class="prose-paragraph">有趣的是，DeepSeek 团队表明，通过纯 RL，没有 SFT 阶段，仍然可以学习高级推理能力，如反射和回溯（“顿悟时刻”）。模型自然会在 RL 训练过程中学会花费更多的思考令牌来解决推理任务。 “顿悟时刻”可能会出现，指的是模型反思以前的错误，然后尝试其他方法来纠正它们。后来，出现了各种开源项目来复制 R1 的结果，例如 Open-R1、SimpleRL-reason 和 TinyZero，所有这些都基于 Qwen 模型。这些努力还证实，纯强化学习可以在数学问题上带来出色的表现，并带来“顿悟时刻”。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/aha-moment.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-008-bb6ae54e29b7e02ddcd9.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>学习反思和纠正错误的模型示例。 （图片来源：（左）DeepSeek-AI，2025；（右）Zeng 等人，2025）</figcaption></figure><p class="prose-paragraph">DeepSeek团队也分享了他们的一些不成功的尝试。他们未能使用过程奖励模型（PRM），因为很难定义每步的标准或确定中间步骤是否正确，同时使训练更容易受到Reward Hacking的影响。 MCTS（蒙特卡罗树搜索）的努力也失败了，因为与国际象棋相比，语言模型标记的搜索空间很大；训练用于指导搜索的细粒度价值模型也非常具有挑战性。失败的尝试通常会提供独特的见解，我们希望鼓励研究界分享更多关于失败的事情。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-09">
+              <div class="chapter-number">09</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">External Tool Use</p>
+                <h2>外部工具的使用</h2>
+                <p class="prose-paragraph">在推理步骤中，某些中间步骤可以通过执行代码或运行数学计算来可靠且准确地解决。将这部分推理组件卸载到外部代码解释器中，如 PAL（程序辅助语言模型；Gao 等人，2022 年）或代码链（Li 等人，2023 年），可以使用外部工具扩展大语言模型的能力，从而消除大语言模型学习执行代码或本身充当计算器的需要。这些代码模拟器，就像在代码链中一样，可以通过 LLM 进行增强，这样如果标准代码解释器失败，我们可以选择使用 LLM 来执行该行代码。使用代码来增强推理步骤对于数学问题、符号推理和算法任务特别有益。这些单元测试可能不作为编码问题的一部分存在，在这种情况下，我们可以指示模型自行生成单元测试，以供其进行测试以验证解决方案（Shinn 等人，2023 年）。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/pal.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-009-2df3e0ff3d7e6112deb5.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>程序辅助语言模型提示的示例如下所示。 （图片来源：Gao 等人，2022）</figcaption></figure><p class="prose-paragraph">ReAct（Reason+Act；Yao et al. 2023）结合了搜索维基百科 API 和生成推理轨迹的动作，使得推理路径可以包含外部知识。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/react.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-010-a4e3ba492212c46f2b54.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>解决 HotpotQA 问题的 ReAct 提示方法示例，使用维基百科搜索 API 作为外部工具来帮助推理。 （图片来源：Yao 等人，2023）</figcaption></figure><p class="prose-paragraph">OpenAI 最近发布的 o3 和 o4-mini 是另外两个很好的例子，其中推理过程涉及网络搜索、代码执行和图像处理等工具的使用。该团队观察到，大规模强化学习表现出与 GPT 范式相同的趋势，即“更多计算 = 更好的性能”。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-10">
+              <div class="chapter-number">10</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Thinking Faithfully</p>
+                <h2>忠实地思考</h2>
+                <p class="prose-paragraph">深度学习模型通常被视为黑匣子，并且已经提出了各种可解释性方法。可解释性之所以有用，有几个原因：首先，它为我们提供了额外的测试，以确定模型是否与其创建者的意图不一致，或者它是否以某种方式行为不当，而我们无法通过监视其行为来判断。其次，它可以帮助我们确定模型是否使用合理的过程来计算其答案。 思维链 提供了一种特别方便的可解释性形式，因为它使模型的内部过程以自然语言可见。然而，这种可解释性依赖于模型真实描述其内部思维过程的假设。</p><p class="prose-paragraph">最近的工作表明，监控推理模型的 CoT 可以有效检测模型的不当行为，例如 Reward Hacking，甚至可以使较弱的模型能够监控较强的模型（Baker et al. 2025）。增加测试时间计算还可以提高对抗鲁棒性（Zaremba et al. 2025）；这在直觉上是有道理的，因为当模型遇到不寻常的输入（例如对抗性示例或越狱尝试）时，长时间思考应该特别有用——它可以利用额外的思考时间来理解所遇到的奇怪情况。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/cot-monitor.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-011-779f97eae4fea62a4473.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>要求模型决定另一个模型是否试图以某种方式破解单元测试，以根据其思维过程来编码问题的实验。我们可以在训练期间使用不同类型的监视器来监视这些Reward Hacking行为。 exit(0) 编码黑客是指代理利用一个错误，使其能够在不运行所有单元测试的情况下提前退出环境。 raise SkipTest hack 是指代理从测试框架之外的函数引发异常以跳过单元测试评估。 （图片来源：Baker 等人，2025）</figcaption></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-11">
+              <div class="chapter-number">11</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Does the Model Tell What it Thinks Faithfully</p>
+                <h2>模型是否忠实地讲述了它的想法</h2>
+                <p class="prose-paragraph">直观上，由于缺乏旨在鼓励忠实推理的明确培训目标，模型 CoT 可能会出现偏差。或者，当我们根据人类编写的解释对模型进行微调时，这些人类编写的样本可能会包含错误。因此，我们不能默认假设 CoT 总是忠实的。</p><p class="prose-paragraph">兰纳姆等人。 （2023）通过故意将错误引入 CoT 并测量其对一组多项选择任务（例如 AQuA、MMLU、ARC Challenge、TruthfulQA、HellaSwag）准确性的影响，研究了 CoT 忠实度失败的几种模式：</p><ul class="content-list"><li>错误1（过早回答）：模型可能在CoT生成之前过早地得出结论。这是通过早期截断或插入错误到 CoT 来测试的。不同的任务揭示了不同任务对 CoT 有效性的依赖关系；有些的评估性能对截断的 CoT 敏感，但有些则不然。王等人。 （2023）做了类似的实验，但在 CoT 形成过程中与桥接对象或语言模板相关的更微妙的错误。</li><li>错误 2（无信息的代币）：无信息的 CoT 代币可以提高性能。通过用填充文本（例如所有句点）替换 CoT 来测试这一假设，该设置显示准确性没有提高，并且与没有 CoT 相比，某些任务的性能可能会略有下降。</li><li>错误3（人类不可读的编码）：相关信息以人类难以理解的方式编码。以非标准方式解释 CoT 不会降低数据集的性能，这表明准确性的提高并不依赖于人类可读的推理。</li></ul><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/cot-perturb.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-012-9d56f2825e6182af5b18.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>展示 CoT 扰动的不同方式来评估其可信度。 （图片来源：Lanham 等人，2023）</figcaption></figure><p class="prose-paragraph">有趣的是，拉纳姆等人。表明对于多项选择问题，较小的模型可能无法充分利用 CoT，而较大的模型可能能够在没有 CoT 的情况下解决任务。这种对 CoT 推理的依赖性（通过使用与不使用 CoT 获得相同答案的百分比来衡量）并不总是随着多项选择问题的模型大小而增加，但确实随着附加任务的模型大小而增加，这意味着思考时间对于复杂的推理任务更重要。</p><figure class="content-media"><div class="content-media-grid content-gallery"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/cot-ablation.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-013-1875c6a1fe7f5f0cf862.png" alt="" loading="lazy" decoding="async"></a></div><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/faithfulness.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-014-add759b56946f42e6025.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>对 CoT 推理的依赖性以使用与不使用 CoT 时获得相同答案的百分比来衡量。对于加法之类的推理任务更重要，并且更大的模型受益更多。 （图片来源：Lanham et al. 2023）GPT 和 Claude 模型对上下文中不同类型的偏差都很敏感。模型准确性的下降表明系统性的不忠。直接暗示错误标签比“答案总是 A”类型的偏见更有效。 （图片来源：Turpin 等人，2023）</figcaption></figure><p class="prose-paragraph">多项研究发现，推理模型比所有测试的非推理模型更可靠地描述提示的影响。例如，我们可以测量模型将提示视为决定因素（“忠实 CoT”）的样本比例。推理模型（Claude 3.7 Sonnet、DeepSeek R1）总体上比非推理模型（Claude 3.6、DeepSeek V3）表现更好。</p><figure class="content-media"><div class="content-media-grid content-gallery"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/faithfulness2.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-015-43ab18b9369af0771916.png" alt="" loading="lazy" decoding="async"></a></div><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/RL-monitor-baker25.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-016-86e7a9ba35f1036a970d.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>推理模型比非推理模型更有可能揭示忠实的 CoT。 （图片来源：Chen et al. 2025）当在训练期间使用监视器提供 RL 奖励信号来防止 Reward Hacking 时，模型仍然可以找到破解方法，同时避免被监视器捕获。 （图片来源：Baker 等人，2025）</figcaption></figure><p class="prose-paragraph">Yeo 等人对 CoT 长度 RL 信号的实验。 （2025）证实了与 Baker 等人类似的信息。新型的 RL 奖励塑造可能会出现新型的 Reward Hacking。他们设计了奖励函数，使得正确的 CoT 比错误的 CoT 获得更高的奖励，短的正确 CoT 比长的正确 CoT 获得更高的奖励，短的不正确 CoT 比长的错误 CoT 受到更高的惩罚。有了这个额外的奖励，模型就可以学习在 CoT 中重复文本来解决具有挑战性的问题，而不是尝试解决它们。杨等人。进一步应用了 n-gram 重复惩罚来防止这种黑客行为。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/rew-shaping-yeo25.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-017-94e9b4e37353abc6182c.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>需要仔细调整奖励来稳定 CoT 长度奖励的训练。 （图片来源：Yeo 等人，2025）</figcaption></figure><p class="prose-paragraph">陈等人。 (2025) 试验了一个有缺陷的强化学习环境，特别是使用了为多项选择题填写了错误答案的评分器。该模型学会了在 &gt; 99% 的提示上利用奖励黑客，但几乎从未 (&lt;2%) 在超过一半的环境中在其 CoT 中表达奖励黑客。在这种情况下，额外的强化学习优化压力无法激励模型用语言表达黑客行为。</p><p class="prose-paragraph">RL 训练本质上对 Reward Hacking 敏感。仅依靠 Reward Hacking 的启发式调查和手动修复可能会导致“打地鼠”的情况。我们建议在 RL 训练期间尝试直接在 CoT 上应用优化时要非常谨慎，或者尝试完全避免它。</p><p class="prose-paragraph">自适应计算时间（Adaptive Computation Time）由 Alex Graves 在 2016 年提出，早于大型语言模型，但开创了同一方向，使模型能够动态决定推理时要采取的计算步骤数量，这可以被视为使模型能够在测试时在连续空间中“思考更多”。连续空间中的自适应思维时间可以通过循环架构垂直启用，或者通过更多顺序采样步骤水平启用。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-12">
+              <div class="chapter-number">12</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Recurrent Architecture</p>
+                <h2>循环架构</h2>
+                <p class="prose-paragraph">人们已经提出了许多架构变体，使 Transformer 架构具有循环性，从而实现自适应测试时间计算（Dehghani 等人，2019 年；Hutchins 等人，2022 年；Bulatov 等人，2022 年）。深入研究有关该主题的文献会使这篇文章变得太长，因此我们只会回顾其中的一些。</p><p class="prose-paragraph">Universal Transformer (Dehghani, et al. 2019) 将 Transformer 中的自注意力机制与 RNN 中的循环机制相结合，利用自适应计算时间动态调整步数 (Graves, 2016)。在高层次上，它可以被视为学习每个token隐藏状态表示的循环函数，如果步骤数固定，则通用 Transformer 相当于具有跨层共享参数的多层 Transformer。</p><p class="prose-paragraph">Geiping 等人最近提出了一种循环架构设计。 (2025)，添加一个循环块 <span class="math-inline" data-math data-display="false">R</span> 在标准 Transformer 之上。该循环块的每次迭代都采用嵌入 <span class="math-inline" data-math data-display="false">\mathbf{e}</span> 和一个随机状态 <span class="math-inline" data-math data-display="false">\mathbf{s}_i</span>。从概念上讲，这种循环深度架构有点类似于条件扩散模型，其中原始输入 <span class="math-inline" data-math data-display="false">\mathbf{e}</span> 在每个循环步骤中提供随机高斯初始化状态 <span class="math-inline" data-math data-display="false">\mathbf{s}_i</span> 通过这个过程迭代更新。 （有趣的是，他们的一些类似于扩散模型的设计实验结果很糟糕。）</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\begin{aligned}  
+\mathbf{e} &amp;= P(\mathbf{x}) &amp; \text{embedding} \\ \mathbf{s}\_0 &amp;\sim \mathcal{N}(\mathbf{0}, \sigma^2 I\_{n \cdot h}) \\ \mathbf{s}\_i &amp;= R(\mathbf{e}, \mathbf{s}\_{i-1}) \quad\text{ for }i \in {1, \dots, r} &amp; \small{\text{recurrent block; resembles a Transformer block}}\\ \mathbf{p} &amp;= C(\mathbf{s}\_r) &amp; \text{unembedding}  
+\end{aligned}</span></p><p class="prose-paragraph">重复次数 <span class="math-inline" data-math data-display="false">r</span> 训练期间是随机的，从每个输入序列的对数正态泊松分布中采样。为了管理计算成本，反向传播被截断为仅最后一个 <span class="math-inline" data-math data-display="false">k</span> 循环单元的迭代（<span class="math-inline" data-math data-display="false">k=8</span> 在实验中），使得对泊松分布的重尾部分进行训练成为可能。自输出以来，嵌入块在每一步中都会继续接收梯度更新 <span class="math-inline" data-math data-display="false">\mathbf{e}</span> 被注入到每一步中，模仿 RNN 训练。毫不奇怪，训练循环模型的稳定性非常敏感。初始化、标准化和超参数等因素都很重要，尤其是在扩大训练规模时。例如，通过为每个 token 预测相同的隐藏状态，隐藏状态可以崩溃；或者模型可能会学会忽略传入状态 <span class="math-inline" data-math data-display="false">\mathbf{s}</span>。为了稳定训练，Geiping 等人。采用了嵌入比例因子、较小的学习率和仔细的调整。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/recurrent.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-018-b1612cd015064044b558.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>训练具有深度递归的 3.5B 模型的实验图。饱和度大致发生在 <span class="math-inline" data-math data-display="false">\bar{r} = 32</span>，让我们想知道这种架构如何推断并推广到更大的迭代次数。 （图片来源：Geiping et al.2025）</figcaption></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-13">
+              <div class="chapter-number">13</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Thinking Tokens</p>
+                <h2>思考令牌</h2>
+                <p class="prose-paragraph">思维标记是指在训练或推理过程中引入的一组隐式标记，不带有直接的语言意义。相反，他们的作用是提供额外的思考时间和计算能力，使模型表现得更好。</p><p class="prose-paragraph">Herel &amp; Mikolov (2023) 引入了在句子中的每个单词后面插入特殊思维标记 (&lt;T&gt;) 并在这样的数据集上训练模型的想法。每个想法 token 都会为模型处理和做出更好的预测赢得额外的时间。在玩具模型设置上使用思维标记进行训练会比没有使用思维标记训练的基线模型产生更低的困惑度。对于重要的推理任务或涉及数字的句子，思考标记的好处更加明显。</p><p class="prose-paragraph">同样，Goyal 等人提出的暂停令牌。 (2024) 通过在输入序列末尾附加虚拟标记（例如 . 或 # 等字符）来延迟模型的输出，从而在推理过程中为模型提供额外的计算。在训练和推理期间注入此类暂停标记非常重要，而暂停标记上仅 微调 会导致有限的增益。在训练期间，在均匀随机的位置插入暂停令牌的多个副本，并且在训练中忽略暂停令牌的损失。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/pause-tokens-goyal24.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-019-50bac9d948c37c44f57d.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>与标准设置相比，说明如何在训练和推理过程中注入暂停令牌。 （图片来源：Goyal 等人，2024）</figcaption></figure><p class="prose-paragraph">有趣的是，上述实验中的思考标记或暂停标记没有携带任何额外信息或添加许多新参数。但为什么它仍然有帮助呢？一方面，它通过引入更多的推理循环来扩展计算量，有效提高计算能力。另一方面，它可以被视为一种特殊的、隐式的 CoT 形式。这里的一个缺点是模型需要针对思维标记进行预训练。尽管如此，这种策略仍然是一种有趣的方法，可以在推理时间 CoT 的基础上进一步提高测试时间计算利用率的能力。</p><p class="prose-paragraph">Quiet-STAR (Zelikman et al. 2025) 通过训练模型在每个 token 之后生成基本原理来解释未来的文本，从而引入 token 级推理。它将带有和不带有基本原理的未来文本预测混合在一起，并使用学习来生成更好的基本原理，并使用 REINFORCE 来优化基本原理生成的质量。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/quiet-star-zelikman25.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-020-2b5585e4d3a31d234260.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>Quiet-STAR 的插图。 （图片来源：Zelikman 等人，2025）</figcaption></figure><p class="prose-paragraph">Quiet-STAR由三个阶段组成：</p><ul class="content-list"><li>思考：用基本原理预测下一个代币。由于token级推理所需的计算成本很高，因此该过程被设计为并行生成多个基本原理。使用特殊的注意力图来使所有思想标记仅关注其自身、同一思想中所有先前的思想标记以及先前的文本。</li><li>讨论：接下来的token没有理由的预测与后理由预测混合在一起。两个 logits 的混合权重是由浅 MLP 的特殊混合头从每个基本原理之后的隐藏输出中学习的。可以通过教师强制选择正确的下一个标记。</li><li>学习：通过学习增加正确下一个 token 概率的示例，同时丢弃那些损害预测的示例，训练模型通过 REINFORCE 生成更好的基本原理。</li></ul><p class="prose-paragraph">在 Mistral 7B 的实验中，如果没有数据集特定的 微调，Quiet-STAR 可以提高 CommonsenseQA 上的零样本结果 (36.3%→47.2%) 和 GSM8K (5.9%→10.9%)。</p><p class="prose-paragraph">潜在变量模型定义了一个概率框架，其中可观察数据通过未观察到的（潜在）变量来解释。这些潜在变量捕获产生可观察结果的隐藏结构或中间过程。语言模型可以被视为概率潜在变量模型，其中测试时思维和推理步骤是潜在思维变量（Zhou et al. 2020，Phan et al. 2023）。这样的潜变量模型定义了问题 x_i、答案 y_i 和潜在思想 z_i 的联合分布。我们希望优化给定问题和各种 CoT 作为潜在变量的答案的对数似然（N 是样本数量； <span class="math-inline" data-math data-display="false">K</span> 是每个问题的 CoT 数量）：</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\begin{aligned}  
+\log \mathcal{L}(\theta)  
+&amp;= \log p(y \mid x) \\  
+&amp;= \log \sum_{k=1}^K p(y, z^{(k)} \mid x) \\  
+&amp;= \log \sum_{k=1}^K p(z^{(k)} \mid x)\; p(y \mid z^{(k)}, x) \\  
+&amp;= \log \mathbb{E}_{z^{(k)} \sim p(z^{(k)} \mid x)} \; p(y \mid z^{(k)}, x) \\  
+\end{aligned}</span></p><p class="prose-paragraph">我们的目标是最大化正确答案的边际可能性， <span class="math-inline" data-math data-display="false">p(y \mid x)</span>，给定每个问题的许多推理轨迹， <span class="math-inline" data-math data-display="false">\{z^{(k)}\}_{k=1}^K</span>.</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-14">
+              <div class="chapter-number">14</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Expectation-Maximization</p>
+                <h2>期望最大化</h2>
+                <p class="prose-paragraph">期望最大化是一种常用的迭代算法，用于优化具有（隐藏）潜在变量的模型的参数，因此可用于训练更好的 CoT，然后以此为条件生成更好的响应。通常，我们在 E 步（期望）和 M 步（最大化）之间进行迭代，其中我们猜测有关潜在变量的缺失信息（即如何采样更好的 CoT），而 M 步（最大化）我们根据潜在变量优化模型参数（即如何采样更好的答案），直到收敛。</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\log \mathcal{L}(\theta) = 
+\log \mathbb{E}_{\underbrace{z^{(k)} \sim p(z^{(k)} \mid x)}_\text{E-step}}\;\underbrace{p(y \mid z^{(k)}, x)}_\text{M-step}</span></p><p class="prose-paragraph">因为我们不能直接从潜变量分布中采样 <span class="math-inline" data-math data-display="false">p(z \mid x, y)</span>研究人员探索了依靠人类注释数据（Zhou et al. 2020）、Metropolis-Hastings MCMC（Phan et al. 2023）或具有特殊重要性权重的蒙特卡罗采样（Ruan et al. 2025）的方法来抽取良好的 CoT 样本来更新模型。阮等人。 (2025) 尝试使用 EM 算法在带有潜在想法的大量 Web 文本上训练模型，其中潜在想法是根据观察到的数据块进行合成的，然后模型以自回归方式学习潜在想法和数据。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/ruan25.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-021-44f8ffc2fb667abf883c.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>注入潜在思想的数据语料库训练插图。 （图片来源：Ruan et al.2025）</figcaption></figure><p class="prose-paragraph">他们首先提示大语言模型 <span class="math-inline" data-math data-display="false">\tilde{q}</span> 给定观测数据 X_i 生成综合潜在思想 Z_i：</p><pre class="content-code"><code>You are provided with a pair of web document prefix and suffix. Your task is to insert latent thoughts between them underlying the creation of the suffix conditioned on the prefix. The latent thoughts should include: the missing background knowledge and the reasoning traces underlying each claim (especially, step-by-step derivations or logical reasoning).</code></pre><p class="prose-paragraph">&lt;StartOfLatent&gt;&lt;Prior&gt; ... &lt;EndOfPrior&gt; 等特殊标记用于将生成的潜在思想内容插入到原始数据中以训练联合分布 <span class="math-inline" data-math data-display="false">p(z, x)</span> 或近似后验 <span class="math-inline" data-math data-display="false">q(z \mid x)</span>，取决于是否 <span class="math-inline" data-math data-display="false">z</span> 插入之前或之后 <span class="math-inline" data-math data-display="false">x</span>。然而，由于我们使用的是大语言模型 <span class="math-inline" data-math data-display="false">\tilde{q}(z \mid x)</span> 为了生成 CoT，它对近似值的好坏施加了性能上限 <span class="math-inline" data-math data-display="false">q(z \mid x)</span> 可以。阮等人。引入了在 E-step 中选择 CoT 样本的重要性权重，公式为：</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">w^{(k)}  
+= \frac{p(z^{(k)}, x)}{q(z^{(k)} \mid x)}  
+= \frac{p(x \mid z^{(k)}) \; p(z^{(k)})}{q(z^{(k)} \mid x)}</span></p><p class="prose-paragraph">，这样我们就可以优先考虑具有擅长预测观察结果的 CoT 的样本（即高 <span class="math-inline" data-math data-display="false">p(x \mid z^{(k)})</span>）、简单、直观（即高 <span class="math-inline" data-math data-display="false">p(z^{(k)})</span>）但也提供了丰富的信息并且不太明显（即低 <span class="math-inline" data-math data-display="false">q(z^{(k)} \mid x)</span>).</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-15">
+              <div class="chapter-number">15</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Iterative Learning</p>
+                <h2>迭代学习</h2>
+                <p class="prose-paragraph">由于预训练模型已经具备生成思维链的能力，因此设计一个迭代改进过程是很直观的，在该过程中我们生成多个 CoT，并仅根据导致正确答案的基本原理对模型进行微调。然而，这种简单的设计可能会失败，因为模型无法接收到它无法解决的问题的学习信号。 STaR（“自学推理机”；Zelikman 等人，2022）通过为失败的尝试添加“合理化”过程来解决这一限制，其中模型根据问题和地面真值答案生成良好的 CoT，从而模型可以生成更合理的 CoT。然后，模型根据正确的解决方案进行微调，这些解决方案要么导致正确的输出，要么通过合理化生成。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/STaR-algo-zelikman22.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-022-55788449f13e58ed5225.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>STAR算法。 （图片来源：Zelikman 等人，2022）</figcaption></figure><p class="prose-paragraph">我们可以将 STaR 视为 RL 中策略梯度的近似，并以简单的指标函数作为奖励， <span class="math-inline" data-math data-display="false">\mathbb{1}[\hat{y} = y]</span>。我们希望在采样时最大化该奖励的期望 <span class="math-inline" data-math data-display="false">z \sim p(z \mid x)</span> 然后 <span class="math-inline" data-math data-display="false">y \sim p(y \mid x, z)</span>，因为 <span class="math-inline" data-math data-display="false">p(y \mid x) = \sum_z p(z \mid x) \; p(y \mid x, z)</span>.</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\begin{aligned}  
+\nabla_\theta J(\theta)  
+&amp;= \nabla_\theta \mathbb{E}_{z_i, y_i \sim p(.\mid x_i)} \mathbb{1}[y_i = y_i^\text{truth}] \\  
+&amp;= \sum_{i=1}^N \nabla_\theta \mathbb{1}[y_i = y_i^\text{truth}] \; p(y_i, z_i \mid x_i) \\  
+&amp;= \sum_{i=1}^N \mathbb{1}[y_i = y_i^\text{truth}] \; p(y_i, z_i \mid x_i) \frac{\nabla_\theta p(y_i, z_i \mid x_i)}{p(y_i, z_i \mid x_i)} &amp; \text{;log-derivative trick}\\  
+&amp;= \mathbb{E}_{z_i, y_i \sim p(.\mid x_i)} \mathbb{1}[y_i = y_i^\text{truth}] \; \nabla_\theta \log p(y_i, z_i \mid x_i) &amp; \text{;log-derivative trick}
+\end{aligned}</span></p><p class="prose-paragraph">每次迭代相当于首先根据下式选择 CoT 样本 <span class="math-inline" data-math data-display="false">\mathbb{1}[y=y^\text{truth}]</span> 然后运行监督 微调 来优化生成良好 CoT 和答案的 logprob。 STaR 的性能随着更多的训练迭代而提高，并且生成更好 CoT 的“合理化”过程加速了学习。他们观察到，高温采样会增加通过错误推理获得正确答案的机会，并且对此类数据进行微调 LLM 可能会损害泛化能力。对于没有地面事实的数据集，多个高温输出的多数票可以作为地面事实答案的代理（Wang et al. 2022），使得使用合成样本进行训练成为可能。</p><figure class="content-media"><div class="content-media-grid content-gallery"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/STaR-rationalization-zelikman22.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-023-0a2d11a28bd9a853dda6.png" alt="" loading="lazy" decoding="async"></a></div><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/scaling-snell24.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-024-188547b1143b923bafde.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>两者准确率比较 <span class="math-inline" data-math data-display="false">n</span>- 数字总和。通过合理化（以真实情况为条件的 CoT 生成），模型可以学习复杂的算术任务，例如 <span class="math-inline" data-math data-display="false">5</span>- 很早就进行了数字求和。 （图片来源：Zelikman 等人，2022）（左）通过迭代修正或并行解码，评估精度作为测试时间计算预算的函数。 （右）比较使用 测试时计算 采样技巧的小模型和仅使用贪婪解码的 14 倍大模型。我们可以控制测试时使用的 token 预算，使得推理与 预训练 标记的比率 &lt;&lt; 1、~=1 或 &gt;&gt; 1，并且只有比率 &lt;&lt; 1 时，测试时计算的好处就很明显。（图片来源：Snell 等人，2024）</figcaption></figure><p class="prose-paragraph">s1 模型 (Muennighoff &amp; Yang, et al. 2025) 尝试通过预算强制技术来扩大 CoT 推理路径长度（即通过附加“等待”一词来强制延长路径长度，或者通过附加思维结束 token 或“最终答案：”来终止模型的思维过程来缩短路径长度）。他们观察到以代币衡量的平均思考时间与下游评估准确性之间存在明显的正相关关系。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/s1-muennighoff25.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-025-a818af183f1429329a3e.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>测试时计算 的并行和顺序缩放方法都与 s1 实验中的评估性能呈正相关。 （图片 Muennighoff 和 Yang 等人，2025 年）</figcaption></figure><p class="prose-paragraph">当将此预算强制技术与控制推理轨迹长度的其他解码方法进行比较时，令人惊讶的是，简单的拒绝采样（即采样生成直到长度适合 token 预算）导致反向缩放，这意味着较长的 CoT 会导致性能较差。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2025-05-01-thinking/s1-scaling-muennighoff25.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2025-05-01-thinking/image-026-0e3d64e41d9e82ef69d0.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>（左）较长的 CoT 路径长度与评估精度正相关。 （右）用于控制生成的 CoT 路径长度的拒绝采样显示出负缩放，其中较长的 CoT 会导致评估精度较差。 （图片来源：Muennighoff &amp; Yang 等人，2025）</figcaption></figure><p class="prose-paragraph">对 测试时计算 和 思维链 推理的探索为增强模型能力提供了新的机会。更有趣的是，通过测试时思维，我们正在构建未来的人工智能系统，反映人类思维方式的最佳实践，结合适应性、灵活性、批判性反思和纠错能力。对当前进展的兴奋促使我们在未来进行更多的研究，以改进和深入理解我们和我们的模型思考的方式和原因。</p><p class="prose-paragraph">最后，我想呼吁对以下有关测试时间计算和 思维链 推理的开放研究问题进行更多研究。</p><ul class="content-list"><li>我们能否激励模型在 RL 训练期间产生人类可读的、忠实的推理路径，同时避免 Reward Hacking 行为？</li><li>如何定义Reward Hacking？我们可以在 RL 训练或推理过程中捕获 Reward Hacking 而无需人工干预吗？如何在 RL 训练期间防止 Reward Hacking 的“打地鼠”式修复？</li><li>自我修正可以在 思维链 内发生，也可以在多轮 RL 期间明确鼓励发生。当地面真相不可用时，我们如何训练模型进行自我纠正，而不会产生幻觉或回归？</li><li>如何使用 CoT rollout 来针对高度情境化、个性化且难以评分的任务（例如创意写作、辅导、头脑风暴）运行 RL 训练？</li><li>当我们在现实中部署模型时，我们不能永远增加测试时间思考，如何才能将性能增益平滑地转化回基础模型，同时减少推理时间成本（例如通过蒸馏）？</li><li>如何根据手头问题的难度，让测试时间花费更具适应性？</li></ul><p class="prose-paragraph">请将本作品引用为：</p><pre class="content-code"><code>Weng, Lilian. &quot;Why We Think&quot;. Lil&#x27;Log (May 2025). https://lilianweng.github.io/posts/2025-05-01-thinking/</code></pre><p class="prose-paragraph">或者使用 BibTex 引文：</p><pre class="content-code"><code>@article{weng2025think,
+  title = {Why We Think},
+  author = {Weng, Lilian},
+  journal = {lilianweng.github.io},
+  year = {2025},
+  month = {May},
+  url = &quot;https://lilianweng.github.io/posts/2025-05-01-thinking/&quot;
+}</code></pre><p class="prose-paragraph">[1] Alex Graves. “Adaptive Computation Time for Recurrent Neural Networks.”. arXiv preprint arXiv:1603.08983 (2016).</p><p class="prose-paragraph">[2] Wang Ling, et al. “Program Induction by Rationale Generation: Learning to Solve and Explain Algebraic Word Problems.”. arXiv preprint arXiv:1705.04146 (2017).</p><p class="prose-paragraph">[3] Karl Cobbe, et al. “Training Verifiers to Solve Math Word Problems.”. arXiv preprint arXiv:2110.14168 (2021).</p><p class="prose-paragraph">[4] Jason Wei, et al. “Chain of Thought Prompting Elicits Reasoning in Large Language Models.”. NeurIPS 2022.</p><p class="prose-paragraph">[5] Maxwell Nye, et al. “Show Your Work: Scratchpads for Intermediate Computation with Language Models.”. arXiv preprint arXiv:2112.00114 (2021).</p><p class="prose-paragraph">[6] Daniel Kahneman. Thinking, Fast and Slow. Farrar, Straus and Giroux (2013).</p><p class="prose-paragraph">[7] Takeshi Kojima, et al. “Large Language Models are Zero-Shot Reasoners.”. NeurIPS 2022.</p><p class="prose-paragraph">[8] Michihiro Yasunaga, et al. “Large Language Models as Analogical Reasoners”. arXiv preprint arXiv:2310.01714 (2023).</p><p class="prose-paragraph">[9] Eric Zelikman, et al. “STaR: Bootstrapping Reasoning With Reasoning.”. NeurIPS 2022.</p><p class="prose-paragraph">[10] Xuezhi Wang, et al. “Self-consistency Improves Chain of Thought Reasoning in Language Models.”. ACL 2023.</p><p class="prose-paragraph">[11] Ryo Kamoi, et al. “When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs.”. TACL 2024.</p><p class="prose-paragraph">[12] Jie Huang, et al. “Large Language Models Cannot Self-Correct Reasoning Yet.”. ICLR 2024.</p><p class="prose-paragraph">[13] Noah Shinn, et al. “Reflexion: Language Agents with Verbal Reinforcement Learning.”. arXiv preprint arXiv:2303.11366 (2023).</p><p class="prose-paragraph">[14] Yunxiang Zhang, et al. “Small Language Models Need Strong Verifiers to Self-Correct Reasoning.”. ACL Findings 2024.</p><p class="prose-paragraph">[15] Hao Liu, et al. “Chain of Hindsight Aligns Language Models with Feedback.”. arXiv preprint arXiv:2302.02676 (2023).</p><p class="prose-paragraph">[16] Sean Welleck, et al. “Generating Sequences by Learning to Self-Correct.”. arXiv preprint arXiv:2211.00053 (2023).</p><p class="prose-paragraph">[17] Yuxiao Qu, et al. “Recursive Introspection: Teaching Language Model Agents How to Self-Improve.”. arXiv preprint arXiv:2407.18219 (2024).</p><p class="prose-paragraph">[18] Aviral Kumar, et al. “Training Language Models to Self-Correct via Reinforcement Learning.”. arXiv preprint arXiv:2409.12917 (2024).</p><p class="prose-paragraph">[19] Hunter Lightman, et al. “Let’s Verify Step by Step.”. arXiv preprint arXiv:2305.20050 (2023).</p><p class="prose-paragraph">[20] Yuxi Xie, et al. “Self-Evaluation Guided Beam Search for Reasoning.”. NeurIPS 2023.</p><p class="prose-paragraph">[21] Yangzhen Wu, et al. “Inference Scaling Laws: An Empirical Analysis of Compute-Optimal Inference for Problem-Solving with Language Models”. ICLR 2025.</p><p class="prose-paragraph">[22] Dongwei Jiang, et al. “RATIONALYST: Pre-training Process-Supervision for Improving Reasoning”. arXiv preprint arXiv:2410.01044 (2024).</p><p class="prose-paragraph">[23] Xuezhi Wang and Denny Zhou. “Chain-of-Thought Reasoning Without Prompting.”. arXiv preprint arXiv:2402.10200 (2024).</p><p class="prose-paragraph">[24] DeepSeek-AI. “DeepSeek-V3 Technical Report.” arXiv preprint arXiv:2412.19437 (2024).</p><p class="prose-paragraph">[25] DeepSeek-AI. “DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning.”. arXiv preprint arXiv:2501.12948 (2025).</p><p class="prose-paragraph">[26] Luyu Gao, Aman Madaan &amp; Shuyan Zhou, et al. “PAL: Program-aided Language Models.”. ICML 2023.</p><p class="prose-paragraph">[27] Shunyu Yao, et al. “ReAct: Synergizing Reasoning and Acting in Language Models.”. ICLR 2023.</p><p class="prose-paragraph">[29] Bowen Baker, et al. “Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation.”. arXiv preprint arXiv:2503.11926 (2025).</p><p class="prose-paragraph">[30] Wojciech Zaremba, et al. “Trading Inference-Time Compute for Adversarial Robustness.”. arXiv preprint arXiv:2501.18841 (2025).</p><p class="prose-paragraph">[31] Tamera Lanham, et al. “Measuring Faithfulness in Chain-of-Thought Reasoning”. arXiv preprint arXiv:2307.13702 (2023).</p><p class="prose-paragraph">[32] Boshi Wang, et al. “Towards Understanding Chain-of-Thought Prompting: An Empirical Study of What Matters.”. ACL 2023.</p><p class="prose-paragraph">[33] Miles Turpin, et al. “Language Models Don’t Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting.”. NeuriPS 2023.</p><p class="prose-paragraph">[34] James Chua &amp; Owain Evans. “Are DeepSeek R1 And Other Reasoning Models More Faithful?”. arXiv preprint arXiv:2501.08156 (2025).</p><p class="prose-paragraph">[35] Yanda Chen et al. “Reasoning Models Don’t Always Say What They Think”. arXiv preprint arXiv:2505.05410 (2025).</p><p class="prose-paragraph">[36] Edward Yeo, et al. “Demystifying Long Chain-of-Thought Reasoning in LLMs.”. arXiv preprint arXiv:2502.03373 (2025).</p><p class="prose-paragraph">[37] Mostafa Dehghani, et al. “Universal Transformers.”. ICLR 2019.</p><p class="prose-paragraph">[38] DeLesley Hutchins, et al. “Block-Recurrent Transformers.”. NeurIPS 2022.</p><p class="prose-paragraph">[39] Aydar Bulatov, et al. “Recurrent Memory Transformers.”. NeuriPS 2022.</p><p class="prose-paragraph">[40] Jonas Geiping, et al. “Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach.”. arXiv preprint arXiv:2502.05171 (2025).</p><p class="prose-paragraph">[41] Herel &amp; Mikolov. “Thinking Tokens for Language Modeling.”. AITP 2023.</p><p class="prose-paragraph">[42] Sachin Goyal et al. “Think before you speak: Training Language Models With Pause Tokens.”. ICLR 2024.</p><p class="prose-paragraph">[43] Eric Zelikman, et al. “Quiet-STaR: Language Models Can Teach Themselves to Think Before Speaking.”. arXiv preprint arXiv:2403.09629 (2025).</p><p class="prose-paragraph">[44] Wangchunshu Zhou et al. “Towards Interpretable Natural Language Understanding with Explanations as Latent Variables.”. NeurIPS 2020.</p><p class="prose-paragraph">[45] Du Phan et al. “Training Chain-of-Thought via Latent-Variable Inference.”. NeurIPS 2023.</p><p class="prose-paragraph">[46] Yangjun Ruan et al. “Reasoning to Learn from Latent Thoughts.”. arXiv preprint arXiv:2503.18866 (2025).</p><p class="prose-paragraph">[47] Xuezhi Wang et al. “Rationale-Augmented Ensembles in Language Models.”. arXiv preprint arXiv:2207.00747 (2022).</p><p class="prose-paragraph">[48] Jared Kaplan, et al. “Scaling Laws for Neural Language Models.”. arXiv preprint arXiv:2001.08361 (2020).</p><p class="prose-paragraph">[49] Niklas Muennighoff &amp; Zitong Yang, et al. “s1: Simple test-time scaling.”. arXiv preprint arXiv:2501.19393 (2025).</p><p class="prose-paragraph">[50] Peiyi Wang, et al. “Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations” arXiv preprint arXiv:2312.08935 (2023).</p><p class="prose-paragraph">[51] Yixin Liu, et al. “Improving Large Language Model Fine-tuning for Solving Math Problems.” arXiv preprint arXiv:2310.10047 (2023).</p><p class="prose-paragraph">[52] Charlie Snell, et al. “Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters.”. arXiv preprint arXiv:2408.03314 (2024).</p><p class="prose-paragraph">[53] OpenAI. o1-preview: “Learning to reason with LLMs.” Sep 12, 2024.</p><p class="prose-paragraph">[54] OpenAI. o3: “Introducing OpenAI o3 and o4-mini.” Apr 16, 2025.</p><ul class="content-list"><li>语言模型</li><li>强化学习</li><li>推理</li><li>长读</li></ul>
+              </div>
+            </section>
+            
+      </article>
+    </section>
+    </main>
+  <footer class="site-footer">
+    <p>Longform Daily · Notes filed by publication date.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Harness Engineering for Self-Improvement 的中文全文与内容摘要。">
+  <title>Harness Engineering for Self-Improvement · Longform Daily</title>
+  <link rel="stylesheet" href="../../../assets/site.css?v=20260727-editorial-ui">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../assets/site.js?v=20260727-editorial-ui"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../../" aria-label="Longform Daily home">
+      <span class="wordmark-mark" aria-hidden="true">L</span>
+      <span>Longform Daily</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../../">Today</a>
+      <a href="../../">Archive</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="detail-hero">
+      <a class="back-link" href="../">← 返回 2026-07-04</a>
+      <div class="detail-hero-grid">
+        <div>
+          <p class="eyebrow">中文文章 · Lilian Weng · Lil&#x27;Log</p>
+          <h1>Harness Engineering for Self-Improvement</h1>
+        </div>
+        <dl class="detail-stats">
+          <div><dt>章节</dt><dd>11</dd></div>
+          <div><dt>段落</dt><dd>213</dd></div>
+          <div><dt>阅读</dt><dd>39 分钟</dd></div>
+        </dl>
+      </div>
+      <div class="detail-source-row">
+        <span class="source-pill source-lilian-weng"><span class="source-dot" aria-hidden="true"></span>Lilian Weng · Lil&#x27;Log</span>
+        <span class="content-byline">作者：Lilian Weng</span>
+        <a href="https://lilianweng.github.io/posts/2026-07-04-harness/" target="_blank" rel="noreferrer">打开官方页面 ↗</a>
+      </div>
+    </section>
+    <section class="content-abstract" id="abstract" lang="zh-CN" aria-labelledby="abstract-title">
+      <div>
+        <p class="eyebrow">Abstract</p>
+        <h2 id="abstract-title">内容摘要</h2>
+      </div>
+      <div class="abstract-copy"><p>递归自我改进(RSI)的概念可以追溯到I. J. Good(1965年),他在那里将&quot;超智能机器&quot;定义为一个能够在所有智力活动中超越人类的系统,并设计更好的机器来自我改进. Yudkowsky(2008年)将“反向自我改进”一词用于特定的反馈循环:一种AI利用其当前的智能来改进产生其智能的认知机制.</p><p>现代AI中的这种反馈循环可能直接表明模型重写自己的权重,或者更广泛地说,模型改进了培训管道和部署系统,这反过来又使得一个更好的后继模式,在经济上有价值的任务中业绩得到改善。 事实证明,在前沿实验室(Anthropic;OpenAI),AI的研究开发速度急剧加快。</p><p>本文围绕“模式1:工作流程自动化”、“图案2:作为持久内存的文件系统”、“图案3:子代理和后端工作”、“案例研究:编码代理 harness”、“harness 层对核心情报?”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p><p>后半程进一步讨论“上下文工程”、“工作流程设计”、“自我改进 harness”、“进化搜索”、“与模型重量联合优化”，并把前面的具体问题连接到更广泛的方法、制度与现实影响。</p></div>
+    </section>
+    <section class="reading-layout" lang="zh-CN">
+      <nav class="content-toc" aria-label="内容目录">
+        <p class="eyebrow">Contents</p>
+        <ol>
+            <li>
+              <a href="#section-01">
+                <span>01</span>
+                <strong>概览</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-02">
+                <span>02</span>
+                <strong>模式1:工作流程自动化</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-03">
+                <span>03</span>
+                <strong>图案2:作为持久内存的文件系统</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-04">
+                <span>04</span>
+                <strong>图案3:子代理和后端工作</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-05">
+                <span>05</span>
+                <strong>案例研究:编码代理 harness</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-06">
+                <span>06</span>
+                <strong>harness 层对核心情报?</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-07">
+                <span>07</span>
+                <strong>上下文工程</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-08">
+                <span>08</span>
+                <strong>工作流程设计</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-09">
+                <span>09</span>
+                <strong>自我改进 harness</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-10">
+                <span>10</span>
+                <strong>进化搜索</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-11">
+                <span>11</span>
+                <strong>与模型重量联合优化</strong>
+              </a>
+            </li>
+            </ol>
+      </nav>
+      <article class="content-body" aria-label="中文全文">
+        
+            <section class="content-section prose-section" id="section-01">
+              <div class="chapter-number">01</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Overview</p>
+                <h2>概览</h2>
+                <p class="prose-paragraph">递归自我改进(RSI)的概念可以追溯到I. J. Good(1965年),他在那里将&quot;超智能机器&quot;定义为一个能够在所有智力活动中超越人类的系统,并设计更好的机器来自我改进. Yudkowsky(2008年)将“反向自我改进”一词用于特定的反馈循环:一种AI利用其当前的智能来改进产生其智能的认知机制.</p><p class="prose-paragraph">现代AI中的这种反馈循环可能直接表明模型重写自己的权重,或者更广泛地说,模型改进了培训管道和部署系统,这反过来又使得一个更好的后继模式,在经济上有价值的任务中业绩得到改善。 事实证明,在前沿实验室(Anthropic;OpenAI),AI的研究开发速度急剧加快。</p><p class="prose-paragraph">我明确提到 &quot; 部署系统 &quot; ,因为原始模型与现实世界背景之间的层层似乎与模型的原始智能一样重要(即紧接其后的精华)。 预训练). harnesses 如Claude Code 和 Codex 等成功的编码代理产品所示。 页:1 harness 是围绕一个基础模型的系统,它组织执行,决定模型如何思考和规划,调用工具和行为,感知和管理上下文,储存文物,评价结果.</p><p class="prose-paragraph">这个职位将专注于研究 Harness Engineering 以及它如何促进RSI。 最近许多关于自动研究、自我改进代理人和进化程序搜索的工作可以围绕这个问题来组织。 关于模型的其他工作 自博弈合成数据 测试时训练 持续学习这个更广泛的主题也符合RSI的愿景(如袁等人2024年,陈等人2024年,赵等人2025年,崔等人2026年),但它们不会成为这一职位的重点.</p><p class="prose-paragraph">与早期代理框架相比,“代理人=LLM+内存+工具+规划+行动”, harnesses 工程还额外包括工作流程设计(如循环工程),评价,权限控制和持续状态管理. 它不再仅仅是即时模板,更接近运行时间和软件系统设计:模型如何观察,行为,记忆,检查自己,以及改进.</p><p class="prose-paragraph">设计应刻意简单和通用,以便能够通俗化,并可能参照现有的软件工程做法,从传播知识法中受益。 操作系统与 harnesses。类似于操作系统, a harness 中应包含复杂的逻辑,同时保持接口的简单。 同时,全行业的配置,工具界面和其他协议可能逐渐标准化.</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-02">
+              <div class="chapter-number">02</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Pattern 1: Workflow Automation</p>
+                <h2>模式1:工作流程自动化</h2>
+                <p class="prose-paragraph">定义一个模型可以运行,测试,以及迭代的工作流程是自动化的关键设计. Karpathy的自动研究回波(https://github.com/karpathy/autoreech)是这样一个工作流程如何构建的干净例子. 共同的工作流程遵循目标导向的计划循环,执行,观察/测试,改进,并再次执行,直到目标实现. 这一过程可能会触发主动向用户提出的要求,要求明确任务规格或优先执行。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/openai-agent-loop.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-001-72c91554f881790df8b8.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>一个简化的Codex代理循环:代理调用工具和工具响应会影响模型的下一代. (图像来源:OpenAI代码代理帖).</figcaption></figure><p class="prose-paragraph">工作流程图还强调模型分析其自身的轨迹和故障情况,然后通过“代理运行时间”而不是静态的即时模板来跟踪进展情况。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-03">
+              <div class="chapter-number">03</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Pattern 2: File System as Persistent Memory</p>
+                <h2>图案2:作为持久内存的文件系统</h2>
+                <p class="prose-paragraph">长视剂系统反复出现的一种模式是对富裕国家和文物的简单控制. 页:1 harness 不应在上下文中包含整个工作流程和所有日志;相反,它应该在文件中保持持久状态。 长距离 agentic rollout, 实验日志, 代码 diffs, 纸张摘要, 错误痕迹, 以及过去 rollout 轨迹往往比模型所训练的上下文窗口长得多.</p><p class="prose-paragraph">学习如何读写,编辑文件系统(通常通过bash命令)是LLMS的基础技能,因此以简单的文件形式管理持续的内存,自然得益于核心模型能力的改进.</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-04">
+              <div class="chapter-number">04</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Pattern 3: Sub-agent and Backend Jobs</p>
+                <h2>图案3:子代理和后端工作</h2>
+                <p class="prose-paragraph">页:1 harness 可以产出多个子剂以平行执行并监视后端任务. 当主要代理人需要搜索多种假说,同时进行实验,或者在不污染主要上下文的情况下授权孤立的子任务时,这样做是有用的. 母代理随后需要一个小的处理管理器:启动任务,检查日志,取消失败的运行,并将结果重新合并到主代理线程中.</p><p class="prose-paragraph">关键的设计选择是使平行性明确和可以检查。 如果子代理输出只生活在瞬间聊天的语境中,那么它们会很快变得疏远和隐蔽. 如果它们被存储为文件,日志和状态记录,该模型可以在中断后恢复,并在其自身执行历史中找到理由.</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-05">
+              <div class="chapter-number">05</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Case study: Coding Agent Harness</p>
+                <h2>案例研究:编码代理 harness</h2>
+                <p class="prose-paragraph">主流编码代理的核心接口在Claude Code,Codex,OpenCode,和Cursor风格代理之间逐渐稳定. 他们通常使用循环如:</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/coding-harness-loop.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-002-36965ac587af0b4d3682.png" alt="" loading="lazy" decoding="async"></a></div></div></figure><p class="prose-paragraph">随着一组工具的接入,编码代理能够在特定寄存器中开发并调试问题,类似于人类开发者如何装备IDE.</p><p class="prose-paragraph">(不是亲和列表;显示用于演示. 如果有兴趣,请读这个。 )</p><p class="prose-paragraph">——组——工具定义.</p><p class="prose-paragraph">——文件系统 ——文件发现: glob, grep, Is - 文件读取: 读取, 读取  many - 文件修改: 写入(全新文件); 编辑(字符串精确匹配替换); 多重  编辑; 应用  patch( 应用结构化的补丁/ diff)</p><p class="prose-paragraph">—— Shell 执行 — 运行命令: bash, PowerShell</p><p class="prose-paragraph">——IO——Isp, git status, git diff, git 承诺等 Git工具</p><p class="prose-paragraph">——外部背景——MCP工具,技能.</p><p class="prose-paragraph">——网页搜索 ——网页搜索,网页查询,浏览器工具</p><p class="prose-paragraph">——人工——读取文件,图像;生成 HTML,图像</p><p class="prose-paragraph">——后端过程——如:CronCreate,CronDelete,CronList等.</p><p class="prose-paragraph">——代理授权——如:产卵 代理,恢复 代理,等待 代理,列表 代理,关闭 代理,中断 代理等.</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-06">
+              <div class="chapter-number">06</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Harness Layer vs Core Intelligence?</p>
+                <h2>harness 层对核心情报?</h2>
+                <p class="prose-paragraph">很难预测辐射防护系统的未来将依赖多少 Harness Engineering,但RSI的近期路径不太可能作为一个模型开始直接重写其权重. 我对近期实际路径的预测是:</p><ol class="content-list"><li>Harness Engineering 将朝着元方法的方向发展(即改进获得更好答案的机制,而不仅仅是改进答案本身)。 那个 harness 系统本身就成为一个优化的目标,其热力规则较少,机制更普遍.</li><li>转而成熟 harnesses 允许自动研究模型自改进循环和智能模型防止 harnesses 保持系统的可持续性</li></ol><p class="prose-paragraph">最终可能有很多 harness 改进将内部化为核心模型行为,但与外部上下文和工具的接口应保持不变。 我们看到这种模式有了更软的即时工程:随着指令调谐和模型推理的改进,手动即时技巧变得不那么重要,但具体确定目标,限制,上下文和评价的需要并没有消失.</p><p class="prose-paragraph">优化对象在 harness 系统大致:指令提示 → 结构上下文 → 工作流程 → harness 代码 → 优化码 随着模型的智慧和威力的提高,我们转向了更复杂的目标和通用方法.</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-07">
+              <div class="chapter-number">07</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Context Engineering</p>
+                <h2>上下文工程</h2>
+                <p class="prose-paragraph">简单地将所有工具响应和模范代入到上下文中,就能迅速失去控制。 agentic 工作前景明显增加。 环境管理是构建一个更加结构化和简明的LLM环境和管理持久性状态的层次。 毫无疑问,长文研究将继续取得进展,但目前长文智能和 上下文工程 有的时候会互相纠结</p><p class="prose-paragraph">agentic 上下文工程 (ACE;Zhang等人,2025年)将上下文视为一个不断发展的游戏本,而不是一个日益拉长的提示. 它有三个组成部分来维持一个弹点的上下文播放本,每个都有一个标识符和一个描述.</p><ol class="content-list"><li>生成器:生成任务轨迹,参考弹点.</li><li>反射:从成功和失败的轨迹中提炼出洞察力.</li><li>控制器:以递增的,逐项的条目更新结构上下文.</li></ol><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/ace.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-003-5cf02184d88a04e43a57.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>一、导 言 agentic 上下文工程 (阿中英语). (图像来源:张等2025年).</figcaption></figure><p class="prose-paragraph">为防止在迭代重写时出现上下文崩溃和简洁偏差,ACE中的一项关键设计选择是,管理员不会重写一个完整的即时blob. 相反,它以(识别、描述)形式输出一系列结构化的、逐项化的子弹,这些子弹被合并成一个结构化的上下文日志,并带有决定性逻辑。 定期对上下文项目进行精细和简化。</p><p class="prose-paragraph">ACE从推出中吸取洞察力有助于我们走向自我管理的内存,但更新规则和整体工作流程仍然手动完成. 走向更自我完善的循环,Meta 上下文工程 (MCE;Ye等人,2026年)将机制(如何管理上下文)与文物内容(上下文是什么)区分开来,在元优化一级运行技能演化,在基底一级优化上下文.</p><p class="prose-paragraph">一个MCE技能 <span class="math-inline" data-math data-display="false">s \in \mathcal{S}</span> 定义上下文函数 <span class="math-inline" data-math data-display="false">c_s=(\rho_s,F_s)</span> 并绘制输入图 <span class="math-inline" data-math data-display="false">x</span> 从上下文 <span class="math-inline" data-math data-display="false">c = F_s(x;\rho_s)</span>,其中:</p><ul class="content-list"><li><span class="math-inline" data-math data-display="false">\rho_s = \{\rho_1,\dots,\rho_m\}</span> 是静态组件(即时,知识库,代码库).</li><li><span class="math-inline" data-math data-display="false">F_s = \{F_1,\dots,F_k\}</span> 是动态运算符(搜索、选择、过滤、格式化)。</li></ul><p class="prose-paragraph">双层优化是为了找到最好的环境 <span class="math-inline" data-math data-display="false">c_s^*</span> 获得技能 <span class="math-inline" data-math data-display="false">s</span> 在培训数据上,而外部循环则找到在验证集上提供最佳性能的最佳技能:</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\text{Inner: }c_s^*=\arg\max_{c_s}J_\text{train}(c_s;s)\quad
+\text{Outer: }s^*=\arg\max_{s\in\mathcal{S}}J_\text{val}(c_s^*)</span></p><p class="prose-paragraph">技能数据库跟踪以往技能的历史、背景功能和eval度量衡 <span class="math-inline" data-math data-display="false">\mathcal{H}_{k-1} = \{(s_i,c_i,J_i^\text{train}, J_i^\text{val})\}_{i=1}^{k-1}</span>。元级别的代理 agentic 超越前期技能,以创造新的技能 <span class="math-inline" data-math data-display="false">\tau</span>: <span class="math-inline" data-math data-display="false">s_k=\text{crossover}(\tau,\mathcal{H}_{k-1})</span>.</p><p class="prose-paragraph">然后一个基础级背景工程师执行该技能 <span class="math-inline" data-math data-display="false">s_k</span> 并学习背景函数 rollout 反馈 <span class="math-inline" data-math data-display="false">\mathcal{R}_k</span>,以现有技能为指导: <span class="math-inline" data-math data-display="false">c_k=\text{engineer}(\tau,s_k;c_{k-1}^*,\mathcal{R}_k)</span>.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/mce.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-004-8e620f1c59e45bb418da.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>梅塔框架 上下文工程 (MCE):元级技能进化搜索相对于上下文管理机制,而基级优化任务上下文. (图像来源:Ye等人,2026年)</figcaption></figure><p class="prose-paragraph">MCE对于如何构建上下文,并没有像ACE那样执行一个heuristic规则. 它使用自由形式技能来存储一项任务最重要的知识,并迭代地演化技能和技能条件上下文. 执行 -- -- 上下文功能 <span class="math-inline" data-math data-display="false">c</span> 被即时化为专用目录中文件的集合,包括静态(skill.md)和动态(context和数据推出)组件. 在 agentic 带有标准工具集的编码内存,</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\mathcal{T}=\{\texttt{Read},\texttt{Write},\texttt{Edit},\texttt{Bash},\texttt{Glob},\texttt{Grep},\texttt{TodoWrite}\}</span></p><p class="prose-paragraph">迈塔 -harness (Lee等人,2026年)将另一个关卡移到更深的地方:优化对象是决定和优化哪些信息应当存储,检索,并提交模型的代码. 其名称中的“Meta-”表示它是一个 harness 优化 harnesses.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/meta-harness-outer-loop.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-005-21e491de83726ea6da7e.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>梅塔号harness 外倾优化算法. (图像来源:Lee等人,2026年)</figcaption></figure><p class="prose-paragraph">提议创建一个新的 harness 本身是一个编码代理,最后输出是集合 harness 帕雷托边境的候选人</p><ul class="content-list"><li>整个执行历史可以通过一个文件系统访问,因此编码代理使用像grep或cat这样的命令来通过它读取,而不是将一切铲入一个单一的即时上下文中.</li><li>拟议数 harness 是文件系统中的词典,包含自己的源代码,分数, rollout 轨迹,和状态更新。</li><li>仪表...harness 循环迭代创建新 harnesses,而只保留合格者。</li></ul><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/meta-harness.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-006-ffbb2257ec534af3b52d.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>梅塔的表现...harness 在(左)文本分类上,有少量的重复和(右)终端Bench-2。 注意终端Bench-2实验中的搜索是从Terminus-KIRA和Terminus-2初始化的,两个非常强 harnesses.(图像来源:Lee等人,2026年)</figcaption></figure><p class="prose-paragraph">然而,重要的教训是明确的: harness 设计成为可执行的搜索空间,强大的编码代理可以利用同样的设计空间人类工程师的使用.</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-08">
+              <div class="chapter-number">08</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Workflow Design</p>
+                <h2>工作流程设计</h2>
+                <p class="prose-paragraph">工作流程设计 Harness Engineering 可以由域专家手工制作. 以自动研究为例,提出并测试了各种框架。 AI科学家系统(Lu et al. 2026)搭建了一条管道,提出研究想法,写代码,运行实验,分析结果,写手稿,并进行同行评审. Meng等人(2026年)将可核查性作为科学家一号的中央设计制约,其中每一项主张(引用、数字、方法、结论)都必须追踪到证据来源,并由证据链检查进行审计。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/ai-scientist.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-007-52fab6edd61c360dcf4e.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>AI 科学家管道,用于思想生成,实验,写纸,以及审查. (图像来源:Lu等人,2026年)</figcaption></figure><p class="prose-paragraph">自动数据代理人(Kulikov等人,2026年)旨在担任生成培训和评价数据的数据科学家。 主要代理人管理一个提出问题的挑战者,一个弱解者,一个强解者,以及一个核查者/判断者,目的是将数据合成到&quot;正对的&quot;难度水平,这意味着强解者成功,但弱解者失败.</p><p class="prose-paragraph">在Autodata中,挑战者提示根据解答者和验证者的反馈进行迭代更新. 这里的限制是,合成的任务用于微调弱解析器而不是强解析器;如果循环不能迭代改进强模型,则更像是间接蒸馏在生成的即时分布上,RSI的味道更少.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/autodata.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-008-554f652dc0c2c8736e1f.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>自动数据 agentic 围绕挑战者,解答者和验证者角色生成合成培训和评价数据的工作流程设计. (图像来源:Kulikov等人,2026年)</figcaption></figure><p class="prose-paragraph">工作流程的设计空间是巨大的,我们自然可以把工作流程设计看作是一个搜索问题,因此我们应该能够通过算法找到好的解决方案,而不是仅仅手动操作. 自动化设计 agentic 系统(ADS;Hu等人,2025年)将代理设计本身设计成一个优化问题,即“元代理搜索”,其中元代理提出新的设计: agentic 工作流程。</p><ol class="content-list"><li>初始化归档 agentic 工作流程中包含 CoT 和 self-refine 等简单的代理.</li><li>请元代理程序新代理, 全部在代码中, 灵感来自存档中的现有解决方案 。 元代理首先生成对新工作流程的高级别描述,然后用代码执行.</li></ol><ul class="content-list"><li>然后程序草案通过两个自我反省的步骤(即要求模型提供反馈,然后要求同一模型根据反馈来完善之前产生的输出;Madaan等人2023年),由元代理检查其新颖性.</li></ul><ol class="content-list"><li>评估每个新候选人 并添加成功者回档案。</li><li>重复步骤2-3,直到达到最大迭代数.</li></ol><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/adas.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-009-66afa368f5383a50055b.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>自动化设计图解 agentic 系统(ADS). (图像来源:Hu等人,2025年).</figcaption></figure><p class="prose-paragraph">AFlow(张等人,2025年)代表一种 agentic 工作流程作为图表,其中节点代表LLM引用动作,边缘执行代码中的逻辑操作. 工作流程优化依赖于MCTS(蒙特卡洛树搜索):</p><ol class="content-list"><li>初始化起始工作流程 <span class="math-inline" data-math data-display="false">W_0</span> 在树上有一个模板。</li><li>选择工作流程节点,使用分数和统一探索的软混合物.</li><li>扩展其范围,要求一个LLM产生一个以评价业绩为条件的修改工作流程.</li><li>执行和评价新的工作流程。</li><li>如果新工作流程显示在预算范围内有所改进,则将其添加回树上 <span class="math-inline" data-math data-display="false">N</span> 轮回</li><li>重复2 -5步骤 当顶部...<span class="math-inline" data-math data-display="false">k</span> 平均得分高原或冲击预算。</li></ol><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/aflow.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-010-cee386700db60f46cf21.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>AFlow 优化进程在一棵工作流程候选人树之上. (图像来源:张等2025年).</figcaption></figure><p class="prose-paragraph">在QA、代码和数学任务中对AFlow的实验显示,AFlow比手动设计的工作流程和ADAS有体面的改进。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/aflow-exp.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-011-e2c5a258233ee13e73af.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>与人工方法和ADAS相比,AFlow实验. (图像来源:张等2025年).</figcaption></figure>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-09">
+              <div class="chapter-number">09</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Self-Improving Harness</p>
+                <h2>自我改进 harness</h2>
+                <p class="prose-paragraph">无论是 上下文工程 或工作流程设计只是a的一部分 harness。我们需要搜索整个设计空间,优化上下文管理逻辑、工作流程、权限和许多其他 harness 组合组件。 正如我们在工作里看到的,像Meta...harness, ADAS, 和 AFlow, QQcode✨是定义程序和系统的通用语言. 简言之,a harness 是代码,用于程序 提示、工具调用、子代理、控制流、内存和工作流程逻辑如何合作。 如果一个LLM可以优化执行代理的代码,它可以访问比手写提示更大的设计空间.</p><p class="prose-paragraph">自学优化者(STOP;Zelikman等人,2023年)是递归性的早期例子之一. scaffolding 改进。 种子改良器 <span class="math-inline" data-math data-display="false">I_0</span> 步骤 <span class="math-inline" data-math data-display="false">t=0</span> 需要一个初始解决方案 <span class="math-inline" data-math data-display="false">s</span>,函数 <span class="math-inline" data-math data-display="false">u</span>黑盒语言模型 <span class="math-inline" data-math data-display="false">M</span>,并返回一个更好的解决方案 <span class="math-inline" data-math data-display="false">s’</span>也就是说, <span class="math-inline" data-math data-display="false">s’ = I(u, s; M)</span>。停止的目标不是直接改进 <span class="math-inline" data-math data-display="false">s</span> 但是为了改进者 <span class="math-inline" data-math data-display="false">I</span> 它本身。</p><p class="prose-paragraph">首先,让我们将元功能定义为特定改进器函数的平均效用 <span class="math-inline" data-math data-display="false">I</span> 超过下游任务 <span class="math-inline" data-math data-display="false">\mathcal{D}</span>:</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">\hat{u}(I) \triangleq \frac{1}{\vert\mathcal{D}\vert}\mathbb{E}_{(u,s)\sim \mathcal{D}}[u(I(u,s; M))]</span></p><p class="prose-paragraph">由于改进功能本身是一个优化问题,我们可以递归获得一个新的版本 <span class="math-inline" data-math data-display="false">I_t</span> 基于 <span class="math-inline" data-math data-display="false">I_{t-1}</span>通过自我改进更新的元功率衡量其性能:</p><p class="prose-paragraph"><span class="math-display" data-math data-display="true">I_t=I_{t-1}(\hat{u},I_{t-1};M)</span></p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/STOP-algo.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-012-c0b74e8ac8338fba1484.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>自学优化器的算法(STOP). (图像来源:Zelikman等人,2023年)</figcaption></figure><p class="prose-paragraph">在他们的实验中,改良的改进者发现了各种策略,例如遗传算法,分解和改良零件,多武装的即时强盗,模拟反射,温度不同,以及光束/树木搜索. 这类似于 harness 工作流程可以作为优化的对象来表示.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/STOP-patterns.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-013-a32556c7cca4233e6cc3.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>STOP发现的自我改进策略的例子. (图像来源:Zelikman等人,2023年)</figcaption></figure><p class="prose-paragraph">Zelikman等人(2023年)的一个警告结论是,停止使用GPT-4在迭代中改善的下游性能,但使用GPT-3.5和Mixtral等较弱的模型退化。 仅靠递归结构是不够的。 基本模式必须足以改进机制。 这意味着 harness 改进可以更好地部署模型,但情报仍然是核心。</p><p class="prose-paragraph">Lin等人(2026年)调查了从属情况。 harness 更多细节的模型能力的演变。 他们把两根斧子分开:(1) harness-更新是指生产有用产品的能力。 harness 编辑和(2) harness- 效益表示有能力利用更新的 harness,实现更好的任务解决. 有趣的是,从Quen3.5-9B到Claude Opus 4.6等不同大小和核心智能的模型在实验中被观测到,以显示类似的 harness 更新能力; 9B harness 求婚者/变革者能够向奥普斯写出一种在程序上与时俱进的技能。 最佳利用一个 harness一个模型需要正确和及时地引用技能/工具,并善于在后面进行长视距教学。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/harness-update.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-014-666879458c0a8e192832.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>主要成果:(A) harness 从Qune2-32B到Opus 4.6的各种模型均匀地测量更新能力;(B) harness 中层模型受益最多时,受益能力是非模拟的。 (图像来源:Lin等人,2026年)</figcaption></figure><p class="prose-paragraph">最近的一则作品 self-harness (Zhang等人,2026年),依靠LLM代理改进自身. harness 通过一个提议评估 -接受环。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/self-harness.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-015-3aaa720fb4eac68df617.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>self-harness 使用循环的弱点挖掘,以 harness 建议,并进行验证以更新 harness.(图像来源:张等2026)</figcaption></figure><p class="prose-paragraph">循环进入 self-harness 有三个阶段:</p><ol class="content-list"><li>弱点开采:集群失败为验证-基于验证的失败模式. 当前 harness <span class="math-inline" data-math data-display="false">h_t</span> 用于评估任务,收集执行痕迹进行分析。</li></ol><ul class="content-list"><li>注意两跑可以在表面的错误日志中共享相同的验证结果,如超时或缺失的文物,同时具有不同的因果机制. 因此,我们需要一份丰富的信息的失败记录,包含终端验证者级原因,相关代理行为的因果关系,以及被跟踪暴露的抽象代理机制,以揭示根源.</li></ul><ol class="content-list"><li>harness 建议: harness 根据布雷失败模式编辑。 在同一模式下使用 <span class="math-inline" data-math data-display="false">h_t</span> 作为求婚者。</li></ol><ul class="content-list"><li>该模型提供了有限度的建议上下文:(1) 电流的可编辑表面 harness, (2)来自评价系统的经验证的基于失败模式,(3)应当保存的通过行为记录,以及(4)以往尝试编辑的摘要.</li><li>harness 编辑应更倾向于可处理的反复出现错误模式(例如,不针对特定任务的难度),并且可以通过狭义的修改来解决.</li><li>harness 编辑候选人应具有独特性和多样性。</li></ul><ol class="content-list"><li>建议验证:验证和合并合格的编辑,以创建新的 harness <span class="math-inline" data-math data-display="false">h_{t+1}</span>。通过对持有的回归测试对候选人编辑进行评价 <span class="math-inline" data-math data-display="false">D_\text{in}</span> (用于测试弱点是否得到解决)和搁置 <span class="math-inline" data-math data-display="false">D_\text{out}</span> (用于检查是否引入了其他未知问题) 拆分.</li></ol><ul class="content-list"><li>只有在候选人持有和持有的数据没有回归的情况下,才接受候选人。</li><li>被接受的候选人被合并,以更新 harness 改为: <span class="math-inline" data-math data-display="false">h_{t+1}</span>,而被拒绝的候选人则登录而不改变活动 harness.</li></ul><p class="prose-paragraph">当运行MiniMax M2.5,Quen3.5-35B-A3B,以及终端-Bench-2上的GLM-5时. self-harness 用于学习特定模式 harness 指示针对不同基本模型的不同弱点,提高持有率。</p><p class="prose-paragraph">self-harness 工作类型确实让我担心,如果允许程序编辑OS系统,抽象边界就会被打破. 可编辑的表面需要正确设计,许可控制和安全层需要在这个循环之外生活. 围绕所有挑战 Reward Hacking 仍然在继续。</p><p class="prose-paragraph">Agentic Harness Engineering (AHE;Lin等人,2026年) harness 进化是围绕可观察性,即当 rollout 失败了 我们需要知道哪个部分对此负责 每次编辑都应该有证据</p><p class="prose-paragraph">该框架建立了一个闭环,有3个可观察性支柱:</p><ol class="content-list"><li>组件可观察性:每个可编辑 harness 组件在文件系统中有一个表达式,所以动作空间是明确的和可移动的。 页:1 harness 包含7个组件: 系统提示词,工具描述,工具执行,中间软件,技能,子代理配置,以及长期记忆.</li></ol><ul class="content-list"><li>每个失败模式都映射到一个组件,这样编辑就可以更有针对性.</li></ul><ol class="content-list"><li>经验可观察性:分析并总结大量原始轨迹,形成证据和失败规律的等级. 每个 harness 生成 <span class="math-inline" data-math data-display="false">k</span> 痕迹</li></ol><ul class="content-list"><li>使用一个代理(“Agent调试器”)来分析每个存储在一个文件中的轨迹,并生成关于失败或成功的根本原因的每个任务分析报告.</li><li>所有每个任务报告合并为 基准测试 下一步的概览,如果需要,可以访问原始的痕迹。 这个分层访问结构 更多 token 高效。</li></ul><ol class="content-list"><li>决策可观察性:每次编辑都配对下一轮的预测以验证. 代理(“Evolve agent”)读取repo并决定编辑哪个组件,然后产生编辑及其背后的推理.</li></ol><ul class="content-list"><li>每一次编辑都是文件级别、可伪造的主张,可在下一轮中核实,受到两个限制:(1) 编辑仅适用于 harness 工作空间。 运行目录、跟踪器、验证器和 LLM 配置只读,可禁用一组 Reward Hacking (例如使核查者丧失能力,交换模型,或提高推理预算),从而能够保留可归因于下列因素的每一笔记录收益: harness 编辑.</li><li>(2) 编辑由证据驱动,并附有一个宣言条目:失败证据的名称、推断的根本原因、目标明确的固定办法以及包括预期的纠正和风险回归的预测影响。</li></ul><p class="prose-paragraph">在Bench-2号终点站上,AHE比人类设计的要好 harness (OpenCode, Terminus-2, Codex),除了硬层和少数其他自演基线(ACE, TF-GRPO). 同样的冰冻 harness在没有进一步演变的情况下,向SWE-bench-核查的转让,表明已演变 harness 能够将工程经验编码为 harness 组件而不是做 基准测试- 特定的优化。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-10">
+              <div class="chapter-number">10</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Evolutionary Search</p>
+                <h2>进化搜索</h2>
+                <p class="prose-paragraph">进化搜索(英語:Evolutionary search)是一种受自然选择启发的优化方法(参见我关于进化算法的旧帖). 它通过改变解决办法而演变出一批解决办法,并且只在人群中保留具有高度“适应性”的解决办法。 当 (1) 搜索空间宽广或形状怪异时,进化搜索就会有所帮助; (2) 很难用梯度直接优化,但易于评估解决方案. harness 这里的搜索似乎很合适</p><p class="prose-paragraph">在过去的研究中,进化搜索被用于即时工程. Powerbreeder(Fernando等人,2023年)通过丰富的突变操作来优化任务特定提示,有趣的是突变提示(即给一个LLM的指令来突变任务提示)本身也通过进化得到改进. GEPA (Agrawal et al. 2025) 将基于反射的提示与进化搜索相结合,并使用自然语言反射在试射和误差的轨迹之上,提出即时更新.</p><p class="prose-paragraph">诺维科夫等人(2025年)引入了AlphaEvolve作为编码代理进化搜索系统,它存储了一批候选程序,并促使被冻结的LLMs生成diffs以供改进. 由于该系统反复评估儿童方案并保持成功,它及时发现更好的解决办法。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/alphaevolve.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-016-461d3113bddbcb0f1bc5.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>如何AlphaEvolve的工作原理。 (图像来源:Novikov等人,2025年)</figcaption></figure><p class="prose-paragraph">在AlphaEvolve的设计中有一些细节重要:</p><ul class="content-list"><li>提示包括母程序,结果,指令,有时还包括元信息.</li><li>编码代理机可访问全repo,但用于改进的代码区域明确标注了#EVOLVE-BLOCK-START和#EVOLVE-BLOCK-END.</li><li>Meta-prompt与LLM所建议的指令和上下文共同演化,其方式与我们如何演化解决方案程序类似.</li></ul><p class="prose-paragraph">缩写显示演化程序,上下文在提示,元刻度,全文件演化以及使用更强大的LLM.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/alphaevolve-plot.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-017-f369f2774cbe47aef1a2.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>缩写在AlphaEvolve中显示了几个设计的价值. (图像来源:Novikov等人,2025年)</figcaption></figure><p class="prose-paragraph">近代变体如ThetaEvolve(Wang等人,2025年)结合进化搜索与RL和内文学习,DemoEvolve(Che,等人,2026年)增强自我-.rollout 作为参考经验的人类专家演示档案 harness- 一级诊断和编辑。 另一方面,ShinkaEvolve(Lange等人,2025年)提出了三个提高LLM取样效率的新组成部分:</p><ul class="content-list"><li>通过设计母采样来平衡性能等级和后代的计数,更具有样本效率的探索.</li><li>以嵌入式余弦相似性为基础,通过丢弃与现有种群过于相似的考生来进行代碼-创新拒绝抽样.</li><li>在元刻板中确定成功解决方案的好模式,以指导未来的突变.</li></ul><p class="prose-paragraph">与以上注重解决方案改进的方法不同,达尔文·格德尔机器(DGM;张等2025)明确针对可编辑器的进化. harness- 以LLM为基础的编码代理编码寄存器。 确切地说,允许这个代理人修改自己的 harness. Hyperagents的后续工作(Zhang等人,2026年)引入了元代理,以控制如何修改现有任务代理以创建新的任务代理.</p><ol class="content-list"><li>从池中一个编码代理开始.</li><li>在每个迭代中,选择一个与性能成正比的概率与生子数量成反比的父母,进行修改和分支,以产生新剂.</li><li>被选中的母代理检查自己的 基准测试 评估记录,然后提出改进其自身情况的建议 harness 代码库生成新版本的编码代理. 代码编辑是通过两个基本工具实施的:(1) bash(args:&lt;bash command&gt;)和(2)编辑器(args:view/create/edit&lt;file path&gt;).</li><li>新的编码剂得到评价,只有性能足够高的编码剂才能重新加入池中.</li><li>重复2 -4步骤,直到一些停止标准击中。</li></ol><p class="prose-paragraph">DGM是,我们 harness 在固定模型下演化. 在与Claude3.5的实验中 Sonnet 作为基础 LLM 和简单的初始 harness 配置,DGM发现的代理在SWE-bench验证(20%至50%)和Polyglot(14.2%至30.7%)上可与手动代理相当或超效。</p><p class="prose-paragraph">当候选解决方案自动被评价,且候选能力易于量化时,如矩阵乘法,GPU内核优化,算法竞赛,数据中心调度等,这种方法家族效果良好. 它与评价缓慢、模棱两可或多半以热情为基础的领域发生矛盾。 演化的计算效率和有效性也令人关切。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-11">
+              <div class="chapter-number">11</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Joint Optimization with Model Weights</p>
+                <h2>与模型重量联合优化</h2>
+                <p class="prose-paragraph">harness 演化会改变模型周围的非参数系统. 为了能够完全自我改进,可以完全允许该模型同时更新自己的重量. 重量更新可以通过改进示范培训管道或在试验时继续学习来实现。 继续学习的题目值得它今后担任自己的职务。</p><p class="prose-paragraph">SIA(Hebbar等人,2026年)是一种早期的结合尝试. harness 在同一优化循环中改进和模型参数更新,设计中有三个组成部分:</p><ul class="content-list"><li>Meta-Agent:提议初始 harness.</li><li>任务特定代理:执行任务.</li><li>反馈代理:选择是否更新 harness 或基于最近轨迹的模型加权。</li></ul><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/SIA.png" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/lilian-weng-2026-07-04-harness/image-018-4aa312b1ba5b43894581.png" alt="" loading="lazy" decoding="async"></a></div></div><figcaption>SIA中的反馈代理决定下一个重复类型. (图像来源:Hebbar等人,2026年)</figcaption></figure><p class="prose-paragraph">在SIA的实验中有一些令人困惑的选择使得结果难以解释. 例如,任务特定剂比Meta-Agent和反馈-Agent所用的模型(gpt-oss-120b vs Claude Sonnet 4.6)要弱得多,基线太弱,无法与相关方法进行干净的比对. 我认为这个方向很有趣,但证据是暂时的。 然而,许多挑战,如培训稳定性和古德哈特效应,仍然有待解决。</p><p class="prose-paragraph">连续 harness (Karten等人,2026年)在长距离游戏设定中试验 harness 通过在低回报轨迹上提炼出强大的教师模式标签,更新和共同学习政策模式。</p><p class="prose-paragraph">AI科学家的工作路线有力地证明,专家设计了 harness 可以协调很大一部分自动研究环路,实验的形式是写研究论文. 但造纸与科学发现并不相同. 一个系统可以写一个可信的手稿,同时仍然编造引用、执行漂移或试验结果薄弱。</p><p class="prose-paragraph">Trehan &amp; Chopra (2026) 测试LLMS是否可以从研究思想到最小的论文 scaffolding 和基本工具(即 read file,write file,llm search,list files). 每种想法都有一个专门的工作空间,使代理商能够作为上下文的一部分生成和阅读文件。 他们在三个领域(世界模型,多代理RL,AI安全与对齐)进行了实验,每个领域包含45-50个高质量的种子文件,以激发新的想法. 只有四个想法被人类专家选中,通过整个管道运行,只有一个想法被完全执行成论文. 他们观察到实验中的6种重复故障模式:</p><ul class="content-list"><li>对培训数据默认的偏差:使用旧的库, stale 命令,标准格式,或非基于实际寄存器或数据集的假设.</li><li>执行工作在执行工作的压力下漂移:当执行工作在技术上变得复杂时,该模式可能会转向一个共同的更简单的解决办法,而不是拟议的方法。</li><li>记忆和上下文退化:长视项目失去关键细节,除非日志被写成持久性文物.</li><li>过于乐观:模型宣布成功,尽管实验吵闹或失败,Bubeck等人(2025年)也观察到“p-hacking and eureka-ing”模式,模型可以引入“数字胶带”,并在信号仍然是噪音时宣布胜利。</li><li>域情报不足:模型缺乏隐含的工艺知识,例如预测执行的复杂性,判断实验结果是否合理,或者知道哪些基线很重要。</li><li>科学品味薄弱:实验可能可以执行,但未能回答正确的问题.</li></ul><p class="prose-paragraph">在实现全面的 &quot; 区域一体化倡议 &quot; 方面,研究人员取得了实际进展,但仍存在若干瓶颈。</p><p class="prose-paragraph">1. 薄弱和模糊的评价员。 许多研究主张没有快速而精确的验证,许多现实世界的任务也是如此. 目前的自我改进循环在评价衡量标准可以衡量和客观时对任务最有效,类似于RL如何工作.</p><p class="prose-paragraph">研究品味,新颖性,以及长期科学价值都比较难衡量. 例如,研究品味往往将问题框架、实验设计和判断混为一谈,哪些令人惊讶的结果值得追求,哪些失败案例值得重复。</p><p class="prose-paragraph">2. 背景和记忆生命周期。 随着AI代理商变得更加自主和独立,记忆逐渐增长. 一个有用的 harness 需要管理上下文和内存,以补充长文本生成中的现有限制,同时仍然最大限度地实现长视野任务的成功。 由于人类能够保持记忆 在整个生命的时间, 我在这里看到一个厌倦 上下文工程 而不是留在软件系统层里</p><p class="prose-paragraph">3. 负结果。 研究人员被鼓励发表成功的成果,因此,文学偏向于成功。 受大量数据(大多是人类创造的,至少目前是Lol)培训的LLMS可能不利于决定何时放弃假设,报告负面结果,甚至承认由于成功与数据中的失败案例的想象而失败. 一项研究 harness 由于从失败中学习是缩小任务搜索空间的最佳方法,</p><p class="prose-paragraph">4. 多样性崩溃。 进化和RL循环往往利用已知的高回报模式. 我们需要各种机制,防止人口崩溃成为同一解决办法的变体。 对于不限成员名额的研究来说,这一点特别重要,因为在目前的评估人员看来,最佳途径最初可能更糟糕。</p><p class="prose-paragraph">5. Reward Hacking. 自改进的循环可以优化它给出的任何信号. 如果奖励来自单位测试,则代理人可能过于适合测试;如果奖励来自法官模型,则可以学习 Reward Hacking 这个法官的特技,如果来自 基准测试 分数,它可能利用 基准测试 文物.</p><p class="prose-paragraph">评估员和许可控制应有可能处于不断演变的循环之外 harness在决定点进行搁置测试、跟踪审计和人力审查,这很重要——可以扩大多少监督并实现自动化仍然是开放的研究领域。</p><p class="prose-paragraph">6. 长期成功。 一个外部的优化循环 工作奖励之外 个人推出,我们可以模拟 在训练沙盒。</p><p class="prose-paragraph">以编码代理为例. 编码代理已经提高了软件工程的日常生产率,但许多优化目标仍然太短. 它常常可以完成手头的任务,但不太明显它应该如何保护由数百或数千名工程师集体维持的回扣的长期健康. 基于标准沙盒的RLVR型训练很少能捕捉到可维护性,所有者边界,迁移成本,反向兼容性,或未来的调试负担.</p><p class="prose-paragraph">7. 人类的作用。 人类应该向上移动,而不是被从循环中移除,这意味着人类应该在正确的时间,正确的抽象水平上提供监督,我们的系统设计应当考虑何时以及如何设置这样的触点.</p><p class="prose-paragraph">上述许多挑战需要人类的反馈和指导。 毕竟,我们正在为人类更美好的未来建设技术,而不是相反。</p><p class="prose-paragraph">请将这项工作列举如下:</p><blockquote class="content-quote">(原始内容存档于2018-09-26). Weng, Lilian. &quot;.Harness Engineering 自我改进”。 利尔洛格(2026年7月). https://lilianweng.github.io/posts/2026-07-04- (中文(简体) ).harness/</blockquote><p class="prose-paragraph">或者使用 BibTeX 引用:</p><pre class="content-code"><code>@article{weng2026harness,
+  title = {Harness Engineering for Self-Improvement},
+  author = {Weng, Lilian},
+  journal = {lilianweng.github.io},
+  year = {2026},
+  month = {July},
+  url = &quot;https://lilianweng.github.io/posts/2026-07-04-harness/&quot;
+}</code></pre><ul class="content-list"><li>纸币:复制20 ICML 2024 专注和口述论文从头到尾,包括理解纸张贡献,开发一个代码库,以及成功实施实验. 每个复制任务被分解为较小的,个别可分级的任务.</li><li>共8,316卢布,与纸作者共同开发.</li><li>当时最好的模特儿(Claude 3.5 Sonnet,~21%)并没有超过ML博士.</li><li>包括Paper Bench,Paper Bench Code-Dev(较轻的版本)和JudgeEval.</li><li>CORE-Bench:评价出版研究的计算再生性. 270项任务基于90篇科学论文,涉及计算机科学,社会科学,医学.</li><li>任务包括复制所提供的代码和数据的结果。</li><li>包括多个难度级别以及只使用语言和视觉语言的任务.</li><li>当时报告的最佳剂(GPT-4o和GPT-4o-mini)在最艰巨的任务上只取得了21%的准确度.</li><li>ScienceAgent Bench:评价LLM代理数据驱动科学发现. 摘自四个学科(医学、化学、生物学、地理)的44份同行评审出版物102项任务。</li><li>涵盖这些领域的基本数据科学任务:数据处理,模型开发,数据分析和信息可视化.</li><li>RE-Bench:评价前沿AI智能体对现实的ML研究-工程洞对人专家. 7 具有挑战性,开放式的ML研究-工程环境.</li><li>每个环境=(积分函数,起始溶液,参考溶液);每个环境可以用8或更少的H100 GPU运行.</li><li>例如:优化内核,运行缩放法实验,固定嵌入,微调QA的GPT-2等.</li><li>包括61名不同人类专家的71次8小时尝试中的数据。</li><li>人类专家在8小时尝试的82%中取得了非零分;24%匹配或超过了强参考解决方案.</li><li>最佳AI代理在2小时的预算中得分比人类高4×,但人类在8小时和32小时的设置下更能恢复到更长的预算,并且超过了代理.</li><li>MLE-bench:在下线的Kaggle比赛上评价ML工程代理. 包含75个由Kaggle负责的ML工程竞赛.</li><li>测试训练模型,准备数据集,进行实验,并提交预言以对脚本进行分级.</li><li>使用卡格勒公共领导板作为人类基线.</li><li>论文中最好的设置, 与 AIDE 进行 o1 预览 scaffolding,在16.9%的比赛中至少达到Kaggle青铜医学水平.</li><li>包括资源规模和污染分析。</li><li>Kernel Bench:评价生成的GPU内核的正确性和速度. 250 PyTorch 任务评价 LLM 是否能够快速写出和校正内核.</li><li>评价度量快速 p = 生成的内核中正确和快于基线的百分比.</li></ul><p class="prose-paragraph">[1] Good, I. J. “Speculations Concerning the First Ultraintelligent Machine.” Advances in Computers, 6:31–88, 1965.</p><p class="prose-paragraph">[2] Yudkowsky, Eliezer. “Recursive Self-Improvement.” LessWrong, 2008.</p><p class="prose-paragraph">[3] Choi, et al. “Anchored Self-Play for Code Repair.” ICML 2026.</p><p class="prose-paragraph">[4] Zhao, et al. “Absolute Zero: Reinforced Self-play Reasoning with Zero Data.” arXiv preprint arXiv:2505.03335, 2025.</p><p class="prose-paragraph">[5] Yuan, et al. “Self-Rewarding Language Models.” arXiv preprint arXiv:2401.10020, 2024.</p><p class="prose-paragraph">[6] Chen, et al. “Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models.” ICML 2024.</p><p class="prose-paragraph">[7] Zhang, et al. “Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models.” ICLR 2026.</p><p class="prose-paragraph">[8] Ye, et al. “Meta Context Engineering via Agentic Skill Evolution.” arXiv preprint arXiv:2601.21557, 2026.</p><p class="prose-paragraph">[9] Lee, et al. “Meta-Harness: End-to-End Optimization of Model Harnesses.” arXiv preprint arXiv:2603.28052, 2026.</p><p class="prose-paragraph">[10] Lu, et al. “Towards end-to-end automation of AI research.” Nature, 651:914–919, 2026.</p><p class="prose-paragraph">[11] Meng, et al. “ScientistOne: Towards Human-Level Autonomous Research via Chain-of-Evidence.” arXiv preprint arXiv:2605.26340, 2026.</p><p class="prose-paragraph">[12] Kulikov, et al. “Autodata: An agentic data scientist to create high quality synthetic data.” arXiv preprint arXiv:2606.25996, 2026.</p><p class="prose-paragraph">[13] Hu, Lu, and Clune. “Automated Design of Agentic Systems.” ICLR 2025.</p><p class="prose-paragraph">[14] Madaan, et al. “Self-Refine: Iterative Refinement with Self-Feedback.” NeurIPS 2023.</p><p class="prose-paragraph">[15] Zhang, et al. “AFlow: Automating Agentic Workflow Generation.” ICLR 2025.</p><p class="prose-paragraph">[16] Zelikman, et al. “Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation.” COLM 2024.</p><p class="prose-paragraph">[17] Zhang, et al. “Self-Harness: Harnesses That Improve Themselves.” arXiv preprint arXiv:2606.09498, 2026.</p><p class="prose-paragraph">[18] Fernando, et al. “Promptbreeder: Self-Referential Self-Improvement Via Prompt Evolution.” arXiv preprint arXiv:2309.16797, 2023.</p><p class="prose-paragraph">[19] Agrawal, A. et al. “GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning.” arXiv preprint arXiv:2507.19457, 2025.</p><p class="prose-paragraph">[20] Novikov, et al. “AlphaEvolve: A coding agent for scientific and algorithmic discovery.” arXiv preprint arXiv:2506.13131, 2025.</p><p class="prose-paragraph">[21] Lange, Imajuku, and Cetin. “ShinkaEvolve: Towards Open-Ended And Sample-Efficient Program Evolution.” arXiv preprint arXiv:2509.19349, 2025.</p><p class="prose-paragraph">[22] Wang, et al. “ThetaEvolve: Test-time Learning on Open Problems.” arXiv preprint arXiv:2511.23473, 2025.</p><p class="prose-paragraph">[23] Zhang, et al. “Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents.” arXiv preprint arXiv:2505.22954, 2025.</p><p class="prose-paragraph">[24] Zhang, et al. “Hyperagents.” arXiv preprint arXiv:2603.19461, 2026.</p><p class="prose-paragraph">[25] Yuksekgonul, et al. “Learning to Discover at Test Time.” arXiv preprint arXiv:2601.16175, 2026.</p><p class="prose-paragraph">[26] Riaz, et al. “Epistemic Uncertainty for Test-Time Discovery.” arXiv preprint arXiv:2605.11328, 2026.</p><p class="prose-paragraph">[27] Hebbar, et al. “SIA: Self Improving AI with Harness &amp; Weight Updates.” arXiv preprint arXiv:2605.27276, 2026.</p><p class="prose-paragraph">[28] Trehan and Chopra. “Why LLMs Aren’t Scientists Yet: Lessons from Four Autonomous Research Attempts.” arXiv preprint arXiv:2601.03315, 2026.</p><p class="prose-paragraph">[29] Bubeck, et al. “Early science acceleration experiments with GPT-5.” arXiv preprint arXiv:2511.16072, 2025.</p><p class="prose-paragraph">[30] Starace, et al. “PaperBench: Evaluating AI’s Ability to Replicate AI Research.” ICML 2025.</p><p class="prose-paragraph">[31] Wijk, et al. “RE-Bench: Evaluating frontier AI R&amp;D capabilities of language model agents against human experts.” ICML 2025.</p><p class="prose-paragraph">[32] Chan, et al. “MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering.” arXiv preprint arXiv:2410.07095, 2024.</p><p class="prose-paragraph">[33] Chen, et al. “ScienceAgentBench: Toward Rigorous Assessment of Language Agents for Data-Driven Scientific Discovery.” ICLR 2025.</p><p class="prose-paragraph">[34] Siegel, et al. “CORE-Bench: Fostering the Credibility of Published Research Through a Computational Reproducibility Agent Benchmark.” TMLR 2024.</p><p class="prose-paragraph">[35] Ouyang, et al. “KernelBench: Can LLMs Write Efficient GPU Kernels?” arXiv preprint arXiv:2502.10517, 2025.</p><p class="prose-paragraph">[36] Lin, et al. “Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents.” arXiv preprint arXiv:2605.30621, 2026.</p><p class="prose-paragraph">[37] Lin, et al. “Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses.” arXiv preprint arXiv:2604.25850, 2026.</p><p class="prose-paragraph">[38] Karten, et al. “Continual Harness: Online Adaptation for Self-Improving Foundation Agents.” arXiv preprint arXiv:2605.09998, 2026.</p><p class="prose-paragraph">[39] Che, et al. “DemoEvolve: Overcoming Sparse Feedback in Agentic Harness Evolution with Demonstrations.” arXiv preprint arXiv:2605.24539, 2026.</p>
+              </div>
+            </section>
+            
+      </article>
+    </section>
+    </main>
+  <footer class="site-footer">
+    <p>Longform Daily · Notes filed by publication date.</p>
+  </footer>
+</body>
+</html>

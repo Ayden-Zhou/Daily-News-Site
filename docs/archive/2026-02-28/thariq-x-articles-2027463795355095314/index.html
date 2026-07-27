@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lessons from Building Claude Code: Seeing like an Agent 的中文全文与内容摘要。">
+  <title>Lessons from Building Claude Code: Seeing like an Agent · Longform Daily</title>
+  <link rel="stylesheet" href="../../../assets/site.css?v=20260727-editorial-ui">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../assets/site.js?v=20260727-editorial-ui"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../../" aria-label="Longform Daily home">
+      <span class="wordmark-mark" aria-hidden="true">L</span>
+      <span>Longform Daily</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../../">Today</a>
+      <a href="../../">Archive</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="detail-hero">
+      <a class="back-link" href="../">← 返回 2026-02-28</a>
+      <div class="detail-hero-grid">
+        <div>
+          <p class="eyebrow">中文文章 · Thariq · X Articles</p>
+          <h1>Lessons from Building Claude Code: Seeing like an Agent</h1>
+        </div>
+        <dl class="detail-stats">
+          <div><dt>章节</dt><dd>09</dd></div>
+          <div><dt>段落</dt><dd>038</dd></div>
+          <div><dt>阅读</dt><dd>6 分钟</dd></div>
+        </dl>
+      </div>
+      <div class="detail-source-row">
+        <span class="source-pill source-thariq-x-articles"><span class="source-dot" aria-hidden="true"></span>Thariq · X Articles</span>
+        <span class="content-byline">作者：Thariq</span>
+        <a href="https://x.com/trq212/status/2027463795355095314" target="_blank" rel="noreferrer">打开官方页面 ↗</a>
+      </div>
+    </section>
+    <section class="content-abstract" id="abstract" lang="zh-CN" aria-labelledby="abstract-title">
+      <div>
+        <p class="eyebrow">Abstract</p>
+        <h2 id="abstract-title">内容摘要</h2>
+      </div>
+      <div class="abstract-copy"><p>构建代理 harness 最困难的部分之一是构建其动作空间。</p><p>Claude 通过工具调用进行操作，但是可以通过多种方式在 Claude API 中使用 bash、技能和最近的代码执行等原语构建工具（在 @RLanceMartin 的新文章中了解有关 Claude API 上的编程工具调用的更多信息）。</p><p>本文围绕“改进 elicitation 和 AskUserQuestion 工具”、“尝试 #1 - 编辑 ExitPlanTool”、“尝试 #2 - 更改输出格式”、“尝试 #3 - AskUserQuestion 工具”、“更新功能 - 任务和待办事项”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p><p>后半程进一步讨论“设计搜索界面”、“渐进式披露 - Claude Code指南代理”、“艺术，而非科学”，并把前面的具体问题连接到更广泛的方法、制度与现实影响。</p></div>
+    </section>
+    <section class="reading-layout" lang="zh-CN">
+      <nav class="content-toc" aria-label="内容目录">
+        <p class="eyebrow">Contents</p>
+        <ol>
+            <li>
+              <a href="#section-01">
+                <span>01</span>
+                <strong>概述</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-02">
+                <span>02</span>
+                <strong>改进 elicitation 和 AskUserQuestion 工具</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-03">
+                <span>03</span>
+                <strong>尝试 #1 - 编辑 ExitPlanTool</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-04">
+                <span>04</span>
+                <strong>尝试 #2 - 更改输出格式</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-05">
+                <span>05</span>
+                <strong>尝试 #3 - AskUserQuestion 工具</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-06">
+                <span>06</span>
+                <strong>更新功能 - 任务和待办事项</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-07">
+                <span>07</span>
+                <strong>设计搜索界面</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-08">
+                <span>08</span>
+                <strong>渐进式披露 - Claude Code指南代理</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-09">
+                <span>09</span>
+                <strong>艺术，而非科学</strong>
+              </a>
+            </li>
+            </ol>
+      </nav>
+      <article class="content-body" aria-label="中文全文">
+        
+            <section class="content-section prose-section" id="section-01">
+              <div class="chapter-number">01</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Overview</p>
+                <h2>概述</h2>
+                <p class="prose-paragraph">构建代理 harness 最困难的部分之一是构建其动作空间。</p><p class="prose-paragraph">Claude 通过工具调用进行操作，但是可以通过多种方式在 Claude API 中使用 bash、技能和最近的代码执行等原语构建工具（在 @RLanceMartin 的新文章中了解有关 Claude API 上的编程工具调用的更多信息）。</p><p class="prose-paragraph">考虑到所有这些选项，您如何设计代理的工具？您是否只需要一种工具，例如代码执行或 bash？如果您有 50 个工具，针对您的代理可能遇到的每个用例，该怎么办？</p><p class="prose-paragraph">为了将自己置于模型的思维中，我喜欢想象被提出一道困难的数学问题。您需要什么工具来解决这个问题？这就要看你自己的能力了！</p><p class="prose-paragraph">纸张是最少的，但你会受到手动计算的限制。计算器会更好，但您需要知道如何操作更高级的选项。最快、最强大的选择是计算机，但您必须知道如何使用它来编写和执行代码。</p><p class="prose-paragraph">这是设计代理的有用框架。你想为它提供适合其自身能力的工具。但你怎么知道这些能力是什么？你集中注意力，阅读它的输出，进行实验。你学会像代理人一样看待。</p><p class="prose-paragraph">以下是我们在构建 Claude Code 时通过关注 Claude 学到的一些经验教训。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-02">
+              <div class="chapter-number">02</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Improving Elicitation &amp; the AskUserQuestion tool</p>
+                <h2>改进 elicitation 和 AskUserQuestion 工具</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HCLxg2JbsAA3Ag_.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2027463795355095314/x-2027448328863330304.jpg" alt="" loading="lazy" decoding="async" width="2964" height="1174"></a></div></div></figure><p class="prose-paragraph">在构建 AskUserQuestion 工具时，我们的目标是提高 Claude 提出问题的能力（通常称为 elicitation）。</p><p class="prose-paragraph">虽然Claude只能以纯文本形式提出问题，但我们发现回答这些问题感觉花费了不必要的时间。我们如何才能减少这种摩擦并增加用户和 Claude 之间的通信带宽？</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-03">
+              <div class="chapter-number">03</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Attempt #1 - Editing the ExitPlanTool</p>
+                <h2>尝试 #1 - 编辑 ExitPlanTool</h2>
+                <p class="prose-paragraph">我们尝试的第一件事是向 ExitPlanTool 添加一个参数，以便在计划旁边包含一系列问题。这是最容易实施的事情，但它让Claude感到困惑，因为我们同时要求一个计划和一系列有关该计划的问题。如果用户的回答与计划所说的相冲突怎么办？ Claude 需要调用 ExitPlanTool 两次吗？我们需要另一种方法。</p><p class="prose-paragraph">（您可以在有关提示缓存的文章中详细了解我们为何创建 ExitPlanTool）</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-04">
+              <div class="chapter-number">04</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Attempt #2 - Changing Output Format</p>
+                <h2>尝试 #2 - 更改输出格式</h2>
+                <p class="prose-paragraph">接下来，我们尝试修改 Claude 的输出指令，以提供稍微修改过的 Markdown 格式，可以用来提出问题。例如，我们可以要求它输出一个要点问题列表，并在括号中包含备选方案。然后我们可以解析该问题并将其格式化为用户界面。</p><p class="prose-paragraph">虽然这是我们可以做出的最普遍的改变，而且Claude甚至似乎可以输出这个，但这并不能保证。Claude会附加额外的句子，省略选项，或者完全使用不同的格式。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-05">
+              <div class="chapter-number">05</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Attempt #3 - The AskUserQuestion Tool</p>
+                <h2>尝试 #3 - AskUserQuestion 工具</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HCL0gcObkAA4tKt.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2027463795355095314/x-2027451620439855104.jpg" alt="" loading="lazy" decoding="async" width="1376" height="626"></a></div></div></figure><p class="prose-paragraph">最后，我们决定创建一个Claude可以随时调用的工具，但在计划模式下特别提示这样做。当工具触发时，我们将显示一个模式来显示问题并阻止代理的循环，直到用户回答。</p><p class="prose-paragraph">该工具使我们能够提示 Claude 提供结构化输出，并帮助我们确保 Claude 为用户提供了多种选择。它还为用户提供了编写此功能的方法，例如在 Agent SDK 中调用它或在技能中使用引用它。</p><p class="prose-paragraph">最重要的是，Claude似乎喜欢调用这个工具，我们发现它的输出效果很好。如果Claude不明白如何调用它，那么即使设计得最好的工具也无法工作。</p><p class="prose-paragraph">这是Claude Code中 elicitation 的最终形式吗？我们不确定。正如您将在下一个示例中看到的，适用于一种模型的方法可能不适用于另一种模型。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-06">
+              <div class="chapter-number">06</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Updating with Capabilities - Tasks &amp; Todos</p>
+                <h2>更新功能 - 任务和待办事项</h2>
+                <figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HCLxrfXbEAUXwRV.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2027463795355095314/x-2027448511726555141.jpg" alt="" loading="lazy" decoding="async" width="2786" height="1500"></a></div></div></figure><p class="prose-paragraph">当我们第一次推出 Claude Code 时，我们意识到该模型需要一个待办事项列表来保持其正常运行。待办事项可以在开始时编写，并在模型运行时进行检查。为此，我们为 Claude 提供了 TodoWrite 工具，该工具可以编写或更新 Todos 并将其显示给用户。</p><p class="prose-paragraph">但即便如此，我们也经常看到Claude忘记它必须做什么。为了适应这一情况，我们每 5 个回合插入一次系统提醒，提醒Claude它的目标。</p><p class="prose-paragraph">但随着模型的改进，他们不仅不需要提醒待办事项列表，而且会发现它的局限性。收到待办事项列表的提醒让Claude认为必须坚持该列表而不是修改它。我们还看到 Opus 4.5 在使用子代理方面也变得更好，但子代理如何在共享待办事项列表上进行协调？</p><p class="prose-paragraph">看到这一点，我们用任务工具替换了 TodoWrite（在此处阅读有关任务的更多信息）。 Todos 的目的是让模型保持在正轨上，而 Tasks 则更多的是帮助代理之间进行沟通。任务可以包括依赖关系，跨子代理共享更新，并且模型可以更改和删除它们。</p><p class="prose-paragraph">随着模型功能的增强，模型曾经需要的工具现在可能会限制它们。不断重新审视之前关于需要哪些工具的假设非常重要。这也是为什么坚持使用一小组模型来支持具有相当相似功能配置文件的原因是有用的。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-07">
+              <div class="chapter-number">07</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Designing a Search Interface</p>
+                <h2>设计搜索界面</h2>
+                <p class="prose-paragraph">对于 Claude 来说，一组特别重要的工具是可用于构建自己的上下文的搜索工具。</p><p class="prose-paragraph">当 Claude Code 首次推出时，我们使用 RAG 向量数据库来查找 Claude 的上下文。虽然 RAG 功能强大且速度快，但它需要索引和设置，并且在许多不同的环境中可能很脆弱。更重要的是，Claude是被赋予了这个语境，而不是寻找语境本身。</p><p class="prose-paragraph">但如果 Claude 可以在网络上搜索，为什么不搜索您的代码库呢？通过给 Claude 一个 Grep 工具，我们可以让它搜索文件并自行构建上下文。</p><p class="prose-paragraph">这是我们看到的一种模式，随着 Claude 变得越来越聪明，如果给予正确的工具，它会变得越来越擅长构建上下文。</p><p class="prose-paragraph">当我们引入智能体技能时，我们正式提出了渐进式披露的想法，它允许智能体通过探索逐步发现相关上下文。</p><p class="prose-paragraph">Claude可以读取技能文件，然后这些文件可以引用模型可以递归读取的其他文件。事实上，技能的常见用途是为 Claude 添加更多搜索功能，例如向其提供有关如何使用 API 或查询数据库的说明。</p><p class="prose-paragraph">在一年的时间里，Claude 从无法真正构建自己的上下文，发展到能够跨多层文件进行嵌套搜索，以找到所需的确切上下文。</p><p class="prose-paragraph">渐进式披露现在是我们在不添加工具的情况下添加新功能的常用技术。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-08">
+              <div class="chapter-number">08</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Progressive Disclosure - The Claude Code Guide Agent</p>
+                <h2>渐进式披露 - Claude Code指南代理</h2>
+                <p class="prose-paragraph">Claude Code 目前拥有约 20 个工具，我们不断地问自己是否需要所有这些工具。添加新工具的门槛很高，因为这为模型提供了多一个需要考虑的选择。</p><p class="prose-paragraph">例如，我们注意到Claude对如何使用Claude Code不够了解。如果你问它如何添加 MCP 或斜线命令的作用，它将无法回复。</p><p class="prose-paragraph">我们本可以将所有这些信息放在 系统提示词 中，但考虑到用户很少询问这一点，它会增加上下文腐烂并干扰 Claude Code 的主要工作：编写代码。</p><p class="prose-paragraph">相反，我们尝试了一种渐进式披露的形式。我们为 Claude 提供了其文档的链接，然后它可以加载该链接以搜索更多信息。这很有效，但我们发现，当您真正需要的只是答案时，Claude会将大量结果加载到上下文中以找到正确的答案。</p><p class="prose-paragraph">因此，我们构建了 Claude Code Guide 子代理，当您询问其自身时，系统会提示 Claude 调用该子代理，该子代理有关于如何很好地搜索文档以及返回什么内容的大量说明。</p><p class="prose-paragraph">虽然这并不完美，但当你问它如何设置自己时，Claude仍然会感到困惑，但它比以前好多了！我们能够在不添加工具的情况下向 Claude 的动作空间添加内容。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-09">
+              <div class="chapter-number">09</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">An Art, not a Science</p>
+                <h2>艺术，而非科学</h2>
+                <p class="prose-paragraph">如果您希望有一套关于如何构建工具的严格规则，那么不幸的是，这不是本指南。为模型设计工具既是一门艺术，也是一门科学。这在很大程度上取决于您使用的模型、代理的目标及其运行环境。</p><p class="prose-paragraph">经常实验，阅读你的输出，尝试新事物。像代理一样查看。</p>
+              </div>
+            </section>
+            
+      </article>
+    </section>
+    </main>
+  <footer class="site-footer">
+    <p>Longform Daily · Notes filed by publication date.</p>
+  </footer>
+</body>
+</html>
