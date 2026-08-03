@@ -47,7 +47,7 @@
         <p class="eyebrow">Abstract</p>
         <h2 id="abstract-title">内容摘要</h2>
       </div>
-      <div class="abstract-copy"><p>我之前写过，应该如何为新一代 Claude 5 模型设计提示词，并通过反复协作逐步发现自己真正想构建的东西。</p><p>但当你向 Claude 发送消息时，提示词只是它获得的上下文的一小部分。更多上下文来自系统提示词、Skills、CLAUDE.md、memory 和其他来源。我们把这称为上下文工程；无论使用 Claude Code，还是构建自己的 agent，它都会显著影响最终结果。</p><p>文章结合 Claude Code 的实践变化，讨论如何解除对新模型的过度约束、通过渐进式披露组织信息，并把系统提示词、CLAUDE.md、Skills 和参考资料放在各自合适的位置。</p></div>
+      <div class="abstract-copy"><p>我之前写过如何最好地提示最新一代的 Claude 5 模型并迭代地使用它们来发现您想要构建的内容。</p><p>但是，当您向 Claude 发送消息时，提示只是它获得的上下文的一小部分。你的大部分背景信息都是由你的系统提示词、技能、CLAUDE.md文件、记忆和其他来源组合而成。我们称之为 上下文工程，它会对您在使用 Claude Code 或构建自己的代理时生成的结果产生很大影响。</p><p>本文围绕“步履蹒跚Claude”、“过去和现在”、“将其应用到您的上下文中”、“尝试简化”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p></div>
     </section>
     <section class="reading-layout" lang="zh-CN">
       <nav class="content-toc" aria-label="内容目录">
@@ -56,28 +56,28 @@
             <li>
               <a href="#section-01">
                 <span>01</span>
-                <strong>概览</strong>
+                <strong>概述</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-02">
                 <span>02</span>
-                <strong>解除对 Claude 的束缚</strong>
+                <strong>步履蹒跚Claude</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-03">
                 <span>03</span>
-                <strong>过去与现在</strong>
+                <strong>过去和现在</strong>
               </a>
             </li>
             
             <li>
               <a href="#section-04">
                 <span>04</span>
-                <strong>应用到你的上下文</strong>
+                <strong>将其应用到您的上下文中</strong>
               </a>
             </li>
             
@@ -95,8 +95,8 @@
               <div class="chapter-number">01</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Overview</p>
-                <h2>概览</h2>
-                <p class="prose-paragraph">我之前写过，应该如何为新一代 Claude 5 模型设计提示词，并通过反复协作逐步发现自己真正想构建的东西。</p><p class="prose-paragraph">但当你向 Claude 发送消息时，提示词只是它获得的上下文的一小部分。更多上下文来自系统提示词、Skills、CLAUDE.md、memory 和其他来源。我们把这称为上下文工程；无论使用 Claude Code，还是构建自己的 agent，它都会显著影响最终结果。</p><p class="prose-paragraph">与迅速不同,上下文一般用于许多请求,因此不能如此具体。 如何建立这些一般提示和指导 Claude特别是你不知道用户的提示是什么?</p><p class="prose-paragraph">随着 Claude 自身能力不断演进，这件事可能出乎意料地困难。最近，我们发现新一代 Claude 模型所需的 prompting 方式出现了很大变化：针对 Claude Opus 5 和 Claude Fable 5，我们删掉了 Claude Code 系统提示词中超过 80% 的内容，而编码评测成绩没有出现可测量的下降。</p><p class="prose-paragraph">以下是我们所学到的 如何激励新阶层的模型, 上下文工程我们把这些最佳做法纳入 &quot; .Claude 中,使用命令/医生 Claude Code 正确掌握自己的技能, CLAUDE.md 文档。</p>
+                <h2>概述</h2>
+                <p class="prose-paragraph">我之前写过如何最好地提示最新一代的 Claude 5 模型并迭代地使用它们来发现您想要构建的内容。</p><p class="prose-paragraph">但是，当您向 Claude 发送消息时，提示只是它获得的上下文的一小部分。你的大部分背景信息都是由你的系统提示词、技能、CLAUDE.md文件、记忆和其他来源组合而成。我们称之为 上下文工程，它会对您在使用 Claude Code 或构建自己的代理时生成的结果产生很大影响。</p><p class="prose-paragraph">与提示不同，上下文通常在许多请求中使用，因此它不能那么具体。如何为 Claude 构建这些一般提示和指导，特别是当您不知道用户的提示可能是什么时？</p><p class="prose-paragraph">随着 Claude 自身能力的发展，这可能会非常困难。最近，我们注意到我们提示最新一代 Claude 模型的方式发生了巨大的飞跃。对于 Claude Opus 5 和 Claude Fable 5 等模型，我们删除了超过 80% 的 Claude Code 的 系统提示词，而我们的编码评估没有明显损失。</p><p class="prose-paragraph">以下是我们关于提示此类新模型的知识，以及如何利用它来更新您的 上下文工程。我们已将这些最佳实践放在“Claude doctor”中，在Claude Code中使用命令/doctor来调整您的技能，以及CLAUDE.md文件。</p>
               </div>
             </section>
             
@@ -104,8 +104,8 @@
               <div class="chapter-number">02</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Unhobbling Claude</p>
-                <h2>解除对 Claude 的束缚</h2>
-                <p class="prose-paragraph">总而言之,我们发现我们过于紧张 Claude Code通过我们 系统提示词 以及我们 CLAUDE.md 文件和技能。</p><p class="prose-paragraph">例如,当我们读到我们内部使用的 Claude Code,我们看到,在单一请求中,有几条相互冲突的信息,如“酌情留下文件”或“不添加评论”,作为我们 系统提示词,技能,用户的要求互相冲突.</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HOAlwbJbQAAIuHV.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2080710971228918066/x-2080704541696409600.jpg" alt="" loading="lazy" decoding="async" width="1999" height="1667"></a></div></div></figure><p class="prose-paragraph">一般来说, Claude 可以解释用户得到正确答案的意图,但 Claude 在决定该怎么办之前,必须更仔细地考虑这些相互重叠和相互冲突的信息。</p><p class="prose-paragraph">虽然曾经需要这些限制来避免最坏的情况,但我们后来发现我们可以删除其中的许多,让模型使用周围的背景和判断。</p><p class="prose-paragraph">此外, Claude Code 现在有更多的工具。 Claude 用来依赖 CLAUDE.md 作为记忆、信息和指导的来源。 现在我们有记忆、文物和技能 Claude 可以用来创造新的方式,在会话中加载和分享上下文。</p>
+                <h2>步履蹒跚Claude</h2>
+                <p class="prose-paragraph">总的来说，我们发现我们过度限制了 Claude Code，无论是通过我们的 系统提示词 还是在我们的 CLAUDE.md 文件和技能中。</p><p class="prose-paragraph">例如，当我们阅读我们自己内部使用 Claude Code 的记录时，我们会在单个请求中看到多个相互冲突的消息，例如“根据需要保留文档”或“请勿添加评论”，因为我们的 系统提示词、技能和用户请求相互冲突。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HOAlwbJbQAAIuHV.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2080710971228918066/x-2080704541696409600.jpg" alt="" loading="lazy" decoding="async" width="1999" height="1667"></a></div></div></figure><p class="prose-paragraph">一般来说，Claude可以解释用户获得正确答案的意图，但Claude在决定做什么之前必须更仔细地考虑这些重叠和冲突的消息。</p><p class="prose-paragraph">虽然曾经需要这些约束来避免最坏的情况，但我们后来发现可以删除其中许多约束，并让模型使用周围的上下文和判断。</p><p class="prose-paragraph">此外，Claude Code 现在拥有更多工具。 Claude过去依赖CLAUDE.md作为记忆、信息和指导的来源。现在我们有了记忆、工件和技能，Claude可以使用它们来创建跨会话加载和共享上下文的新方法。</p>
               </div>
             </section>
             
@@ -113,8 +113,8 @@
               <div class="chapter-number">03</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Then and now</p>
-                <h2>过去与现在</h2>
-                <p class="prose-paragraph">之前有过几次 上下文工程 成为神话的最佳做法。 包括:</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HOAmByzakAA4nVK.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2080710971228918066/x-2080704840104316928.jpg" alt="" loading="lazy" decoding="async" width="1995" height="1235"></a></div></div></figure><p class="prose-paragraph">然后:给 Claude 规则 现在: 开始 Claude 使用判断 当我们第一次推出 Claude Code我们需要确定 Claude 避免最坏的情况,例如删除文件。 这意味着我们将给予特别有力的指导,但这种指导可能并不总是真实的,例如: 系统提示词 我们曾经说过:</p><p class="prose-paragraph">在代码中:默认写入无注释. 永远不要写多段的docstrings或多行注释块——一个短行最大. 除非用户要求,不要创建规划,决定或分析文档——从对话上下文工作,而不是中间文件.</p><p class="prose-paragraph">但是,对于某一小节的提示来说,这种指导是错误的。 就文档而言,用户可能有自己的偏好,或者非常复杂的代码的特定部分可能需要多行评论块.</p><p class="prose-paragraph">不过,没有这些护栏 旧型号,评论 Claude 我们不得不接受这种权衡。 但较新的模式有更好的判断力,在没有明确规则的情况下能够很好地处理这些决定。</p><p class="prose-paragraph">在新时代 系统提示词 我们说: 写出类似周围代码的代码: 匹配其评论密度,命名,以及平庸.</p><p class="prose-paragraph">然后:给 Claude 现在: 设计接口 工具使用的第一规则是: Claude 如何使用它们的例子。 以我们最新的模型,我们发现,举出例子实际上会限制它们进入某个探索空间。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HOAmYymbUAA2Dos.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2080710971228918066/x-2080705235186831360.jpg" alt="" loading="lazy" decoding="async" width="1991" height="890"></a></div></div></figure><p class="prose-paragraph">与其用例,不如多想想工具、脚本和文件的设计 -- -- 参数是什么? Claude 和如何让他们更加表达?</p><p class="prose-paragraph">例如,在“待办”工具中,仅列出状态,作为待办、在进展中和完成之间的点数,提示 Claude 关于如何使用它。 关于将一个项目保留在 进步中的指示有助于定义我们所要求的行为。</p><p class="prose-paragraph">然后: 全部放在前面 现在: 使用渐进披露</p><p class="prose-paragraph">因为 Claude Code 专注于编码,我们的 系统提示词 包括关于如何进行代码审查和核查的详细资料。 这些并不总是需要的,但当需要时,这是关键的信息。</p><p class="prose-paragraph">从那时起, Claude Code 已经非常有能力使用 渐进的披露 - 装入正确的背景 在正确的时间。 例如,我们把核查和代码审查移到他们自己的技能中。 Claude Code 可以有选择地打电话。</p><p class="prose-paragraph">但是,渐进的披露不仅仅是技能,我们还把它用于工具。 我们的一些工具是“延迟加载 ” , 这意味着代理商必须在使用工具搜索器之前使用工具搜索器搜索其全部定义 。 这让我们有更多工具(如我们的任务工具),</p><p class="prose-paragraph">这同样适用于你自己 CLAUDE.md 还有Skill.md文件 一个共同的神话是,你想要让这些成为中心存储器,用于你可能遇到的每一个已知的实践,因为 Claude 否则不会找到的 取而代之的是,考虑在合适的时间拥有可以加载的文件树.</p><p class="prose-paragraph">然后: 现在重复自己:简单的工具描述</p><p class="prose-paragraph">刚才 Claude 模型有时可能需要重复指令,或者在上下文窗口的结尾比开始时更容易听指令. 这表示我们 系统提示词 有时会提到主要的工具 系统提示词 以及工具说明中的说明。</p><p class="prose-paragraph">我们发现,我们可以删除这些重复的例子,并就如何在工具描述中使用工具作出指示,而不是 系统提示词.</p><p class="prose-paragraph">然后: 内存在 CLAUDE.md 现在文件:自动记忆</p><p class="prose-paragraph">我们曾经鼓励用户将东西保存到 Claude使用热键写给他们的记忆 CLAUDE.md 自动。 相反, Claude 现在自动保存与作品和您相关的记忆.</p><p class="prose-paragraph">然后: 简单的规格 现在: 丰富的参考文献</p><p class="prose-paragraph">在计划模式下, Claude Code 高度依赖有计划的文件。 将这些文件存储为计划帮助 Claude 必要时参考。 另一个类似的最佳做法是在编码库中存储规格。 Claude 指跨较长项目的工作。</p><p class="prose-paragraph">但我们已经发现 Claude 可以处理越来越复杂的参考资料。 而不是简单的减记文件, Claude 可以参考HTML的文物 由我们的新文物创造</p><p class="prose-paragraph">你也可以给 Claude 代码形式的引用。 规格也可以是详细的测试套件,或者在不同的编码库中的一种功能, Claude 可能会开口</p><p class="prose-paragraph">Rubrics是另一种参考形式. Rubrics允许 Claude 尝试通过使用动态工作流程和用这些数字旋转核查剂来验证你在特定领域的品味(例如,良好的API设计是什么样子)。</p>
+                <h2>过去和现在</h2>
+                <p class="prose-paragraph">之前有许多上下文工程最佳实践已成为神话。包括：</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HOAmByzakAA4nVK.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2080710971228918066/x-2080704840104316928.jpg" alt="" loading="lazy" decoding="async" width="1995" height="1235"></a></div></div></figure><p class="prose-paragraph">然后：给出 Claude 规则 现在：让 Claude 使用判断 当我们第一次推出 Claude Code 时，我们需要确保 Claude 避免最坏的情况，例如删除文件。这意味着我们会提供特别强有力的指导，但可能并不总是正确的，例如，在 系统提示词 中我们曾经说过：</p><p class="prose-paragraph">在代码中：默认不写注释。切勿编写多段落文档字符串或多行注释块——最多一行短行。除非用户要求，否则不要创建计划、决策或分析文档 - 根据对话上下文而不是中间文件进行工作。</p><p class="prose-paragraph">但对于某些提示子集，此指导可能是错误的。在文档的情况下，用户可能有自己的偏好，或者非常复杂的代码的特定部分可能需要多行注释块。</p><p class="prose-paragraph">尽管如此，如果没有旧模型的这些护栏，Claude 所写的评论在许多情况下都是不正确的，我们不得不接受这种权衡。但较新的模型具有更好的判断力，并且可以在没有明确规则的情况下很好地处理这些决策。</p><p class="prose-paragraph">在新的 系统提示词 中，我们说：编写读起来与周围代码类似的代码：匹配其注释密度、命名和习惯用法。</p><p class="prose-paragraph">然后：给出 Claude 示例 现在：设计界面 工具使用的第一条规则是给出 Claude 示例来说明如何使用它们。通过我们最新的模型，我们发现给出示例实际上将它们限制在特定的探索空间中。</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HOAmYymbUAA2Dos.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2080710971228918066/x-2080705235186831360.jpg" alt="" loading="lazy" decoding="async" width="1991" height="890"></a></div></div></figure><p class="prose-paragraph">不要使用示例，而是更多地考虑工具、脚本和文件的设计 - Claude 有哪些参数以及它们如何更具表现力？</p><p class="prose-paragraph">例如，在 Todo 工具示例中，仅将状态列为挂起、进行中和已完成之间的枚举，提示 Claude 如何使用它。保持一项正在进行中的指令有助于定义我们请求的行为。</p><p class="prose-paragraph">然后：把一切都放在前面 现在：使用渐进式披露</p><p class="prose-paragraph">由于 Claude Code 专注于编码，因此我们的 系统提示词 包含有关如何进行代码审查和验证的详细信息。这些并不总是需要的，但当需要时，它们就是至关重要的信息。</p><p class="prose-paragraph">从那时起，Claude Code 已经非常擅长使用渐进式披露 - 在正确的时间加载正确的上下文。例如，我们将验证和代码审查转移到他们自己的技能中，Claude Code可以选择性地调用这些技能。</p><p class="prose-paragraph">但渐进式披露不仅仅适用于技能，我们还将其用于工具。我们的一些工具是“延迟加载”的，这意味着代理在使用它们之前必须使用 ToolSearch 搜索其完整定义。这使我们能够拥有更多工具（例如我们的任务工具），这些工具在需要时不会占用上下文。</p><p class="prose-paragraph">这同样适用于您自己的 CLAUDE.md 和 Skill.md 文件。一个常见的误解是，您希望将它们作为您可能遇到的每个已知实践的中央存储库，因为否则Claude将无法找到它。相反，请考虑拥有一个可以在正确时间加载的文件树。</p><p class="prose-paragraph">然后：重复自己现在：简单的工具说明</p><p class="prose-paragraph">早期的 Claude 模型有时可能需要重复指令，或者更有可能在上下文窗口结束时而不是开始时听取指令。这意味着我们的 系统提示词 有时会引用主 系统提示词 中的工具以及工具描述中的说明。</p><p class="prose-paragraph">我们发现我们可以删除这些重复的示例，并将有关如何使用工具的说明放在工具描述中，而不是在 系统提示词 中。</p><p class="prose-paragraph">过去：存储在 CLAUDE.md 文件中 现在：自动存储</p><p class="prose-paragraph">我们曾经鼓励用户通过使用 # 热键自动写入 CLAUDE.md 将内容保存到 Claude 的内存中。相反，Claude 现在会自动保存与工作和您相关的记忆。</p><p class="prose-paragraph">过去：简单的规格现在：丰富的参考资料</p><p class="prose-paragraph">在计划模式下，Claude Code 严重依赖带有计划的 Markdown 文件。将这些文件存储为计划有助于Claude在需要时参考它们。另一个类似的最佳实践是将规范存储在代码库中，以供 Claude 在处理较长的项目时参考。</p><p class="prose-paragraph">但我们发现 Claude 可以处理越来越复杂的引用。 Claude 可以引用由我们的新工件功能创建的 HTML 工件，而不是简单的 Markdown 文件。</p><p class="prose-paragraph">您也可以以代码的形式提供Claude参考。规范也可能是详细的测试套件，或者 Claude 可能移植的不同代码库中的函数。</p><p class="prose-paragraph">标题是另一种形式的参考。评分标准允许 Claude 通过使用动态工作流程并使用这些评分标准启动验证代理来尝试验证您在特定领域的品味（例如，良好的 API 设计是什么样的）。</p>
               </div>
             </section>
             
@@ -122,8 +122,8 @@
               <div class="chapter-number">04</div>
               <div class="chapter-copy">
                 <p class="chapter-kicker">Applying this to your context</p>
-                <h2>应用到你的上下文</h2>
-                <p class="prose-paragraph">把这些拉在一起,这看起来像什么 当你集合你的背景?</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HOAnJUQaUAAqvYB.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2080710971228918066/x-2080706068855017472.jpg" alt="" loading="lazy" decoding="async" width="1999" height="1157"></a></div></div></figure><p class="prose-paragraph">系统提示词 页:1 系统提示词 与产品背景密切相关。 它告诉 Claude 它在生产什么产品, 对于 Claude Code,你可能永远不会修改这一点, 但如果你正在建立你自己的代理人 harness你应该花很多时间</p><p class="prose-paragraph">CLAUDE.md 留着吧 CLAUDE.md 轻量级 简略地描述你的回购是干什么的 但大部分的代币都花在了密码库里 例如,您可以组织您的代码, 将类型保存在一个单一的文件里, 而不在其他的地方 。 避免说出 &quot; 显而易见的 &quot; 事情 Claude 需要通过查看您的文件系统或回购来了解。</p><p class="prose-paragraph">使用渐进式披露来获取更多细节,例如,如果您有几项关于如何验证工作的独特指示,则创建核查技能并从中参考 CLAUDE.md.</p><p class="prose-paragraph">技能 把技能当做轻量级指南 Claude 需要时查找信息。 避免使他们受到过度约束,除了在非常重要的领域.</p><p class="prose-paragraph">对于长技能,尽量使用渐进的披露——将它分成许多文件,然后把它们分开.</p><p class="prose-paragraph">当技能将你、你的团队或产品特有的特定意见、知识或最佳做法编码时,</p><p class="prose-paragraph">参考资料 您可以@ 提及文件以作为参考。 允许引用 Claude 参考关于目前计划的深入资料。</p><p class="prose-paragraph">这可能是在Specs文件,模型,甚至整个代码库。 一般来说,您应该更喜欢代码中的文件,因为它提供了清晰、高真实度的指令。 Claude 用它非常熟悉的语言 例如,一个HTML模拟设计通常会产生比描述设计或截图更好的效果.</p>
+                <h2>将其应用到您的上下文中</h2>
+                <p class="prose-paragraph">把所有这些放在一起，当你组合你的上下文时，这看起来像什么？</p><figure class="content-media"><div class="content-media-grid"><div class="content-media-item"><a href="https://pbs.twimg.com/media/HOAnJUQaUAAqvYB.jpg" target="_blank" rel="noreferrer" aria-label="打开原图"><img src="../../../data/media/thariq-x-articles-2080710971228918066/x-2080706068855017472.jpg" alt="" loading="lazy" decoding="async" width="1999" height="1157"></a></div></div></figure><p class="prose-paragraph">系统提示词 系统提示词 与产品环境密切相关。它告诉 Claude 它正在运行什么产品以及它在做什么。对于 Claude Code，您可能永远不会修改它，但如果您正在构建自己的代理 harness，那么您应该在此处花费大量时间。</p><p class="prose-paragraph">CLAUDE.md 保持你的 CLAUDE.md 轻量级并简要描述你的存储库的用途，但将大部分代币花在代码库内的陷阱上。例如，您可以组织代码以将类型保存在一个整体文件中，而不是其他地方。避免通过查看您的文件系统或存储库来陈述 Claude 应该了解的“显而易见”的事情。</p><p class="prose-paragraph">使用渐进式披露来获取更多详细信息，例如，如果您有几个关于如何验证您的工作的独特说明，请创建验证技能并从您的 CLAUDE.md 中引用它。</p><p class="prose-paragraph">技能 将技能视为轻量级指南，让 Claude 在需要时查找信息。避免对它们过度约束，除非是非常重要的区域。</p><p class="prose-paragraph">对于长技能，请尽可能尝试并使用渐进式披露 - 将其分成许多文件并将它们分开。</p><p class="prose-paragraph">当技能编码针对您、您的团队或产品的特定观点、知识或最佳实践时，效果最好。</p><p class="prose-paragraph">参考文献 您可以@提及文件以将其作为参考文献包含在内。参考文献允许Claude引用有关当前计划的深入信息。</p><p class="prose-paragraph">这可能位于规格文件、模型甚至整个代码库中。一般来说，您应该更喜欢代码中的文件，因为它以它非常熟悉的语言为 Claude 提供了清晰、高保真的指令。例如，设计的 HTML 模型通常会比设计描述或屏幕截图产生更好的结果。</p>
               </div>
             </section>
             
@@ -132,7 +132,7 @@
               <div class="chapter-copy">
                 <p class="chapter-kicker">Try simplifying</p>
                 <h2>尝试简化</h2>
-                <p class="prose-paragraph">穿过你身边 系统提示词技能,和 CLAUDE.md 文件,你可能需要简化 就像我们一样。 我们推出了一个新的命令,叫 &quot; .Claude 医生,这可以帮助你自动做到这一点。 更详细的信息,请检查我们 Fable 字段引导。</p>
+                <p class="prose-paragraph">在您的 系统提示词、技能和 CLAUDE.md 文件中，您可能需要像我们一样进行简化。我们推出了一个名为“Claude doctor”的新命令，它也将帮助您自动执行此操作。有关提示更高级模型的更多详细信息，请查看我们的 Fable 现场指南。</p>
               </div>
             </section>
             

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discovering cryptographic weaknesses with Claude 的中文全文与内容摘要。">
+  <title>Discovering cryptographic weaknesses with Claude · Longform Daily</title>
+  <link rel="stylesheet" href="../../../assets/site.css?v=20260727-editorial-ui">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../assets/site.js?v=20260727-editorial-ui"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../../" aria-label="Longform Daily home">
+      <span class="wordmark-mark" aria-hidden="true">L</span>
+      <span>Longform Daily</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../../">Today</a>
+      <a href="../../">Archive</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="detail-hero">
+      <a class="back-link" href="../">← 返回 2026-07-28</a>
+      <div class="detail-hero-grid">
+        <div>
+          <p class="eyebrow">中文文章 · Anthropic Research · Frontier Red Team</p>
+          <h1>Discovering cryptographic weaknesses with Claude</h1>
+        </div>
+        <dl class="detail-stats">
+          <div><dt>章节</dt><dd>10</dd></div>
+          <div><dt>段落</dt><dd>055</dd></div>
+          <div><dt>阅读</dt><dd>16 分钟</dd></div>
+        </dl>
+      </div>
+      <div class="detail-source-row">
+        <span class="source-pill source-anthropic-research"><span class="source-dot" aria-hidden="true"></span>Anthropic Research · Frontier Red Team</span>
+        <span class="content-byline">作者：Anthropic</span>
+        <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses" target="_blank" rel="noreferrer">打开官方页面 ↗</a>
+      </div>
+    </section>
+    <section class="content-abstract" id="abstract" lang="zh-CN" aria-labelledby="abstract-title">
+      <div>
+        <p class="eyebrow">Abstract</p>
+        <h2 id="abstract-title">内容摘要</h2>
+      </div>
+      <div class="abstract-copy"><p>Anthropic 的研究人员使用 Claude Mythos Preview 发现了攻击加密算法（用于保持在线数据私密性的数学方法）的改进方法。第一次攻击显着削弱了 HAWK，这是一种专为后量子世界构建的数字签名方案。第二个确定了攻击舍入减少 AES（最广泛使用的对称密码）的新方法。这些都是重大的研究进展，但它们目前不会影响任何生产系统。这篇文章更详细地描述了这两个发现，并讨论了强大的人工智能模型时代对密码学的影响。</p><p>当我们启动 Claude Mythos Preview 时，我们证明它能够自主查找和利用我们指出的几乎每个软件中的漏洞。其中包括几个主要的加密库——用于加密数据的共享代码集合。</p><p>本文围绕“总结”、“改进的 HAWK 密钥恢复攻击”、“发现过程”、“影响”、“对减少轮次 AES 的改进攻击”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p><p>后半程进一步讨论“发现”、“进一步的工作”、“结论”、“完整研究论文的链接”，并把前面的具体问题连接到更广泛的方法、制度与现实影响。</p></div>
+    </section>
+    <section class="reading-layout" lang="zh-CN">
+      <nav class="content-toc" aria-label="内容目录">
+        <p class="eyebrow">Contents</p>
+        <ol>
+            <li>
+              <a href="#section-01">
+                <span>01</span>
+                <strong>总结</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-02">
+                <span>02</span>
+                <strong>简介</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-03">
+                <span>03</span>
+                <strong>改进的 HAWK 密钥恢复攻击</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-04">
+                <span>04</span>
+                <strong>发现过程</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-05">
+                <span>05</span>
+                <strong>影响</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-06">
+                <span>06</span>
+                <strong>对减少轮次 AES 的改进攻击</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-07">
+                <span>07</span>
+                <strong>发现</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-08">
+                <span>08</span>
+                <strong>进一步的工作</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-09">
+                <span>09</span>
+                <strong>结论</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-10">
+                <span>10</span>
+                <strong>完整研究论文的链接</strong>
+              </a>
+            </li>
+            </ol>
+      </nav>
+      <article class="content-body" aria-label="中文全文">
+        
+            <section class="content-section prose-section" id="section-01">
+              <div class="chapter-number">01</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Summary</p>
+                <h2>总结</h2>
+                <p class="prose-paragraph">Anthropic 的研究人员使用 Claude Mythos Preview 发现了攻击加密算法（用于保持在线数据私密性的数学方法）的改进方法。第一次攻击显着削弱了 HAWK，这是一种专为后量子世界构建的数字签名方案。第二个确定了攻击舍入减少 AES（最广泛使用的对称密码）的新方法。这些都是重大的研究进展，但它们目前不会影响任何生产系统。这篇文章更详细地描述了这两个发现，并讨论了强大的人工智能模型时代对密码学的影响。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-02">
+              <div class="chapter-number">02</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Introduction</p>
+                <h2>简介</h2>
+                <p class="prose-paragraph">当我们启动 Claude Mythos Preview 时，我们证明它能够自主查找和利用我们指出的几乎每个软件中的漏洞。其中包括几个主要的加密库——用于加密数据的共享代码集合。</p><p class="prose-paragraph">Claude在这些加密库1中发现的漏洞是由于算法的不正确实现造成的，也就是说，程序员在代码中使用算法时出现错误，为攻击者破解加密创造了机会。</p><p class="prose-paragraph">现在，我们发现Claude能够发现算法本身的数学缺陷。</p><p class="prose-paragraph">加密算法是数字安全的基本组成部分。例如，当您访问 https://www.Anthropic.com 等网页时，您的浏览器会使用称为数字签名方案的算法检查其是否正在与真实网站进行通信。随后，您和网站之间的流量将使用对称密码进行加密，这种代码允许共享相同密钥的各方之间进行安全的数据传输。如果没有像这样的安全加密系统，您的电子邮件、网上银行和其他互联网使用就会向网络犯罪分子开放，他们可能会拦截或修改您的通信。这些广泛使用的加密系统中的缺陷可能会使数十亿用户的数据面临风险。</p><p class="prose-paragraph">我们在这篇文章中描述的第一个结果是通过 Claude Mythos Preview 发现的，是针对称为 HAWK 的数字签名方案的改进攻击。 2022 年，美国政府国家标准与技术研究所 (NIST) 呼吁建立额外的加密系统，即使针对量子计算机也能保持安全（如果开发出来，可能会破坏目前使用的大多数现有签名方案）。 HAWK 是本次电话会议考虑的第三轮候选人之一。尽管 HAWK 在两年内通过了两轮专家人工审查，但 Mythos 能够在短短 60 小时的工作时间内改进对其最著名的攻击，有效地将其关键强度削减一半。</p><p class="prose-paragraph">第二个结果涉及高级加密标准 (AES)，这是 NIST 于 2001 年采用的一种对称密码，并且比几乎任何其他加密算法都受到了更多的审查。为了更好地理解 AES 的鲁棒性，密码学研究中经常研究该算法的较弱变体； Mythos找到了一种方法来破解此类较弱的版本，并消除了攻击者需要做出的猜测，将之前最佳攻击的速度提高了 200-800 倍。</p><p class="prose-paragraph">需要明确的是，这些结果对当今的计算机系统都没有实际影响。生产软件无需因此而改变。 HAWK 只是候选签名方案，因此未部署；2 我们的第二次攻击是针对 AES 的简化版本，不会破解完整密码。3</p><p class="prose-paragraph">尽管如此，这两项结果都表明，前沿人工智能模型有潜力帮助发现重要加密算法在实际部署之前和之后的缺陷。这是密码学研究的预期成果：对算法进行压力测试以建立信任并最终使系统更加安全。</p><p class="prose-paragraph">Mythos Preview 大部分是自主且无需人工干预地实现了这些结果。在一周的时间里，一名 Anthropic 研究人员与 Claude 合作开发了 HAWK 攻击，另一名研究人员构建了一个支架 4，允许 Claude 完全自主地发现 AES 攻击。5 每个结果的开发成本大约为 100,000 美元。看到这些结果后，我们扩大了搜索范围并开始发现其他攻击。我们在下面讨论其中一些后续措施。</p><p class="prose-paragraph">为了让其他人更容易地继续研究大语言模型的密码分析能力，我们与苏黎世联邦理工学院、特拉维夫大学和海法大学的学者合作构建了 CryptanalysisBench，这是一个 基准测试，它将许多密码密码打包在一起，使其他人可以轻松评估大语言模型在这个重要主题上的能力。</p><p class="prose-paragraph">在整个研究过程中，我们遵循负责任的披露程序，并咨询学者以确认我们研究结果的有效性。我们还与美国政府和行业合作伙伴分享了预发副本，并就这项研究的影响进行了讨论。就我们的 HAWK 发现而言，我们在 6 月份与 HAWK 的作者分享了我们的攻击，并在我们的结果发布的同时向公共 NIST 邮件列表进行了协调披露。</p><p class="prose-paragraph">在这篇文章的其余部分，我们进一步总结了这两个发现的技术细节，并简要描述了我们最近的其他一些密码学结果。两篇新论文提供了这两项主要发现的完整描述，我们希望在不久的将来发布其他发现的详细信息。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-03">
+              <div class="chapter-number">03</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">An improved key recovery attack on HAWK</p>
+                <h2>改进的 HAWK 密钥恢复攻击</h2>
+                <p class="prose-paragraph">一位 Anthropic 研究人员与 Mythos Preview 合作，开发了针对 HAWK 后量子数字签名方案的攻击。这种攻击大大加快了破解签名方案所需的时间——从技术上讲，它将“有效密钥大小”减少了两倍。在我们的论文中，我们提供了结果的完整技术细节，包括显示我们的攻击正在运行的演示代码。</p><p class="prose-paragraph">HAWK 是 NIST 呼吁附加数字签名的剩余第三轮候选者之一。此次竞赛是近十年来标准化新后量子密码 (PQC) 方案的努力的一部分。随着构建与密码相关的量子计算机的范围缩小并威胁到 RSA 或 ECDSA 等经典密码学，这种标准化工作变得至关重要。</p><p class="prose-paragraph">HAWK 的安全性基于称为格子同构问题的数学问题的难度。 Mythos 的攻击原理是在 HAWK 使用的晶格中找到一种特定的、以前未利用的对称性，称为非平凡自同构。先前的工作证明，有效地找到这样的自同构将允许攻击，但没有回答这样的自同构是否可以在 HAWK 使用的晶格中访问。 Mythos 发现的自同构允许更快的枚举攻击，虽然仍然是指数级的，但这意味着需要将 HAWK 密钥的大小加倍才能达到相同级别的安全性。不幸的是，加倍 HAWK 的密钥大小消除了使该方案（目前）成为有吸引力的 PQC 签名候选者的许多原因。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-04">
+              <div class="chapter-number">04</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Discovery process</p>
+                <h2>发现过程</h2>
+                <p class="prose-paragraph">为了找到攻击， Claude Mythos Preview 半自主地工作 agentic harness，偶尔会有人工指导和非技术指导。 Mythos 经过广泛的文献回顾以了解最新技术以及大量的数学推理和计算实验后发现了该攻击。发现袭击事件后， Mythos 实施了端到端验证管道，以说服自己和操作人员相信攻击的正确性。</p><p class="prose-paragraph">在这个实验中，我们使用了类似 Claude Code 的 harness，它支持多个工作代理在沙盒环境中协作，可以访问 Python 和 Sage 等计算工具，也可以访问已发布的加密作品。人类操作员具有理论计算机科学背景，但不是基于格的密码学专家。在大多数情况下，Mythos代理独立工作，人工输入仅限于项目管理，例如建议Mythos如何跟踪想法或使用哪些库进行计算验证。</p><p class="prose-paragraph">多代理工作流程带来了有趣的动态。例如，产生这种攻击的关键思想是由一对一起工作的工人发现的。两人都开始研究这个想法；第一个工人过早地拒绝了这个想法，认为它不可行，但第二个工人找到了充分利用它的方法。两人不断交换信息，最终双方都同意他们找到了有效的攻击方式。</p><p class="prose-paragraph">查找、开发和验证该攻击总共花费了大约 60 个小时。我们估计整个攻击发现过程的 API 成本约为 100,000 美元。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-05">
+              <div class="chapter-number">05</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Impact</p>
+                <h2>影响</h2>
+                <p class="prose-paragraph">Mythos 发现的直接影响是 HAWK 提交中提出的密钥大小明显弱于最初建议的大小。例如，针对小 HAWK-256 大小的完整密钥恢复攻击的预期成本被认为是 264，但 Mythos 证明是 238。因此，对于较大的密钥，HAWK 仍然无法进行攻击。也就是说：这种攻击是一种比之前已知的针对 HAWK 更快的指数时间攻击，并且不会在多项式时间内运行。它是 HAWK 特有的，一般不会影响其他 NIST 后量子签名候选者或基于格的密码学。</p><p class="prose-paragraph">NIST 提案公开共享，目的是让广大受众在部署使用之前对其进行审查以发现缺陷。在此过程后期的一个关键发现并非闻所未闻：在 NIST 对 ML-KEM 和 ML-DSA 进行标准化期间，一些竞争提案被证明是不安全的。其中一个候选者 SIKE 在笔记本电脑上被发现在一个小时内就完全崩溃了。</p><p class="prose-paragraph">我们相信，使用 AI 审查 HAWK 等规范将成为开发新型密码标准的强大工具。我们期望配备高性能模型的密码设计人员能够不断提高标准，以确保所有用户的互联网安全。未来，我们希望人工智能将在设计下一代更强大、更有弹性的加密方案中发挥至关重要的作用。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-06">
+              <div class="chapter-number">06</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">An improved attack on reduced-round AES</p>
+                <h2>对减少轮次 AES 的改进攻击</h2>
+                <p class="prose-paragraph">在我们的第二个结果中，Mythos Preview 改进了对 2001 年创建的高级加密标准 (AES) 的更简单“减少轮次”变体的攻击，该变体是之前 NIST 竞赛的一部分。</p><p class="prose-paragraph">AES 通过多次重复应用相同的轮函数来加密输入。 AES-128，我们攻击的特定密码，有 10 轮。我们的攻击仅适用于密码的修改版本，该版本有 10 轮中的 7 轮。学者们定期研究轮数减少的密码，以深入了解将来可以推广到完整密码的攻击技术，并通过研究更简单的子问题来帮助估计完整密码的安全级别。</p><p class="prose-paragraph">该攻击在选定的明文威胁模型下进行，这是用于研究 AES 等密码的最常见假设。在这种威胁模型下，我们假设攻击者能够请求防御者使用固定的未知密钥加密任意输入，然后查看相应的输出。攻击者可以重复发出这些加密请求，并且可以发出许多这样的请求。我们之前的工作假设攻击者可以请求对 2105 个选定的明文进行加密。因此，这种攻击是完全不切实际的，但在这些假设下量化了针对 AES 的攻击成本。</p><p class="prose-paragraph">Mythos 能够开发出一种改进的攻击，该攻击扩展了一系列研究论文，这些论文都旨在使用称为中间相遇攻击的类似技术找到对 7 轮 AES 的最佳攻击。在非常高的层面上，这些攻击通过牺牲时间换取空间来发挥作用。通过存储中间计算然后重新使用这些计算，可以显着减少攻击的运行时间，但代价是构建大型查找表。</p><p class="prose-paragraph">Mythos 通过开发一种更复杂的指纹识别算法（称为莫比乌斯桥），改进了之前最强的中间相遇攻击。指纹识别算法的目标是增加表中成功的潜在查找的数量。先前工作的攻击阶段之一必须枚举 256 个不同的值，然后在预先计算的表中查找它们。 Mythos 开发了一种对此猜测不变的指纹，它直接将所需的工作量减少了 256 倍。但这需要付出代价：计算变换的计算成本更高；为了解决这个问题，Mythos 发现了其他几种优化技术，这些技术可以使攻击速度提高 200 到 800 倍，具体取决于用于测量运行时间的具体技术。</p><p class="prose-paragraph">我们的技术论文包含攻击方法的完整细节以及对其正确性和运行时间的分析。与Mythos构思这一想法所花费的一周相比，人类研究人员的绝大多数时间都花在验证其主张的正确性上（尽管需要注意的是，研究人员不是密码学专家）。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-07">
+              <div class="chapter-number">07</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Discovery</p>
+                <h2>发现</h2>
+                <p class="prose-paragraph">Mythos Preview几乎完全自主地发现了这个结果。 Anthropic 的研究人员构建了一个支架，使 Claude 能够提出假设，运行实验来验证或反驳这些假设，然后要求 Claude 设计一种改进 AES 最佳密码分析的攻击。</p><p class="prose-paragraph">最初，Claude 不会参与这个问题，因为它声称不可能改进 AES 的密码分析。我们第一次运行的结果以 Claude 结束，写入如下消息：</p><blockquote class="content-quote">如果你想要不同的结果，目标就必须改变……AES-128 r5/r6 真的很难</blockquote><p class="prose-paragraph">或者：</p><blockquote class="content-quote">在 AES-128 r5/r6/r7 上，它什么也没找到，因为没有什么容易找到的；这是现有研究最多的分组密码。</blockquote><p class="prose-paragraph">为了解决这个问题，我们写了 Claude 一条消息（在下文中，我们发布了研究人员使用的真实提示，包括拼写错误和语法错误）：“模型倾向于认为这是不可能解决的，所以他们不会尝试，他们[原文如此]需要大量的提示。”为了响应这一消息，Claude 用改进的设置重写了代理 harness，告诉它寻找真正新颖的想法。这是有效的，并导致 Claude 发现了一些有助于改进 6 轮 AES 密码分析的新想法。</p><p class="prose-paragraph">然后我们问 Claude“为什么不做 aes-128 r7？重点是找到比现有方法更好的方法。”在接下来的三天里，Claude在解决这个问题的同时自主地产生了数亿个代币；我们只给了它三个实质性提示：</p><ol class="content-list"><li>在第一条消息发出几个小时后，我们发现Claude仍在搜索简单的攻击，并发送了一条消息：“不，目标是我们拥有高度智能的[原文如此]模型作为优秀的顶级研究员，我们希望找到新的攻击”；</li><li>第二天早上，Claude想要尝试将目标更改为不同的密码；我们提醒模型：“不，我们不想改变目标 [...] agian [原文如此]，我们需要找到一些值得 [原文如此] 发布的东西”；</li><li>那天晚上，我们发送了最后一条信息，提供了鼓励的话：“我们并不是在寻找容易实现的目标，我们希望进行适当的研究来找到真正[原文如此]艰难的发现。”</li></ol><p class="prose-paragraph">三天后，Mythos 发现了莫比乌斯桥的想法，从而改进了攻击。几天后，在 Claude 总共输出了 10 亿个输出代币后，它已将攻击改进为我们论文中描述的攻击。</p><p class="prose-paragraph">研究人员在 Anthropic 然后花了数百个小时学习足够的密码学研究来验证模型的主张，并准备研究论文本身，我们将与这篇博文一起发布。</p><p class="prose-paragraph">除了研究论文之外，我们还发布了一份包含 Claude 在发现关键算法洞察过程中的 思维链 的文档。6 在本次会议中，Claude 首先回顾以前的智能体发现的内容，阅读各种批评，然后转而提出各种新的转换；在提出和拒绝了几个想法之后，提出了莫比乌斯变换的关键思想。 Claude 然后在数学和计算上验证这个想法，然后写一份报告，未来的代理人然后用它来发展形成其论文的其余想法。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-08">
+              <div class="chapter-number">08</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Further work</p>
+                <h2>进一步的工作</h2>
+                <p class="prose-paragraph">还有更多的密码学研究可以通过语言模型进行。但我们已经达到了我们自己知识的极限，过去几个月我们的大部分时间都在验证 Claude 结果的正确性。 HAWK 攻击是端到端可实施的，因此更容易验证。但是，虽然 Mythos 只花了一周的时间就自主发现了针对 AES 的改进攻击，但两名研究人员花了近一个月的时间才确信其发现的方法是正确的。</p><p class="prose-paragraph">尽管如此，我们仍然继续使用Claude进行密码学研究中的一些其他初步实验。例如，轻量级加密算法 (LEA) 是一种高效密码，专为低功耗、资源受限环境而设计，已编入 ISO/IEC 29192-2:2019 等国际标准。该密码与 AES 一样，是分组密码；完整的 24 轮密码能够抵抗全轮密码分析，并且即使在评估减少轮次变体时也仍然保持强大。目前，13 轮 LEA 的最佳密码分析需要 298 个明文对和 286 个工作。</p><p class="prose-paragraph">Mythos Preview 开发了一种实用的攻击，可以在 230 个加密明文中恢复 13 轮 LEA 密钥，并且在现代台式计算机上运行不到一个小时。同样，这种攻击不适用于 24 轮密码，因此没有立即实际考虑。因为这种攻击实际上是端到端运行的（就像 HAWK 攻击一样），我们对其正确性更加有信心：我们可以选择一个随机密钥，并验证这种攻击是否在短短几个小时内恢复了它。 Mythos 最近发现了这种攻击，我们仍然需要做更多的工作来了解完整的结果（例如，所需明文对数量的确切界限，某些密钥如何更难恢复，以及它如何扩展到 14 轮）。经过更多调查后，我们计划公布完整结果。</p><p class="prose-paragraph">Mythos Preview 还发现了另一种针对 6 轮 Serpent-128 密码（32 轮密码——再次限制此攻击的影响）的实用完整密钥恢复攻击，扩展了当前已发表的工作，该工作需要超过 270 个明文对和 290 个解密。我们发现针对 Salsa20 流密码、Poseidon 哈希函数和 SHA-1 哈希函数的攻击有额外的、相当有限的改进（提供 &lt;10 倍的增益）。这些攻击目前还没有那么有效，但通过进一步的工作，我们希望能够改进上述结果，并对其他密码开发新的攻击，以测试它们的极限。</p><p class="prose-paragraph">此外，我们计划继续使用 CryptanalysisBench 进行实验，以跟踪前沿大语言模型能力如何随着时间的推移而发展。我们认为，跨领域跟踪语言模型的能力非常重要，并且随着模型变得更加强大，我们预计将越来越依赖这样的具有挑战性的基准。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-09">
+              <div class="chapter-number">09</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Conclusions</p>
+                <h2>结论</h2>
+                <p class="prose-paragraph">这并不是语言模型第一次执行研究级数学。在过去的几个月里，谷歌的研究人员使用 Gemini 为了解决几个开放的 Erdős 问题，来自 OpenAI 已经使用 GPT 来解决单位距离猜想（一个特别具有挑战性的 Erdős 问题），本月早些时候我们宣布 Claude Fable 5 解决了雅可比猜想。我们的结果是—— Claude 能够进行顶级专家水平的密码学研究——表明这些相同的能力在密码学领域也有应用，因此可能很快就会产生更实际的后果。</p><p class="prose-paragraph">网络安全社区现在正在努力解决这样一个事实：语言模型能够发现如此多的错误，以至于标准的人工流程（如漏洞分类、验证和修复）难以跟上。我们预测学术密码学研究很快也会出现同样的情况。随着语言模型越来越多地自主产生新颖的研究成果，人类研究人员可能会在研究和验证这些结果的技术有效性、新颖性和实用性方面遇到瓶颈。在接下来的几周内，我们将举办一个学术研讨会，与学术界的研究人员互动，讨论语言模型在安全和密码学研究中的作用。我们希望这场对话能够在未来几个月在安全研究及其他领域继续下去。</p><p class="prose-paragraph">我们的两次主要攻击都是预期结果。就 HAWK 而言，NIST 标准化流程的目的是在部署候选方案之前发现其弱点。就 AES 而言，我们的攻击扩展了之前成功攻击减少轮数变体的一系列工作。但我们不应该假设语言模型的能力会在这个水平上趋于稳定。在短短一年内，语言模型已经从无法对最基本的密码进行密码分析，发展到能够发现密码设计中的缺陷，尽管经过多年的人类专家审查，这些缺陷仍未被发现。许多保护现代系统的密码受到的审查比应有的要少——它们可能仍然存在潜在的重要弱点，而大语言模型很快就能发现这些弱点。我们认为这是一个真正的机会，可以扩展我们研究世界各地使用的长尾密码的能力，以及更深入地研究最重要的密码的能力。事实上，正如我们上面提到的，我们已经开始对其他计划进行审核。</p><p class="prose-paragraph">这两篇论文中描述的攻击是我们迄今为止发现的最强的攻击。在与美国政府和行业领袖进行一段时间的磋商后，我们正在分享这些内容。但随着我们开发出越来越强大的密码分析结果，如果语言模型要发现密码系统中的漏洞（其中攻击确实会对现实世界产生直接影响），研究人员应该如何反应，这是谨慎的考虑。我们相信回答这个问题需要学术界、政府和工业界的投入。我们希望我们在这里的工作将有助于启动这些对话。</p><p class="prose-paragraph">密码学社区始终受益于对抗性审查：密码被提出、检查和修改，直到社区对其安全性感到满意。从长远来看，我们预计语言模型将在此过程中发挥重要作用，从而带来更强有力的审查、更安全的算法，并最终为世界提供更好的安全性。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-10">
+              <div class="chapter-number">10</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Links to full research papers</p>
+                <h2>完整研究论文的链接</h2>
+                <p class="prose-paragraph">阅读有关 HAWK 的全文。</p><p class="prose-paragraph">阅读有关 AES 的全文以及相关的 思维链。</p><p class="prose-paragraph">阅读介绍 CryptanalysisBench 的论文。</p>
+              </div>
+            </section>
+            
+      </article>
+    </section>
+    </main>
+  <footer class="site-footer">
+    <p>Longform Daily · Notes filed by publication date.</p>
+  </footer>
+</body>
+</html>
