@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learning more about Claude&#x27;s mathematical capabilities 的中文全文与内容摘要。">
+  <title>Learning more about Claude&#x27;s mathematical capabilities · Longform Daily</title>
+  <link rel="stylesheet" href="../../../assets/site.css?v=20260727-editorial-ui">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../../../assets/site.js?v=20260727-editorial-ui"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../../" aria-label="Longform Daily home">
+      <span class="wordmark-mark" aria-hidden="true">L</span>
+      <span>Longform Daily</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../../../">Today</a>
+      <a href="../../">Archive</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="detail-hero">
+      <a class="back-link" href="../">← 返回 2026-08-10</a>
+      <div class="detail-hero-grid">
+        <div>
+          <p class="eyebrow">中文文章 · Anthropic Research · Science</p>
+          <h1>Learning more about Claude&#x27;s mathematical capabilities</h1>
+        </div>
+        <dl class="detail-stats">
+          <div><dt>章节</dt><dd>06</dd></div>
+          <div><dt>段落</dt><dd>024</dd></div>
+          <div><dt>阅读</dt><dd>5 分钟</dd></div>
+        </dl>
+      </div>
+      <div class="detail-source-row">
+        <span class="source-pill source-anthropic-research"><span class="source-dot" aria-hidden="true"></span>Anthropic Research · Science</span>
+        <span class="content-byline">作者：Anthropic</span>
+        <a href="https://www.anthropic.com/research/riemann-zeta" target="_blank" rel="noreferrer">打开官方页面 ↗</a>
+      </div>
+    </section>
+    <section class="content-abstract" id="abstract" lang="zh-CN" aria-labelledby="abstract-title">
+      <div>
+        <p class="eyebrow">Abstract</p>
+        <h2 id="abstract-title">内容摘要</h2>
+      </div>
+      <div class="abstract-copy"><p>最近，Anthropic的一名工作人员向Claude提出了无理质疑。这是关于数学中最著名的未解决问题之一：对黎曼假设进行真正的尝试。</p><p>Claude 确实进行了一次真正的尝试，但正如你可能预料到的那样，如果你熟悉这项任务的难度（黎曼假设可以追溯到 1859 年，并有百万美元的赏金），它并没有成功。然而，在尝试过程中，它意外地在相关问题上取得了进展。</p><p>本文围绕“黎曼 zeta 函数”、“Claude 的发现”、“Claude 的方法论”、“AI模型在数学方面的进展”、“进一步阅读”展开，从核心概念、实践方法与关键取舍三个层面逐步建立完整脉络。</p></div>
+    </section>
+    <section class="reading-layout" lang="zh-CN">
+      <nav class="content-toc" aria-label="内容目录">
+        <p class="eyebrow">Contents</p>
+        <ol>
+            <li>
+              <a href="#section-01">
+                <span>01</span>
+                <strong>概述</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-02">
+                <span>02</span>
+                <strong>黎曼 zeta 函数</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-03">
+                <span>03</span>
+                <strong>Claude 的发现</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-04">
+                <span>04</span>
+                <strong>Claude 的方法论</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-05">
+                <span>05</span>
+                <strong>AI模型在数学方面的进展</strong>
+              </a>
+            </li>
+            
+            <li>
+              <a href="#section-06">
+                <span>06</span>
+                <strong>进一步阅读</strong>
+              </a>
+            </li>
+            </ol>
+      </nav>
+      <article class="content-body" aria-label="中文全文">
+        
+            <section class="content-section prose-section" id="section-01">
+              <div class="chapter-number">01</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Overview</p>
+                <h2>概述</h2>
+                <p class="prose-paragraph">最近，Anthropic的一名工作人员向Claude提出了无理质疑。这是关于数学中最著名的未解决问题之一：对黎曼假设进行真正的尝试。</p><p class="prose-paragraph">Claude 确实进行了一次真正的尝试，但正如你可能预料到的那样，如果你熟悉这项任务的难度（黎曼假设可以追溯到 1859 年，并有百万美元的赏金），它并没有成功。然而，在尝试过程中，它意外地在相关问题上取得了进展。</p><p class="prose-paragraph">Claude 的未发布研究版本对满足黎曼假设的黎曼 zeta 函数的零分数的长期下界进行了改进。借鉴数学家过去几十年的大量先前研究，它已将这一界限从 41.6% 提高到 67.2%。</p><p class="prose-paragraph">Anthropic 的两位数学家研究并验证了 Claude 的论文，并为专家提供了一份非正式说明，简要说明了 Claude 的证明。 Claude 还对其结果提供了正式可验证的证明。我们感谢该领域的两位专家 Brian Conrey 和 Dan Goldston，他们在短时间内慷慨地审查了这篇论文。</p><p class="prose-paragraph">我们并不期望所使用的技术Claude能够证明黎曼假设。但它的工作是人工智能模型数学能力进步速度的最新例子。在这篇文章中，我们讨论 Claude 如何解决这个问题以及它发现了什么。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-02">
+              <div class="chapter-number">02</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">The Riemann zeta function</p>
+                <h2>黎曼 zeta 函数</h2>
+                <p class="prose-paragraph">黎曼 zeta 函数描述了素数的分布：函数取零值的每个位置都为素数序列提供了更精细的细节。黎曼假设是，决定素数的零点都沿着某条垂直线存在。这已成为数学中最重要的猜想之一：许多结果都假设它是为了提供素数的一种随机性。</p><p class="prose-paragraph">尚未有人能够证明或反驳黎曼假设，但数学家在研究黎曼 zeta 函数及其零点的许多相关方向上取得了进展。其中之一，如上所述，是量化线上零的最小比例：随着时间的推移，他们逐渐将这个已知的常数比例增加到 41.6%。</p><p class="prose-paragraph">另一个方向涉及线上零点的分布。特别是在 1973 年，蒙哥马利在这一领域引入了许多新技术，尽管这些技术假设假设是正确的。最近，Aryan 以及随后的 Baluyot、Goldston、Suriajaya 和 Turnage-Butterbaugh 发表了一系列著作，允许蒙哥马利的技术在没有这种假设的情况下发挥作用，这意味着它们可以支持增加线上零点下界常数的工作。 Claude 的结果在很大程度上借鉴了这方面的研究，以及 Bombieri 2000 年的一篇论文。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-03">
+              <div class="chapter-number">03</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Claude&#x27;s finding</p>
+                <h2>Claude 的发现</h2>
+                <p class="prose-paragraph">Claude发现，将Aryan以及Baluyot、Goldston、Suriajaya和Turnage-Butterbaugh的结果与Bombieri的工作相结合，提供了一种超越之前最先进的下限比例41.6%的方法，将其提高到67.2%。</p><p class="prose-paragraph">Claude 的发现的简短技术解释如下：Claude 形成了一个合适的由 Weil 导出的二次形式的函数空间，以及由线上（分别为线外）的零点产生的正（分别为负）定子空间。然后Claude简单地根据一阶矩和二阶矩信息写下二次形式的秩不等式。 （根据素数上的对偶图像或通过希尔伯特变换的控制来成功计算后者，在解析数论中并不奇怪。）处理整个空间的勇气，同时考虑正定性和负定性，并且二次形式允许非对角，在某种意义上是允许Claude基于重要的先前工作得出结论的步骤。</p><p class="prose-paragraph">完整的技术解释可在论文中找到。 Claude对其如何得出结果的解释可以在此处的单独附录中找到。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-04">
+              <div class="chapter-number">04</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Claude&#x27;s methodology</p>
+                <h2>Claude 的方法论</h2>
+                <p class="prose-paragraph">Claude 的未发布研究版本在 Claude Code 中的两个会话中发现了新的下限，总共使用了 3100 万个输出代币。</p><p class="prose-paragraph">Jarred Sumner，一名 Anthropic 工作人员（非数学家），提示 Claude 对假设本身进行“真正的尝试”，将数学选择留给模型。最初，Claude 产生并尝试了 650 个想法，但没有一个有效。 Jarred 提示 Claude 再试一次，它花了一天半的时间协调大约 60 个 Claude 子代理，这一次更加深入：他们运行了 2,400 个 shell 命令并编写了数百个 Python 脚本。1 子代理对已知的 zeta 零点进行了数千次数值检查，并互相参考了彼此的工作。在整个过程中，贾里德的输入主要限于发送Claude鼓励信息（主要是“继续前进”或“相信自己”的变体）。2这似乎帮助Claude克服了一些最初的怀疑，即它能否取得有意义的进展。</p><p class="prose-paragraph">在尝试这项任务时发现了这个新结果，Claude 通过让各个子代理审查证据、搜索反例、从 arXiv 下载 54 篇论文来检查其发现是否尚未得出，并从头开始独立地重新证明其发现，来测试其工作。 Claude 自愿将其发现写成论文，并建议人类数论学家验证其发现。</p><p class="prose-paragraph">Levent Alpöge 和 Ralph Furman 是 Anthropic 自己的数学家，他们检查了 Claude 的工作，以了解新结果以及它们与上述先前工作的关系。与此同时，Claude 与另一名员工 Eric Easley 合作，对结果进行了精益形式化，该结果通过了标准验证工具比较器。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-05">
+              <div class="chapter-number">05</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">AI models&#x27; progress in mathematics</p>
+                <h2>AI模型在数学方面的进展</h2>
+                <p class="prose-paragraph">这一结果表明，像 Claude 这样的人工智能模型可以以新的、有时令人惊讶的方式扩大数学家思想的影响和范围。尽管它无法解决黎曼假设本身，但这个结果是最初请求的意外副产品。</p><p class="prose-paragraph">甚至 Claude 也对自己的发现感到惊讶——它一开始持怀疑态度，可能是因为它从训练中了解到数学中开放问题的难度以及人工智能模型的局限性。但经过一些令人鼓舞的提示后，它达到了我们所描述的结果。也许 Claude 和我们许多人一样，低估了人工智能的进步速度。</p>
+              </div>
+            </section>
+            
+            <section class="content-section prose-section" id="section-06">
+              <div class="chapter-number">06</div>
+              <div class="chapter-copy">
+                <p class="chapter-kicker">Further reading</p>
+                <h2>进一步阅读</h2>
+                <p class="prose-paragraph">以下是提供有关 Claude 结果的更多信息的文档列表：</p><ul class="content-list"><li>Claude的论文；</li><li>Claude 的形式化；</li><li>Anthropic 的非正式注释，更简洁地说明了证明；</li><li>Claude 对如何得出结果的解释；</li><li>Claude 过程的详细记录。</li></ul><p class="prose-paragraph">变更日志：这篇文章于 2026 年 8 月 13 日更新，更新了 Claude 论文的版本。本文由 Claude 修订，以提供更清晰的证明和额外的历史背景。</p>
+              </div>
+            </section>
+            
+      </article>
+    </section>
+    </main>
+  <footer class="site-footer">
+    <p>Longform Daily · Notes filed by publication date.</p>
+  </footer>
+</body>
+</html>
